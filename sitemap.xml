@@ -3,12 +3,12 @@
   xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://beareab.com/</loc>
-    <lastmod>2026-07-27</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://beareab.com/assets/beareab-social-preview.jpg</image:loc></image:image>
     <image:image><image:loc>https://beareab.com/assets/downloads/beareab-spectacle.jpg</image:loc></image:image>
     <image:image><image:loc>https://beareab.com/assets/downloads/beareab-solace.jpg</image:loc></image:image>
-    <image:image><image:loc>https://beareab.com/assets/downloads/ucygrx-nadir.jpg</image:loc></image:image>
-    <image:image><image:loc>https://beareab.com/assets/theimitationzone.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://beareab.com/assets/downloads/beareab-psion.jpg</image:loc></image:image>
+    <image:image><image:loc>https://beareab.com/assets/downloads/beareab-eyesplice.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://beareab.com/music.html</loc>
@@ -26,12 +26,12 @@
   </url>
   <url>
     <loc>https://beareab.com/about.html</loc>
-    <lastmod>2026-07-27</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://beareab.com/assets/headshot.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://beareab.com/projects.html</loc>
-    <lastmod>2026-07-27</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://beareab.com/assets/ucygrx-nadir.jpg</image:loc></image:image>
     <image:image><image:loc>https://beareab.com/assets/theimitationzone.jpeg</image:loc></image:image>
   </url>

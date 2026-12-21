@@ -32,6 +32,7 @@ PUBLIC_ROOT_FILES = {
     "favicon.png",
     "index.html",
     "leaving-streaming.html",
+    "listen.js",
     "music-catalog.json",
     "music-lyrics.json",
     "music.html",

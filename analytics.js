@@ -214,9 +214,9 @@ function showConsentPrompt() {
   inner.append(copy, actions);
   region.append(inner);
 
-  const header = document.querySelector(".site-header");
-  if (header) {
-    header.insertAdjacentElement("afterend", region);
+  const anchor = document.querySelector(".listen") || document.querySelector(".site-header");
+  if (anchor) {
+    anchor.insertAdjacentElement("afterend", region);
   } else {
     document.body.prepend(region);
   }
