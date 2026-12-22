@@ -989,6 +989,53 @@ music_html.sub!(
   "\n#{schema_markup}"
 ) || abort("Could not find the music schema markers.")
 
+# Render the initial sleeve and listening links before the player module loads.
+first_id, first_album = catalog.first
+first_meta = metadata.fetch(first_id)
+first_song = first_album.fetch("tracks").first
+# The surrounding link has the accessible name. Describe the artwork in the grid.
+initial_cover = render_artwork_picture(
+  first_meta.merge("artworkAlt" => ""),
+  loading: nil,
+  fetchpriority: "high",
+  sizes: "(max-width: 760px) 44vw, 440px"
+)
+first_artist = h(first_album.fetch("artist"))
+first_title = h(first_album.fetch("title"))
+first_date = Date.iso8601(first_meta.fetch("date"))
+first_type = first_id == "eyesplice-split" ? "Split" : first_meta.fetch("releaseType").delete_suffix("Release")
+first_page = release_path(first_id)
+hero = <<~HTML.rstrip
+  <section class="catalog-feature night" aria-label="Selected recording" data-catalog-player>
+    <div class="shell release-layout">
+      <a class="art-slot" href="#{first_page}" aria-label="Open #{first_title}">
+        <span class="disc" aria-hidden="true"><span class="disc-label"><b>#{first_artist}</b><small>#{first_date.year}</small></span></span>
+  #{initial_cover.lines.map { |line| "      #{line}" }.join.rstrip}
+      </a>
+      <div class="record-info">
+        <div class="release-intro">
+          <div class="byline">
+            <span class="eyebrow">#{first_artist}</span><span>#{first_type}</span><span>#{first_date.strftime("%-d %b %Y")}</span>
+          </div>
+          <h2><a href="#{first_page}">#{first_title}</a></h2>
+        </div>
+        <p class="record-text">#{h(first_meta.fetch("description"))}</p>
+        <div class="console basic-player">
+          <audio preload="none" controls aria-label="Listen to #{h(first_song.fetch("title"))}" src="#{h(first_song.fetch("source"))}"></audio>
+        </div>
+        <div class="record-links">
+          <a href="#{first_page}">Open release</a>
+          <a href="#{first_page}#listen">Downloads</a>
+          <a href="#{h(first_meta.fetch("bandcamp"))}">Bandcamp ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+HTML
+music_html.sub!(/^    <section [^>]*data-catalog-player>.*?<\/section>/m) do
+  hero.lines.map { |line| "    #{line}" }.join.rstrip
+end || abort("Could not find the catalog player.")
+
 catalog.each do |release_id, release|
   article_pattern = /<article class="download-card" id="#{Regexp.escape(release_id)}-download">.*?<\/article>/m
   article_match = music_html.match(article_pattern)
@@ -998,8 +1045,8 @@ catalog.each do |release_id, release|
   artwork_sizes = "(max-width: 760px) 44vw, 440px"
   artwork_markup = render_artwork_picture(
     release_meta,
-    loading: release_id == catalog.keys.first ? nil : "lazy",
-    fetchpriority: release_id == catalog.keys.first ? "high" : nil,
+    loading: "lazy",
+    fetchpriority: nil,
     sizes: artwork_sizes
   )
   media_pattern = /(?:<picture>.*?<\/picture>|<img\b[^>]*>)/m

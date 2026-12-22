@@ -700,3 +700,24 @@ main:has(.privacy-copy) .page-head {--banner:url(/assets/optimized/ucygrx-mordan
   .library-top h1 {font-size:2.2rem}
   .view-switch button {padding-inline:.6rem}
 }
+
+/* Keep the native audio controls and record selection usable without scripts. */
+.basic-player {display:flex;align-items:center;min-height:100px;grid-column:1/-1}
+.basic-player audio {width:100%;color-scheme:dark}
+main:not(.ready) .release-details:not([open]) .summary-open,
+main:not(.ready) .release-details[open] .summary-closed {display:none}
+main:not(.ready) .download-catalog .catalog-heading {padding-block:1.25rem}
+main:not(.ready) .download-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem}
+main:not(.ready) .download-card>picture {max-width:100%}
+main:not(.ready) .download-card .release-overview {display:flex;flex-direction:column-reverse;gap:.4rem}
+main:not(.ready) .download-card summary {font-weight:550;border-top:1px solid var(--line);margin-top:1.25rem}
+main:not(.ready) .download-card .release-panel {padding:1rem 0}
+main:not(.ready) .download-card .release-panel p {font-size:.94rem}
+main:not(.ready) .catalog-return {margin-top:2rem}
+@media(max-width:760px) {
+  main:not(.ready) .download-grid {grid-template-columns:minmax(0,1fr);gap:1rem}
+  .basic-player {min-height:88px}
+  .player-fallback-tracklist li {gap:.8rem;overflow-wrap:anywhere}
+  .song-art:has(.player-fallback-tracklist) {grid-template-columns:1fr}
+  .song-art:has(.player-fallback-tracklist) picture {display:none}
+}

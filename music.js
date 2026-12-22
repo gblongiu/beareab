@@ -1,4 +1,4 @@
-import {action, clock, createPlayer, el, icon, link, report} from "./listen.js?v=20261222-1"
+import {action, clock, createPlayer, el, icon, link, report} from "./listen.js?v=20261222-2"
 
 const one = (selector, parent=document) => parent.querySelector(selector)
 const all = (selector, parent=document) => [...parent.querySelectorAll(selector)]
@@ -47,6 +47,12 @@ const tracks = releases.flatMap(id => {
     })
   })
 })
+if (one("[data-home-player]")) {
+  const homeQueue = all("[data-song]").map(a=>tracks.find(t=>t.release===a.dataset.release && t.number===Number(a.dataset.number)))
+  player.adoptInitial(homeQueue[0],homeQueue)
+} else if (one("[data-catalog-player]")) {
+  player.adoptInitial(tracks[0],tracks.filter(t=>t.album.artist===tracks[0].album.artist))
+}
 const record = id => Object.hasOwn(albums,id) ? albums[id] : null
 const single = song => song.album.tracks.length === 1
 const art = (song,size=700) => song.meta.artwork.replace("/downloads/","/optimized/").replace(".jpg","-" + size + ".webp")
@@ -186,7 +192,8 @@ function featured(root, song, isCatalog) {
   const group = el("div","shell release-layout")
   const artLink = isCatalog ? link("",song.page,"art-slot") : el("div","art-slot")
   if (isCatalog) artLink.setAttribute("aria-label","Open " + album.title)
-  const cover=artwork(song)
+  const existing=one(".art-slot picture",root)
+  const cover=existing && one("img",existing).getAttribute("src")===meta.artwork ? existing : artwork(song)
   artLink.append(cover)
   const info = el("div","record-info")
   const label = el("div","byline")
@@ -441,6 +448,7 @@ async function visit(url, push) {
     if(push)history.pushState(null,"",url)
     loadedPath=location.pathname + location.search
     one("dialog[open]")?.close()
+    one(".basic-player audio",next)?.remove()
     one("main").replaceWith(next)
     document.title=doc.title
     const metadata='meta[name=description],meta[name=robots],meta[property],meta[name^="twitter:"],link[rel=canonical],link[rel=prev],link[rel=next],script[type="application/ld+json"]'

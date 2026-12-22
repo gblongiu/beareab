@@ -61,7 +61,14 @@ export function report(event, song, extra = {}) {
 }
 
 export function createPlayer(waves) {
-  const audio = new Audio()
+  const initial = document.querySelector(".basic-player audio")
+  const audio = initial || new Audio()
+  const alreadyPlaying = Boolean(initial && (!initial.paused || initial.currentTime > 0))
+  if (!alreadyPlaying) {
+    audio.removeAttribute("src")
+    audio.load()
+  }
+  audio.controls = false
   audio.preload = "none"
   audio.playsInline = true
   audio.hidden = true
@@ -83,6 +90,13 @@ export function createPlayer(waves) {
     toast.textContent = message
     clearTimeout(timer)
     timer = setTimeout(() => { toast.textContent = "" }, 2000)
+  }
+
+  function adopt(song, order) {
+    active = song
+    queue = order
+    started = !audio.paused
+    if (started) report("audio_start", song)
   }
 
   function toggle(song, order, start = true) {
@@ -325,6 +339,7 @@ export function createPlayer(waves) {
   })
   return {
     get active(){return active}, get queue(){return queue},
+    adoptInitial(song, order) { if (alreadyPlaying) adopt(song, order) },
     toggle, controls, playButton, sync, announce,
     onChange(fn){ notify.addEventListener("change", fn) }
   }
