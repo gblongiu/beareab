@@ -1,9 +1,9 @@
 {
   "spectacle": {
     "date": "2025-09-04",
-    "dateModified": "2026-07-27",
+    "dateModified": "2026-12-22",
     "releaseType": "SingleRelease",
-    "description": "A first glimpse of a full-length concept album centered on hauntings, memory, place, and the spectre of reality.",
+    "description": "A song about a house that looks a lot bigger in my dreams than it does in real life.",
     "seoDescription": "“Spectacle” by beareab explores hauntings, memory, place, and the spectre of reality. Read the lyrics, stream the song, or download FLAC and MP3 free.",
     "artwork": "/assets/downloads/beareab-spectacle.jpg",
     "artworkAlt": "Black-and-white photograph of a weathered house beneath a cloudy sky",
@@ -29,13 +29,14 @@
         "label": "Download Spectacle as a compact 128 kilobits per second MP3 ZIP, 2.6 megabytes",
         "encodingFormat": "audio/mpeg"
       }
-    ]
+    ],
+    "bandcamp": "https://beareab.bandcamp.com/album/spectacle"
   },
   "psion": {
     "date": "2025-07-23",
-    "dateModified": "2026-07-27",
+    "dateModified": "2026-12-22",
     "releaseType": "EPRelease",
-    "description": "Three songs shaped over five years, moving from spoken word and melody into screaming and collapse.",
+    "description": "I wrote these songs between 2020 and 2025. I finished the vocals and drums the week before I put the record out.",
     "seoDescription": "Psion by beareab: three songs moving from spoken word and melody into screaming and collapse. Read the lyrics, stream the EP, or download it free.",
     "artwork": "/assets/downloads/beareab-psion.jpg",
     "artworkAlt": "Thick abstract paint in red, green, blue, black, white, and yellow",
@@ -63,22 +64,22 @@
       }
     ],
     "notes": [
-      "Psion took shape across five years. One song was written in the isolation of 2020, at the height of the pandemic, when everything felt unreal. The others grew from riffs written in spring 2023. The vocals and drums were completed during the week before release.",
-      "The record moves quickly without becoming careless. Spoken word unravels into screaming; melodic foundations collapse into dissonance. The rawness is deliberate, and the dense layering gives emotional catharsis a physical form.",
-      "Psion emerged from recognizing my own emotional patterns and the ways I contributed to the damage I believed was being done to me. The songs carry that recognition without pretending it brought resolution. What first appeared to be a fight with the outside world was always internal."
-    ]
+      "I wrote one of these songs in 2020 during the pandemic. The other two started out as riffs I wrote in the spring of 2023.",
+      "I was starting to recognize some of my own behavior in the people I was upset with. It took me a while to realize how much I was contributing to the problems I thought other people were causing me."
+    ],
+    "bandcamp": "https://beareab.bandcamp.com/album/psion"
   },
   "eyesplice-split": {
     "date": "2025-07-02",
-    "dateModified": "2026-07-27",
+    "dateModified": "2026-12-22",
     "releaseType": "EPRelease",
-    "description": "Love and Problems, the two beareab recordings from the four-song split with eyesplice.",
+    "description": "The day after I released Solace, eyesplice asked me to do a split. We put it out less than three weeks later.",
     "seoDescription": "The beareab / eyesplice split pairs “Love” and “Problems” with two collaborator tracks. Read beareab’s lyrics, stream its songs, and download them free.",
     "artwork": "/assets/downloads/beareab-eyesplice.jpg",
     "artworkAlt": "Overlapping neon circles and fine looping lines on black",
     "schemaTrackCount": null,
     "schemaDuration": null,
-    "rightsNote": "Only the beareab recordings are hosted here. The eyesplice tracks are not rehosted without explicit collaborator permission.",
+    "rightsNote": "The downloads contain my two songs, Love and Problems. The complete split is on eyesplice’s Bandcamp.",
     "downloads": [
       {
         "name": "FLAC",
@@ -101,13 +102,14 @@
         "label": "Download the two beareab tracks from the eyesplice split as a compact 128 kilobits per second MP3 ZIP, 5 megabytes",
         "encodingFormat": "audio/mpeg"
       }
-    ]
+    ],
+    "bandcamp": "https://beareab.bandcamp.com/album/beareab-eyesplice"
   },
   "solace": {
     "date": "2025-06-14",
-    "dateModified": "2026-07-27",
+    "dateModified": "2026-12-22",
     "releaseType": "AlbumRelease",
-    "description": "A living document of growing up, burning out, beginning again, and finding purpose within anger.",
+    "description": "Some of these songs were fifteen years old when I put them out. I kept thinking I needed a band.",
     "seoDescription": "Solace by beareab is a 13-track document of growing up, burning out, beginning again, and finding purpose in anger. Stream, read lyrics, and download free.",
     "artwork": "/assets/downloads/beareab-solace.jpg",
     "artworkAlt": "Tarot cards arranged on a patterned rug",
@@ -133,13 +135,14 @@
         "label": "Download Solace as a compact 128 kilobits per second MP3 ZIP, 30 megabytes",
         "encodingFormat": "audio/mpeg"
       }
-    ]
+    ],
+    "bandcamp": "https://beareab.bandcamp.com/album/solace"
   },
   "nadir": {
     "date": "2026-04-25",
-    "dateModified": "2026-07-27",
+    "dateModified": "2026-12-22",
     "releaseType": "AlbumRelease",
-    "description": "A one-hour electronic work recorded in a single take, shaped by repetition, gradual change, and dissociation.",
+    "description": "I recorded this in a single take. An hour of electronic music that changes a little at a time.",
     "seoDescription": "nadir by ucygrx is a one-hour electronic work recorded in one take, shaped by repetition, gradual change, and dissociation. Stream or download it free.",
     "artwork": "/assets/downloads/ucygrx-nadir.jpg",
     "artworkAlt": "A bright moon in a purple-blue sky, framed by dark trees",
@@ -165,13 +168,14 @@
         "label": "Download nadir as a compact 128 kilobits per second MP3 ZIP, 55 megabytes",
         "encodingFormat": "audio/mpeg"
       }
-    ]
+    ],
+    "bandcamp": "https://ucygrx.bandcamp.com/album/nadir"
   },
   "mordant": {
     "date": "2026-04-21",
-    "dateModified": "2026-07-27",
+    "dateModified": "2026-12-22",
     "releaseType": "AlbumRelease",
-    "description": "A continuous one-hour electronic recording by ucygrx.",
+    "description": "A continuous hour of electronic music recorded as ucygrx.",
     "seoDescription": "mordant by ucygrx is a continuous one-hour electronic recording. Stream the complete work or download it free in lossless FLAC and MP3 formats.",
     "artwork": "/assets/downloads/ucygrx-mordant.jpg",
     "artworkAlt": "Glitch artwork of repeated laptop screens spiraling through blue and violet",
@@ -197,13 +201,14 @@
         "label": "Download mordant as a compact 128 kilobits per second MP3 ZIP, 55 megabytes",
         "encodingFormat": "audio/mpeg"
       }
-    ]
+    ],
+    "bandcamp": "https://ucygrx.bandcamp.com/album/mordant"
   },
   "archivulance": {
     "date": "2026-03-13",
-    "dateModified": "2026-07-27",
+    "dateModified": "2026-12-22",
     "releaseType": "AlbumRelease",
-    "description": "Thirteen compact electronic forms. Their encoded titles mark a restless internal logic.",
+    "description": "Thirteen electronic pieces, from swtcg to scrfx.",
     "seoDescription": "archivulance by ucygrx presents 13 compact electronic forms whose encoded titles trace a restless internal logic. Stream or download the album free.",
     "artwork": "/assets/downloads/ucygrx-archivulance.jpg",
     "artworkAlt": "Black calligraphic loops and a narrow title strip on white",
@@ -229,13 +234,14 @@
         "label": "Download archivulance as a compact 128 kilobits per second MP3 ZIP, 50 megabytes",
         "encodingFormat": "audio/mpeg"
       }
-    ]
+    ],
+    "bandcamp": "https://ucygrx.bandcamp.com/album/archivulance"
   },
   "social-media-graveyard": {
     "date": "2026-03-07",
-    "dateModified": "2026-07-27",
+    "dateModified": "2026-12-22",
     "releaseType": "SingleRelease",
-    "description": "A continuous ten-minute electronic recording by ucygrx, released 7 March 2026.",
+    "description": "A ten-minute electronic piece recorded as ucygrx.",
     "seoDescription": "social media graveyard by ucygrx is a continuous ten-minute electronic recording. Stream it or download it free in lossless FLAC and MP3 formats.",
     "artwork": "/assets/downloads/ucygrx-social-media-graveyard.jpg",
     "artworkAlt": "Glitched red, green, and blue bands obscuring a dark building",
@@ -261,13 +267,14 @@
         "label": "Download social media graveyard as a compact 128 kilobits per second MP3 ZIP, 9.6 megabytes",
         "encodingFormat": "audio/mpeg"
       }
-    ]
+    ],
+    "bandcamp": "https://ucygrx.bandcamp.com/album/social-media-graveyard"
   },
   "valentine": {
     "date": "2026-03-06",
-    "dateModified": "2026-07-27",
+    "dateModified": "2026-12-22",
     "releaseType": "SingleRelease",
-    "description": "A continuous twenty-four-minute electronic recording by ucygrx, released 6 March 2026.",
+    "description": "One continuous recording, just under twenty-four minutes long.",
     "seoDescription": "valentine by ucygrx is a continuous twenty-four-minute electronic recording. Stream it or download it free in lossless FLAC and MP3 formats.",
     "artwork": "/assets/downloads/ucygrx-valentine.jpg",
     "artworkAlt": "Soft pixelated checker pattern in pink, violet, and blue",
@@ -293,13 +300,14 @@
         "label": "Download valentine as a compact 128 kilobits per second MP3 ZIP, 22 megabytes",
         "encodingFormat": "audio/mpeg"
       }
-    ]
+    ],
+    "bandcamp": "https://ucygrx.bandcamp.com/album/valentine"
   },
   "stigmatech": {
     "date": "2019-05-02",
-    "dateModified": "2026-07-27",
+    "dateModified": "2026-12-22",
     "releaseType": "EPRelease",
-    "description": "Every loop was performed by hand in real time, keeping pressure, timing, and human imperfection inside the machine.",
+    "description": "I played each of these loops by hand in real time.",
     "seoDescription": "Stigmatech by ucygrx preserves hand-played loops, pressure, timing, and human imperfection inside the machine. Stream or download the four-track release free.",
     "artwork": "/assets/downloads/ucygrx-stigmatech.jpg",
     "artworkAlt": "Layered teal, violet, rose, and pale curves rising across a gray field",
@@ -325,6 +333,7 @@
         "label": "Download Stigmatech as a compact 128 kilobits per second MP3 ZIP, 17 megabytes",
         "encodingFormat": "audio/mpeg"
       }
-    ]
+    ],
+    "bandcamp": "https://ucygrx.bandcamp.com/album/stigmatech"
   }
 }

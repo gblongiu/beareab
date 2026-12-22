@@ -30,7 +30,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=20260727-2">
+  <link rel="stylesheet" href="/style.css?v=20261222-1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -47,38 +47,38 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="header-inner">
+    <div class="header-inner shell">
       <a class="brand" href="/" aria-label="beareab home">
+        <svg aria-hidden="true" viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="12"/><circle cx="20" cy="20" r="7"/><path d="M20 1v18L34 6" stroke-width="4" class="needle"/></svg>
         <span class="wordmark">beareab</span>
       </a>
-      <nav aria-label="Primary">
+      <nav id="navigation" aria-label="Primary">
         <ul class="nav-list">
           <li><a href="/music.html">Music</a></li>
           <li><a href="/projects.html">Projects</a></li>
           <li><a href="/about.html">About</a></li>
+          <li><a href="/connect.html">Connect</a></li>
           <li><a href="/support.html" aria-current="page">Support</a></li>
         </ul>
       </nav>
+      <button type="button" class="menu-toggle" aria-controls="navigation" aria-expanded="false" hidden>Menu</button>
     </div>
   </header>
 
   <main id="main">
-    <section class="page-head editorial-head">
-      <div class="shell">
-        <p class="eyebrow">Voluntary support</p>
-        <h1>The work stays open.</h1>
-        <p class="dek">The catalog is free to stream and download. Supporting it is always optional.</p>
-      </div>
-    </section>
-
-    <section class="statement-layout shell" aria-labelledby="support-statement-heading">
+    <section class="statement-layout shell" aria-labelledby="support-title">
       <div class="statement-lead">
-        <h2 id="support-statement-heading">Listen. Download. Keep it.</h2>
-        <p>The music is free because that is how I want it to travel.</p>
+        <p class="eyebrow">Voluntary support</p>
+        <h1 id="support-title">Support the music</h1>
+        <picture>
+          <source type="image/avif" srcset="/assets/optimized/beareab-psion-480.avif 480w, /assets/optimized/beareab-psion-700.avif 700w" sizes="(max-width: 740px) 45vw, 320px">
+          <source type="image/webp" srcset="/assets/optimized/beareab-psion-480.webp 480w, /assets/optimized/beareab-psion-700.webp 700w" sizes="(max-width: 740px) 45vw, 320px">
+          <img src="/assets/downloads/beareab-psion.jpg" alt="Thick abstract paint in red, green, blue, black, white, and yellow" width="700" height="700" fetchpriority="high" decoding="async">
+        </picture>
       </div>
       <div class="statement-copy">
-        <p>Every beareab and ucygrx release is free to stream and download. That will not change, and it does not depend on support.</p>
-        <p>If the work matters to you, you may help sustain the archive and make room for what comes next. Any contribution is voluntary and carries no benefit in return.</p>
+        <p class="essay-opening">You can listen to and download everything here for free. I want to keep it that way.</p>
+        <p>If you’d like to help me keep the site running and make more music, you can contribute through PayPal.</p>
         <div class="support-boundary">
           <p>A contribution unlocks nothing and includes no music, merchandise, goods, services, access, credit, recognition, reward, or other benefit.</p>
           <p>A contribution is not a purchase, preorder, subscription, charitable gift, or tax-deductible donation.</p>
@@ -91,16 +91,24 @@
   </main>
 
   <footer class="site-footer">
-    <div class="footer-inner shell">
-      <p>© 2026 beareab · Gabriel Long</p>
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="/connect.html">Connect</a>
-        <a href="/support.html" aria-current="page">Support</a>
+    <div class="shell">
+      <div class="foot-top">
+        <a href="/" class="foot-name">beareab</a>
+        <div>
+          <a href="https://beareab.bandcamp.com/">Bandcamp ↗</a>
+          <a href="/connect.html">All links</a>
+          <a href="/support.html">Support</a>
+        </div>
+      </div>
+      <div class="foot-base">
+        <span>© 2026 Gabriel Long</span>
         <a href="/leaving-streaming.html">Why this music lives here</a>
         <a href="/privacy.html">Privacy</a>
-      </nav>
+        <a href="#main">Back to top ↑</a>
+      </div>
     </div>
   </footer>
-  <script src="/analytics.js?v=20260727-2" defer></script>
+  <script src="/analytics.js?v=20261222-1" defer></script>
+  <script src="/music.js?v=20261222-1" type="module"></script>
 </body>
 </html>

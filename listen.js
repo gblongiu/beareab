@@ -1,160 +1,331 @@
-// With JS off or the catalog unavailable, each song stays a normal lyric page link.
-async function mountSampler(section) {
-  const response = await fetch("/music-catalog.json?v=20260727-2")
-  if (!response.ok) return
-  const catalog = await response.json()
-  const songs = [...section.querySelectorAll("[data-song]")].map(link => {
-    const { song, release, number, quote } = link.dataset
-    const album = catalog[release]
-    const track = album.tracks.find(item => item.number === Number(number))
-    if (!track?.source) throw new Error("Song unavailable")
-    return { song, release, quote, link, album, track, url: link.href }
-  })
-  const audio = section.querySelector("audio")
-  const covers = section.querySelectorAll("[data-cover]")
-  const status = section.querySelector(".listen-status")
-  const seek = section.querySelector("input")
-  const elapsed = section.querySelector(".elapsed")
-  const length = section.querySelector(".length")
-  const line = section.querySelector(".song-line")
-  const copy = section.querySelector("[data-copy]")
-  const details = section.querySelector("[data-song-page]")
-  let current
-  let started = false
-  let engaged = false
-  let copyTimer
-
-  function time(seconds) {
-    const value = Math.floor(seconds)
-    return Math.floor(value / 60) + ":" + String(value % 60).padStart(2, "0")
-  }
-
-  function report(name, extra = {}) {
-    const { release, album, track } = current
-    window.beareabAnalytics?.track(name, {
-      project: album.artist, release_id: release, release_title: album.title,
-      track_id: release + ":" + track.number, track_title: track.title,
-      track_number: track.number, duration_seconds: Math.round(track.duration),
-      ...extra
-    })
-  }
-
-  function updateButtons() {
-    for (const item of songs) {
-      const selected = item === current
-      const playing = selected && !audio.paused
-      item.link.classList.toggle("playing", playing)
-      item.link.setAttribute("aria-current", String(selected))
-      item.link.setAttribute("aria-label", (playing ? "Pause " : "Play ") + item.track.title)
-    }
-  }
-
-  function updateTime() {
-    const duration = audio.duration || current.track.duration
-    const position = audio.currentTime
-    elapsed.textContent = time(position)
-    seek.value = Math.round(position / duration * 1000)
-    seek.style.setProperty("--played", seek.value / 10 + "%")
-    seek.setAttribute("aria-valuetext", time(position) + " of " + length.textContent)
-  }
-
-  function choose(item) {
-    if (item === current) return
-    audio.pause()
-    current = item
-    started = engaged = false
-    audio.src = item.track.source
-    seek.disabled = true
-    seek.setAttribute("aria-label", "Seek in " + item.track.title)
-    length.textContent = time(Math.round(item.track.duration))
-    line.textContent = "“" + item.quote + "”"
-    details.href = item.url
-    status.textContent = ""
-    copy.textContent = "Copy song link"
-    covers.forEach(cover => { cover.hidden = cover.dataset.cover !== item.song })
-    updateButtons()
-    updateTime()
-  }
-
-  function selectFromUrl() {
-    const match = songs.find(item => "#" + item.song === location.hash)
-    if (match || !current) choose(match || songs[0])
-  }
-
-  function play(item) {
-    choose(item)
-    status.textContent = ""
-    audio.play().catch(error => {
-      if (current !== item || error.name === "AbortError") return
-      status.textContent = "Couldn’t start the audio. Try the download on the lyrics page."
-      updateButtons()
-    })
-  }
-
-  songs.forEach(item => {
-    const button = document.createElement("button")
-    button.type = "button"
-    button.className = item.link.className
-    button.append(...item.link.childNodes)
-    item.link.replaceWith(button)
-    item.link = button
-    button.addEventListener("click", () => {
-      if (item === current && !audio.paused) audio.pause()
-      else play(item)
-    })
-  })
-  audio.addEventListener("error", () => {
-    status.textContent = "Couldn’t load this song. Try the download on the lyrics page."
-    updateButtons()
-  })
-  audio.addEventListener("play", updateButtons)
-  audio.addEventListener("pause", updateButtons)
-  audio.addEventListener("playing", () => {
-    if (!started) report("audio_start")
-    started = true
-  })
-  audio.addEventListener("loadedmetadata", () => { seek.disabled = false })
-  audio.addEventListener("timeupdate", () => {
-    updateTime()
-    if (!started || engaged) return
-    let seconds = 0
-    for (let i = 0; i < audio.played.length; i++) {
-      seconds += audio.played.end(i) - audio.played.start(i)
-    }
-    if (seconds >= 30) {
-      engaged = true
-      report("audio_engaged", { engagement_seconds: 30 })
-    }
-  })
-  audio.addEventListener("ended", () => {
-    report("audio_complete")
-    started = engaged = false
-    const next = songs[songs.indexOf(current) + 1]
-    if (next) play(next)
-    else updateButtons()
-  })
-  seek.addEventListener("input", () => {
-    audio.currentTime = audio.duration * Number(seek.value) / 1000
-    updateTime()
-  })
-  copy.addEventListener("click", async () => {
-    const url = new URL("/#" + current.song, location.origin).href
-    try {
-      await navigator.clipboard.writeText(url)
-      copy.textContent = "Link copied"
-      clearTimeout(copyTimer)
-      copyTimer = setTimeout(() => { copy.textContent = "Copy song link" }, 2500)
-    } catch {
-      status.textContent = "Song link  " + url
-    }
-  })
-
-  selectFromUrl()
-  section.querySelector(".listen-transport").hidden = false
-  copy.hidden = false
-  window.addEventListener("hashchange", selectFromUrl)
+// A single audio element outlives the views that control it. Every catalog
+// entry has a stable key, including tracks 1 and 3 of the split.
+const paths = {
+  forward: '<path d="M3 12h17m-7-7 7 7-7 7"/>',
+  back: '<path d="M21 12H4m7-7-7 7 7 7"/>',
+  grid: '<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>',
+  play: '<path fill="currentColor" stroke="none" d="M6 3.8v16.4c0 .8.9 1.3 1.6.9L21 12.9c.7-.4.7-1.4 0-1.8L7.6 2.9c-.7-.4-1.6.1-1.6.9Z"/>',
+  pause: '<path stroke-width="4" d="M8 4v16M16 4v16"/>',
+  next: '<path fill="currentColor" stroke="none" d="M4 4v16l13-8Z"/><path stroke-width="2.5" d="M18 4v16"/>',
+  previous: '<path fill="currentColor" stroke="none" d="M20 4v16L7 12Z"/><path stroke-width="2.5" d="M6 4v16"/>',
+  link: '<path d="M10 14l4-4m-7 1-2 2a4 4 0 0 0 6 6l2-2m4-4 2-2a4 4 0 0 0-6-6l-2 2"/>',
+  close: '<path d="M5 5l14 14M19 5 5 19"/>',
+  download: '<path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/>',
+  lyrics: '<path d="M3 5h18M3 10h15M3 15h17M3 20h9"/>',
+  list: '<path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/>',
+  volume: '<path d="M3 9h4l5-4v14l-5-4H3Zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>',
+  mute: '<path d="M3 9h4l5-4v14l-5-4H3Zm13 0 6 6m0-6-6 6"/>'
 }
 
-mountSampler(document.querySelector(".listen")).catch(() => {
-  // The original links work even if streaming data is unreachable.
-})
+export function icon(name) {
+  return '<svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + paths[name] + '</svg>'
+}
+
+export function el(tag, cls, content) {
+  const node = document.createElement(tag)
+  if (cls) node.className = cls
+  if (content !== undefined) node.textContent = content
+  return node
+}
+
+export function action(label, symbol, cls, run, visible = false) {
+  const btn = el("button", cls)
+  btn.type = "button"
+  btn.setAttribute("aria-label", label)
+  btn.title = label
+  if (symbol) btn.innerHTML = icon(symbol)
+  if (visible) btn.append(document.createTextNode(label))
+  btn.addEventListener("click", run)
+  return btn
+}
+
+export function link(text, href, cls) {
+  const a = el("a", cls, text)
+  a.href = href
+  return a
+}
+
+export function clock(seconds) {
+  const n = Math.max(0, Math.round(seconds || 0))
+  const pad = value => String(value).padStart(2, "0")
+  return (n >= 3600 ? Math.floor(n / 3600) + ":" + pad(Math.floor(n / 60) % 60) :
+    Math.floor(n / 60)) + ":" + pad(n % 60)
+}
+
+export function report(event, song, extra = {}) {
+  window.beareabAnalytics?.track(event, {
+    project: song.album.artist, release_id: song.release, release_title: song.album.title,
+    track_id: song.key, track_title: song.title, track_number: song.number,
+    duration_seconds: Math.round(song.duration), ...extra
+  })
+}
+
+export function createPlayer(waves) {
+  const audio = new Audio()
+  audio.preload = "none"
+  audio.playsInline = true
+  audio.hidden = true
+  document.body.append(audio)
+  let active = null
+  let queue = []
+  let started = false
+  let engaged = false
+  let waitedFor = null
+  let pending = 0
+  const notify = new EventTarget()
+  const change = () => notify.dispatchEvent(new Event("change"))
+  let timer
+  const toast = el("div", "toast")
+  toast.setAttribute("role","status")
+  document.body.append(toast)
+
+  function announce(message) {
+    toast.textContent = message
+    clearTimeout(timer)
+    timer = setTimeout(() => { toast.textContent = "" }, 2000)
+  }
+
+  function toggle(song, order, start = true) {
+    if (!song) return
+    if (active === song && !audio.paused && start) {
+      audio.pause()
+      return
+    }
+    if (active !== song) {
+      audio.pause()
+      started = engaged = false
+      active = song
+      waitedFor = null
+      audio.src = song.source
+      if ("mediaSession" in navigator && window.MediaMetadata) {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: song.title, album: song.album.title, artist: song.album.artist,
+          artwork: [{src: song.meta.artwork, sizes:"700x700", type:"image/jpeg"}]
+        })
+      }
+    }
+    queue = order || song.album.tracks
+    change()
+    if (start) resume()
+  }
+
+  function resume() {
+    audio.play().catch(error => {
+      if (error.name !== "AbortError") announce("Audio unavailable. Try the download or Bandcamp.")
+      change()
+    })
+  }
+
+  function step(amount) {
+    const next = queue[queue.indexOf(active) + amount]
+    if (next) toggle(next, queue)
+    else if (amount < 0 && active) audio.currentTime = 0
+  }
+
+  function seek(song, order, fraction) {
+    if (active !== song) toggle(song, order, false)
+    const position = Math.min(1, Math.max(0, fraction))
+    if (audio.readyState > 0) {
+      audio.currentTime = position * audio.duration
+    } else {
+      waitedFor = active
+      pending = position
+      if (audio.networkState !== audio.NETWORK_LOADING && audio.paused) audio.load()
+    }
+    progress()
+  }
+
+  function progress() {
+    document.querySelectorAll("[data-scrub]").forEach(box => {
+      const here = active?.key === box.dataset.scrub
+      const total = Number(box.dataset.seconds)
+      const time = here ? (waitedFor === active ? pending * total : audio.currentTime) : 0
+      const fraction = here ? time / (audio.duration || total) : 0
+      const range = box.querySelector("input")
+      range.value = Math.round(fraction * 10000)
+      range.setAttribute("aria-valuetext", clock(time) + " of " + clock(total))
+      box.style.setProperty("--done", (100 * fraction) + "%")
+      box.querySelector(".time-now").textContent = clock(time)
+    })
+  }
+
+  function refresh() {
+    document.querySelectorAll("[data-toggle]").forEach(btn => {
+      const selected = active?.key === btn.dataset.toggle
+      const playing = selected && !audio.paused
+      if (btn.classList.contains("is-running") !== playing) {
+        btn.classList.toggle("is-running", playing)
+        btn.querySelector("svg").outerHTML = icon(playing ? "pause" : "play")
+      }
+      btn.setAttribute("aria-label", (playing ? "Pause " : "Play ") + btn.dataset.title)
+      btn.title = btn.getAttribute("aria-label")
+      btn.closest(".track-row, .record, .download-card")?.classList.toggle("is-active", selected)
+    })
+    document.body.classList.toggle("playing", !audio.paused)
+    progress()
+  }
+
+  function playButton(song, order, cls) {
+    const btn = action("Play " + song.title, "play", cls || "round-play", () => toggle(song,order))
+    btn.dataset.toggle = song.key
+    btn.dataset.title = song.title
+    return btn
+  }
+
+  function timeline(song, order, plain) {
+    const box = el("div","timeline" + (plain ? " flat" : ""))
+    box.dataset.scrub = song.key
+    box.dataset.seconds = song.duration
+    const surface = el("div","wave")
+    const range = el("input")
+    range.type = "range"
+    range.min = 0
+    range.max = 10000
+    range.value = 0
+    range.step = 1
+    range.setAttribute("aria-label", "Seek in " + song.title)
+    range.addEventListener("input", () => seek(song, order, Number(range.value)/10000))
+    range.addEventListener("keydown", event => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return
+      event.preventDefault()
+      const delta = (event.key === "ArrowRight" ? 5 : -5) / song.duration
+      seek(song, order, Number(range.value) / 10000 + delta)
+    })
+    const samples = waves[song.key]
+    if (!plain && samples) {
+      const peaks = []
+      for (let i=0; i<samples.length; i+=3) {
+        const amplitude = Math.max(2, Math.round((samples[i]+samples[i+1]+samples[i+2])/6))
+        peaks.push("M" + (i+1) + " " + (52-amplitude) + "v" + amplitude*2)
+      }
+      surface.innerHTML = '<svg viewBox="0 0 384 104" preserveAspectRatio="none" aria-hidden="true"><path d="' + peaks.join("") + '" stroke-width="1.9" stroke="currentColor"/></svg>'
+      surface.append(surface.firstChild.cloneNode(true))
+    } else surface.classList.add("no-wave")
+    surface.append(range)
+    box.append(surface,el("span","time-now","0:00"),el("span","time-total",clock(song.duration)))
+    return box
+  }
+
+  function controls(song, order, compact = false) {
+    const group = el("div","transport")
+    const steps = el("div","steps")
+    function skip(amount) {
+      const index = order.indexOf(song) + amount
+      return action(amount > 0 ? "Next track" : "Previous track", amount > 0 ? "next" : "previous", "skip", () => {
+        const item = order[(index+order.length)%order.length]
+        toggle(item, order)
+      })
+    }
+    if (order.length > 1) steps.append(skip(-1))
+    steps.append(playButton(song, order))
+    if (order.length > 1) steps.append(skip(1))
+    group.append(steps, timeline(song,order,compact))
+    return group
+  }
+
+  const bar = el("aside","now-bar night")
+  bar.setAttribute("aria-label","Now playing")
+  bar.hidden = true
+  document.body.append(bar)
+  let shown = null
+  let shownOrder
+  function refreshDock() {
+    if (active && (active !== shown || queue !== shownOrder)) {
+      shown = active
+      shownOrder = queue
+      const cover = el("img")
+      cover.alt = ""
+      cover.width = cover.height = 54
+      cover.src = active.meta.artwork
+      const info = link("", active.url,"bar-info")
+      const name = el("div")
+      name.append(el("strong",null,active.title),el("span",null,active.album.artist + " / " + active.album.title))
+      info.append(cover,name)
+      const wrap = el("div","shell")
+      const volume = el("input","volume")
+      volume.setAttribute("aria-label","Volume")
+      volume.type = "range"
+      volume.min = "0"
+      volume.max = "1"
+      volume.step = "0.02"
+      volume.value = audio.volume
+      volume.addEventListener("input", () => { audio.volume = Number(volume.value); audio.muted = false })
+      const mute = action("Mute","volume","mute", () => {
+        if (audio.volume === 0) {
+          audio.volume = 1
+          audio.muted = false
+        } else audio.muted = !audio.muted
+      })
+      audio.onvolumechange = () => {
+        const off = audio.muted || audio.volume === 0
+        mute.innerHTML = icon(off ? "mute" : "volume")
+        mute.setAttribute("aria-label", off ? "Unmute" : "Mute")
+        mute.title = mute.getAttribute("aria-label")
+        volume.value = audio.muted ? 0 : audio.volume
+      }
+      audio.onvolumechange()
+      const close = action("Stop and close player","close","close-bar", () => {
+        audio.pause()
+        active = shown = null
+        audio.removeAttribute("src")
+        audio.load()
+        if ("mediaSession" in navigator) navigator.mediaSession.metadata = null
+        change()
+      })
+      wrap.append(info,controls(active, queue, true),mute,volume,close)
+      bar.replaceChildren(wrap)
+    }
+    const inline = document.querySelector("main .transport [data-toggle]")
+    const rect = inline?.getBoundingClientRect()
+    const visible = active && (!inline || inline.dataset.toggle !== active.key ||
+      rect.bottom < document.querySelector(".site-header").offsetHeight || rect.top > window.innerHeight - 10)
+    bar.hidden = !visible
+    document.body.classList.toggle("docked", Boolean(visible))
+  }
+  function sync() { refreshDock(); refresh() }
+  audio.addEventListener("loadedmetadata", () => {
+    if (waitedFor && waitedFor === active) {
+      waitedFor = null
+      audio.currentTime = pending * audio.duration
+    }
+    progress()
+  })
+  audio.addEventListener("timeupdate", () => {
+    progress()
+    if (!active || !started || engaged) return
+    let listened = 0
+    for (let i=0; i<audio.played.length; i++) listened += audio.played.end(i) - audio.played.start(i)
+    if (listened >= 30) {
+      report("audio_engaged",active,{engagement_seconds:30})
+      engaged = true
+    }
+  })
+  audio.addEventListener("playing", () => {
+    if (!started && active) report("audio_start",active)
+    started = true
+    sync()
+  })
+  audio.addEventListener("play",sync)
+  audio.addEventListener("pause",sync)
+  audio.addEventListener("ended", () => {
+    if (active) report("audio_complete",active)
+    started = engaged = false
+    step(1)
+  })
+  if ("mediaSession" in navigator) {
+    const actions = { play:resume, pause:()=>audio.pause(), nexttrack:()=>step(1), previoustrack:()=>step(-1) }
+    for (const [name,fn] of Object.entries(actions)) {
+      try { navigator.mediaSession.setActionHandler(name, fn) } catch { /* Browser lacks this control. */ }
+    }
+  }
+  window.addEventListener("scroll",refreshDock,{passive:true})
+  window.addEventListener("resize",refreshDock)
+  audio.addEventListener("error", () => {
+    if (active) announce("Audio unavailable. Try the download or Bandcamp.")
+  })
+  return {
+    get active(){return active}, get queue(){return queue},
+    toggle, controls, playButton, sync, announce,
+    onChange(fn){ notify.addEventListener("change", fn) }
+  }
+}

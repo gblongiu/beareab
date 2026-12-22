@@ -1,552 +1,485 @@
-const playerMounts = document.querySelectorAll("[data-release-player]");
-const releaseDetails = document.querySelectorAll(".release-details");
-const activeAudio = new Set();
-let catalogRequest;
+import {action, clock, createPlayer, el, icon, link, report} from "./listen.js?v=20261222-1"
 
-function formatTime(rawSeconds) {
-  const seconds = Math.max(0, Math.round(Number(rawSeconds) || 0));
-  const hours = Math.floor(seconds / 3600);
-  const minutes = Math.floor((seconds % 3600) / 60);
-  const remainder = seconds % 60;
-
-  if (hours > 0) {
-    return `${hours}:${String(minutes).padStart(2, "0")}:${String(remainder).padStart(2, "0")}`;
+const one = (selector, parent=document) => parent.querySelector(selector)
+const all = (selector, parent=document) => [...parent.querySelectorAll(selector)]
+const menu = one(".menu-toggle")
+function toggleMenu(open) {
+  if (menu.getAttribute("aria-expanded") === String(open)) return
+  menu.setAttribute("aria-expanded", String(open))
+  menu.textContent = open ? "Close" : "Menu"
+  one(".site-header").classList.toggle("open", open)
+}
+one("#navigation").before(menu)
+menu.hidden = false
+menu.addEventListener("click", () => toggleMenu(menu.getAttribute("aria-expanded") !== "true"))
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+    toggleMenu(false)
+    menu.focus()
   }
+})
+document.addEventListener("click", e => {
+  if (!menu.contains(e.target)) toggleMenu(false)
+})
 
-  return `${minutes}:${String(remainder).padStart(2, "0")}`;
+async function load(filename) {
+  const r = await fetch("/" + filename + ".json?v=20261222-1")
+  if (!r.ok) throw new Error("Unavailable " + filename)
+  return r.json()
 }
 
-function makeElement(tag, className, text) {
-  const element = document.createElement(tag);
-  if (className) element.className = className;
-  if (text !== undefined) element.textContent = text;
-  return element;
+const [albums, data, lyrics, waves] = await Promise.all([
+  load("music-catalog"), load("music-release-metadata"), load("music-lyrics").catch(()=>({})),
+  load("waveforms").catch(()=>({}))
+])
+const player = createPlayer(waves)
+const releases = Object.keys(albums)
+const tracks = releases.flatMap(id => {
+  const album = albums[id]
+  return album.tracks.map(song => {
+    const key = id + ":" + song.number
+    const anchor = id + "-track-" + song.number
+    const page = "/music/" + id + "/"
+    const words = lyrics[key]
+    return Object.assign(song, { album, key, release:id, meta:data[id], anchor, page, words,
+      url: page + "#" + anchor,
+      sheet: words ? page + "lyrics/" + song.title.toLowerCase() + "/" : null
+    })
+  })
+})
+const record = id => Object.hasOwn(albums,id) ? albums[id] : null
+const single = song => song.album.tracks.length === 1
+const art = (song,size=700) => song.meta.artwork.replace("/downloads/","/optimized/").replace(".jpg","-" + size + ".webp")
+function artwork(song, small=false) {
+  const img = el("img")
+  img.alt = small ? "" : song.meta.artworkAlt
+  img.width = img.height = small ? 64 : 700
+  img.src = art(song, small ? 480 : 700)
+  return img
 }
 
-function trackEvent(name, parameters) {
-  window.beareabAnalytics?.track(name, parameters);
+function openPanel(label, content) {
+  const dialog = el("dialog","drawer")
+  const head = el("div","dialog-head")
+  dialog.setAttribute("aria-label", label)
+  head.append(el("h2",null,label),action("Close","close","dismiss",()=>dialog.close()))
+  dialog.append(head,content)
+  dialog.addEventListener("close",()=>dialog.remove(),{once:true})
+  dialog.addEventListener("click",event=>{
+    if (event.target !== dialog) return
+    const r = dialog.getBoundingClientRect()
+    if (event.clientX < r.x || event.clientX > r.right || event.clientY < r.y || event.clientY > r.bottom) dialog.close()
+  })
+  document.body.append(dialog)
+  dialog.showModal()
+  return dialog
 }
 
-function renderLyrics(container, title, track, lyrics) {
-  const body = container.querySelector(".player-lyrics-copy");
-  const lyricText = lyrics || "";
-
-  container.setAttribute("aria-label", `Lyrics for ${title}`);
-  body.replaceChildren();
-
-  if (lyricText) {
-    lyricText.split(/\n{2,}/).forEach((stanza) => {
-      const paragraph = makeElement("p");
-      stanza.split("\n").forEach((line, index) => {
-        if (index > 0) paragraph.append(document.createElement("br"));
-        paragraph.append(document.createTextNode(line));
-      });
-      body.append(paragraph);
-    });
-    if (track.lyricsCredit || track.credits) {
-      body.append(makeElement("p", "lyrics-credit", track.lyricsCredit || track.credits));
-    }
-    return;
-  }
-
-  body.append(
-    makeElement(
-      "p",
-      "lyrics-unavailable",
-      track.lyricsNote || "No lyrics are published for this track."
-    )
-  );
+function lyricPanel(song) {
+  const text = el("div","dialog-content song-lyrics")
+  text.append(el("p","eyebrow",song.album.artist + " / " + song.album.title))
+  for (const verse of song.words.split(/\n\n+/)) text.append(el("p","verse",verse))
+  for (const note of [song.credits, song.lyricsCredit]) if (note) text.append(el("p","lyrics-credit",note))
+  text.append(link("Open lyric page ↗",song.sheet,"more"))
+  const dialog = openPanel(song.title,text)
+  one(".dialog-head",dialog).prepend(player.playButton(song,song.album.tracks))
+  player.sync()
+  report("lyrics_view",song)
 }
 
-function renderPlayer(mount, releaseId, release, lyricCatalog) {
-  const tracks = release.tracks;
-  const requestedTrackNumber = Number(mount.dataset.initialTrack);
-  const requestedTrackIndex = tracks.findIndex(
-    (track) => track.number === requestedTrackNumber
-  );
-  let currentIndex = requestedTrackIndex >= 0 ? requestedTrackIndex : 0;
-  let lyricsIndex = null;
-  let sourceIndex = -1;
-  let playbackStarted = false;
-  let engagedSent = false;
-  let listenedMilliseconds = 0;
-  let lastPlayingTick = 0;
-
-  const audio = document.createElement("audio");
-  audio.preload = "none";
-  audio.setAttribute("playsinline", "");
-  activeAudio.add(audio);
-
-  const player = makeElement("div", "archive-player");
-  player.dataset.releaseId = releaseId;
-  player.classList.toggle("is-single-track", tracks.length === 1);
-
-  const stage = makeElement("div", "player-stage");
-  const playButton = makeElement("button", "player-play");
-  playButton.type = "button";
-  const releaseArtwork = mount
-    .closest(".download-card")
-    ?.querySelector(":scope > picture img, :scope > img");
-  if (releaseArtwork) {
-    const playArtwork = document.createElement("img");
-    playArtwork.className = "player-play-artwork";
-    playArtwork.src = releaseArtwork.currentSrc || releaseArtwork.src;
-    playArtwork.alt = "";
-    playArtwork.loading = "lazy";
-    playArtwork.decoding = "async";
-    playArtwork.setAttribute("aria-hidden", "true");
-    playButton.append(playArtwork);
+function files(song) {
+  const content = el("div","dialog-content")
+  const options = el("div","format-options")
+  for (const file of song.meta.downloads) {
+    const a=link("",file.url,"format-option")
+    a.setAttribute("aria-label",file.label)
+    a.append(el("span","format-name",file.name),el("span","format-detail",file.size))
+    options.append(a)
   }
-  const playGlyph = makeElement("span", "player-play-glyph");
-  playGlyph.setAttribute("aria-hidden", "true");
-  playButton.append(playGlyph);
+  downloadLabels(options,song)
+  content.append(el("p",null,song.meta.rightsNote || "Choose a format. Each ZIP includes the cover art."),options)
+  if(song.release==="eyesplice-split")content.append(link("Complete split ↗","https://eyesplicenoiserock.bandcamp.com/album/eyesplice-beareab-split","more"))
+  openPanel("Download " + song.album.title,content)
+}
 
-  const nowPlaying = makeElement("div", "player-now-playing");
-  const trackPosition = makeElement("span", "player-position");
-  const trackTitle = makeElement("strong", "player-track-title");
-  const trackCredit = makeElement("span", "player-track-credit");
-  nowPlaying.append(trackPosition, trackTitle, trackCredit);
-
-  const clock = makeElement("span", "player-clock");
-  stage.append(playButton, nowPlaying, clock);
-
-  const progressWrap = makeElement("div", "player-progress-wrap");
-  const progress = document.createElement("input");
-  progress.className = "player-progress";
-  progress.type = "range";
-  progress.min = "0";
-  progress.max = "1000";
-  progress.value = "0";
-  progress.step = "1";
-  progress.setAttribute("aria-label", "Seek");
-  progressWrap.append(progress);
-
-  const tools = makeElement("div", "player-tools");
-  const skipControls = makeElement("div", "player-skip");
-  const previousButton = makeElement("button", "player-step", "Previous");
-  const nextButton = makeElement("button", "player-step", "Next");
-  previousButton.type = "button";
-  nextButton.type = "button";
-  skipControls.append(previousButton, nextButton);
-
-  const volumeLabel = makeElement("label", "player-volume");
-  const volumeText = makeElement("span", null, "Volume");
-  const volume = document.createElement("input");
-  volume.type = "range";
-  volume.min = "0";
-  volume.max = "1";
-  volume.value = "1";
-  volume.step = "0.05";
-  volume.setAttribute("aria-label", "Volume");
-  volumeLabel.append(volumeText, volume);
-
-  tools.append(skipControls, volumeLabel);
-
-  const trackList = makeElement("ol", "player-tracklist");
-  const lyricsId = `lyrics-${releaseId}`;
-  const trackItems = [];
-  const lyricsButtons = [];
-  const trackButtons = tracks.map((track, index) => {
-    const item = makeElement("li", "player-track-item");
-    item.id = `${releaseId}-track-${track.number}`;
-    const button = makeElement("button", "player-track");
-    button.type = "button";
-    button.dataset.trackIndex = String(index);
-    button.setAttribute("aria-label", `Play ${track.title}`);
-
-    const number = makeElement("span", "player-track-number", String(track.number).padStart(2, "0"));
-    const title = makeElement("span", "player-track-name", track.title);
-    const duration = makeElement("span", "player-track-duration", formatTime(track.duration));
-
-    button.append(number, title, duration);
-    item.append(button);
-
-    const publishedLyrics = lyricCatalog[`${releaseId}:${track.number}`];
-    if (publishedLyrics) {
-      const lyricsButton = makeElement("button", "player-track-lyrics", "Lyrics");
-      lyricsButton.type = "button";
-      lyricsButton.setAttribute("aria-expanded", "false");
-      lyricsButton.setAttribute("aria-controls", lyricsId);
-      lyricsButton.setAttribute("aria-label", `Show lyrics for ${track.title}`);
-      item.append(lyricsButton);
-      lyricsButtons.push(lyricsButton);
-    } else {
-      lyricsButtons.push(null);
-    }
-
-    trackList.append(item);
-    trackItems.push(item);
-    return button;
-  });
-
-  const lyricsPanel = makeElement("div", "player-lyrics");
-  lyricsPanel.id = lyricsId;
-  lyricsPanel.setAttribute("role", "region");
-  lyricsPanel.hidden = true;
-  const lyricsCopy = makeElement("div", "player-lyrics-copy");
-  lyricsPanel.append(lyricsCopy);
-  trackItems[0].append(lyricsPanel);
-
-  const status = makeElement("p", "player-status");
-  status.setAttribute("role", "status");
-  status.setAttribute("aria-live", "polite");
-
-  player.append(audio, stage, progressWrap, tools, trackList, status);
-  mount.replaceChildren(player);
-
-  function eventParameters(index = currentIndex) {
-    const track = tracks[index];
-    return {
-      project: release.artist,
-      release_id: releaseId,
-      release_title: release.title,
-      track_id: `${releaseId}:${track.number}`,
-      track_title: track.title,
-      track_number: track.number,
-      duration_seconds: Math.round(track.duration)
-    };
-  }
-
-  function resetPlaybackCycle() {
-    playbackStarted = false;
-    engagedSent = false;
-    listenedMilliseconds = 0;
-    lastPlayingTick = 0;
-  }
-
-  function stopListeningClock() {
-    if (!lastPlayingTick) return;
-    listenedMilliseconds += performance.now() - lastPlayingTick;
-    lastPlayingTick = 0;
-  }
-
-  function ensureSource() {
-    if (sourceIndex === currentIndex) return;
-    audio.src = tracks[currentIndex].source;
-    sourceIndex = currentIndex;
-    audio.load();
-  }
-
-  function setPlayState(isPlaying) {
-    playButton.setAttribute(
-      "aria-label",
-      `${isPlaying ? "Pause" : "Play"} ${tracks[currentIndex].title}`
-    );
-    player.classList.toggle("is-playing", isPlaying);
-  }
-
-  function updateTrackDisplay() {
-    const track = tracks[currentIndex];
-
-    trackPosition.textContent = `Track ${currentIndex + 1} of ${tracks.length}`;
-    trackTitle.textContent = track.title;
-    trackCredit.textContent = track.credits || "";
-    trackCredit.hidden = !track.credits;
-    clock.textContent = `0:00 / ${formatTime(track.duration)}`;
-    progress.value = "0";
-    progress.style.setProperty("--progress", "0%");
-    progress.setAttribute("aria-label", `Seek in ${track.title}`);
-    progress.setAttribute("aria-valuetext", `0:00 of ${formatTime(track.duration)}`);
-    previousButton.disabled = currentIndex === 0;
-    nextButton.disabled = currentIndex === tracks.length - 1;
-    setPlayState(false);
-
-    trackButtons.forEach((button, index) => {
-      if (index === currentIndex) {
-        button.setAttribute("aria-current", "true");
-      } else {
-        button.removeAttribute("aria-current");
-      }
-      trackItems[index].classList.toggle("is-current", index === currentIndex);
-    });
-  }
-
-  function toggleLyrics(index) {
-    const button = lyricsButtons[index];
-    if (!button) return;
-
-    const isSameOpenPanel = lyricsIndex === index && !lyricsPanel.hidden;
-    lyricsButtons.forEach((lyricsButton, buttonIndex) => {
-      if (!lyricsButton) return;
-      const willBeOpen = !isSameOpenPanel && buttonIndex === index;
-      lyricsButton.setAttribute("aria-expanded", String(willBeOpen));
-      lyricsButton.setAttribute(
-        "aria-label",
-        `${willBeOpen ? "Hide" : "Show"} lyrics for ${tracks[buttonIndex].title}`
-      );
-    });
-
-    if (isSameOpenPanel) {
-      lyricsPanel.hidden = true;
-      lyricsIndex = null;
-      return;
-    }
-
-    const track = tracks[index];
-    const publishedLyrics = lyricCatalog[`${releaseId}:${track.number}`] || "";
-    trackItems[index].append(lyricsPanel);
-    renderLyrics(lyricsPanel, track.title, track, publishedLyrics);
-    lyricsPanel.hidden = false;
-    lyricsIndex = index;
-    trackEvent("lyrics_view", eventParameters(index));
-  }
-
-  async function playCurrent() {
-    ensureSource();
+function downloadLabels(parent,song) {
+  all(".format-option",parent).forEach(a => {
+    a.dataset.release = song.release
+    a.dataset.artist = song.album.artist
+    a.dataset.title = song.album.title
+  })
+}
+function copyButton(song, path=song.url) {
+  return action("Copy song link","link","copy-link",async () => {
+    const url = new URL(path,location.origin).href
     try {
-      await audio.play();
-      status.textContent = "";
+      await navigator.clipboard.writeText(url)
+      player.announce("Link copied for " + song.title)
     } catch {
-      status.textContent = "Playback could not begin. Downloads remain available below.";
+      const box = el("div","dialog-content")
+      const text = el("input")
+      text.setAttribute("aria-label","Song link")
+      text.value = url
+      text.readOnly = true
+      box.append(text)
+      openPanel("Copy song link",box)
+      text.select()
     }
-  }
-
-  function selectTrack(index, shouldPlay = true) {
-    if (index < 0 || index >= tracks.length) return;
-
-    if (currentIndex !== index) {
-      audio.pause();
-      currentIndex = index;
-      sourceIndex = -1;
-      resetPlaybackCycle();
-      updateTrackDisplay();
-
-    }
-
-    if (shouldPlay) playCurrent();
-  }
-
-  playButton.addEventListener("click", () => {
-    if (audio.paused) {
-      playCurrent();
-    } else {
-      audio.pause();
-    }
-  });
-
-  previousButton.addEventListener("click", () => selectTrack(currentIndex - 1));
-  nextButton.addEventListener("click", () => selectTrack(currentIndex + 1));
-
-  trackButtons.forEach((button, index) => {
-    button.addEventListener("click", () => selectTrack(index));
-  });
-
-  lyricsButtons.forEach((button, index) => {
-    button?.addEventListener("click", () => toggleLyrics(index));
-  });
-
-  progress.addEventListener("input", () => {
-    ensureSource();
-    const duration = Number.isFinite(audio.duration) ? audio.duration : tracks[currentIndex].duration;
-    const seekTime = (Number(progress.value) / 1000) * duration;
-
-    if (audio.readyState === 0) {
-      audio.addEventListener(
-        "loadedmetadata",
-        () => {
-          audio.currentTime = seekTime;
-        },
-        { once: true }
-      );
-    } else {
-      audio.currentTime = seekTime;
-    }
-  });
-
-  volume.addEventListener("input", () => {
-    audio.volume = Number(volume.value);
-    volume.style.setProperty("--volume", `${Number(volume.value) * 100}%`);
-  });
-
-  audio.addEventListener("playing", () => {
-    activeAudio.forEach((otherAudio) => {
-      if (otherAudio !== audio && !otherAudio.paused) otherAudio.pause();
-    });
-
-    setPlayState(true);
-    if (!lastPlayingTick) lastPlayingTick = performance.now();
-
-    if (!playbackStarted) {
-      playbackStarted = true;
-      trackEvent("audio_start", eventParameters());
-    }
-  });
-
-  audio.addEventListener("pause", () => {
-    stopListeningClock();
-    setPlayState(false);
-  });
-
-  ["waiting", "stalled", "seeking"].forEach((eventName) => {
-    audio.addEventListener(eventName, stopListeningClock);
-  });
-
-  audio.addEventListener("seeked", () => {
-    if (!audio.paused && !audio.ended && !lastPlayingTick) {
-      lastPlayingTick = performance.now();
-    }
-  });
-
-  audio.addEventListener("timeupdate", () => {
-    const duration = Number.isFinite(audio.duration) ? audio.duration : tracks[currentIndex].duration;
-    const ratio = duration > 0 ? audio.currentTime / duration : 0;
-    const elapsed = Math.min(duration, audio.currentTime);
-
-    progress.value = String(Math.round(ratio * 1000));
-    progress.style.setProperty("--progress", `${ratio * 100}%`);
-    clock.textContent = `${formatTime(elapsed)} / ${formatTime(duration)}`;
-    progress.setAttribute(
-      "aria-valuetext",
-      `${formatTime(elapsed)} of ${formatTime(duration)}`
-    );
-
-    if (lastPlayingTick && !engagedSent) {
-      const cumulative = listenedMilliseconds + (performance.now() - lastPlayingTick);
-      if (cumulative >= 30000) {
-        engagedSent = true;
-        trackEvent("audio_engaged", {
-          ...eventParameters(),
-          engagement_seconds: 30
-        });
-      }
-    }
-  });
-
-  audio.addEventListener("ended", () => {
-    trackEvent("audio_complete", eventParameters());
-    resetPlaybackCycle();
-
-    if (currentIndex < tracks.length - 1) {
-      selectTrack(currentIndex + 1);
-    } else {
-      setPlayState(false);
-      progress.value = "0";
-      progress.style.setProperty("--progress", "0%");
-    }
-  });
-
-  audio.addEventListener("error", () => {
-    setPlayState(false);
-    status.textContent = "This stream could not be loaded. Downloads remain available below.";
-  });
-
-  updateTrackDisplay();
-  volume.style.setProperty("--volume", "100%");
+  })
 }
 
-function openReleaseFromHash() {
-  if (!window.location.hash) return;
-
-  const target = document.getElementById(window.location.hash.slice(1));
-  const card = target?.closest(".download-card");
-  const release = card?.querySelector(".release-details");
-  if (release) {
-    release.open = true;
-    mountReleasePlayer(release);
+function trackList(order, inDialog=false) {
+  const list=el("ol","track-list")
+  for (const song of order) {
+    const row = el("li","track-row")
+    if (!inDialog) row.id = song.anchor
+    const play = player.playButton(song,order,"track-start")
+    play.prepend(el("span","track-no",String(song.number).padStart(2,"0")))
+    play.append(el("span","track-title",song.title))
+    row.append(play)
+    if (song.words) row.append(link("Lyrics",song.sheet,"words-link"))
+    row.append(el("span","duration",clock(song.duration)),copyButton(song))
+    if (song.credits) row.append(el("p","credit",song.credits))
+    if (song.lyricsCredit) row.append(el("p","credit",song.lyricsCredit))
+    list.append(row)
   }
+  return list
 }
 
-function loadCatalog() {
-  if (!catalogRequest) {
-    catalogRequest = Promise.all([
-      fetch("/music-catalog.json?v=20260727-2").then((response) => {
-        if (!response.ok) throw new Error("Catalog request failed");
-        return response.json();
-      }),
-      fetch("/music-lyrics.json?v=20260727-2").then((response) => {
-        if (!response.ok) throw new Error("Lyrics request failed");
-        return response.json();
-      })
-    ]);
-  }
-
-  return catalogRequest;
+const showQueue = song => {
+  const box=el("div","dialog-content")
+  box.append(trackList(song.album.tracks,true),link("Full release ↗",song.page,"more"))
+  const dialog = openPanel(song.album.title,box)
+  dialog.addEventListener("click",event=>{ if (event.target.closest(".track-start")) dialog.close() })
+  player.sync()
 }
 
-function restoreCurrentHashPosition(mount) {
-  if (!window.location.hash) return;
-
-  const hash = window.location.hash;
-  const target = document.getElementById(hash.slice(1));
-  const card = mount.closest(".download-card");
-  if (!target || !card?.contains(target)) return;
-
-  const scrollToTarget = () => {
-    if (window.location.hash !== hash || !target.isConnected) return;
-    target.scrollIntoView({ block: "start", behavior: "auto" });
-  };
-  const scheduleAfterLayout = () => {
-    window.setTimeout(() => {
-      requestAnimationFrame(() => {
-        requestAnimationFrame(scrollToTarget);
-      });
-    }, 0);
-  };
-
-  if (document.readyState === "complete") {
-    scheduleAfterLayout();
-  } else {
-    window.addEventListener("load", scheduleAfterLayout, { once: true });
+function sleeve(root, song, artLink) {
+  const disc = el("span","disc")
+  const label = el("span","disc-label")
+  label.append(el("b",null,song.album.artist),el("small",null,String(new Date(song.meta.date).getUTCFullYear())))
+  disc.setAttribute("aria-hidden","true")
+  disc.append(label)
+  artLink.prepend(disc)
+  const counter = el("div","browse-releases")
+  const index = releases.indexOf(song.release)
+  function move(amount) {
+    const id = releases[(index + amount + releases.length) % releases.length]
+    const target = albums[id].tracks[0]
+    featured(root, target, true)
+    player.sync()
+    const key=amount===1 ? ".next-release" : ".previous-release"
+    one(key,root).focus({preventScroll:true})
   }
-
-  document.fonts?.ready.then(() => {
-    scheduleAfterLayout();
-  }).catch(() => {
-    // Font loading must never block fragment navigation.
-  });
+  const position=el("span","micro",String(index+1).padStart(2,"0")+" / "+releases.length)
+  position.setAttribute("aria-label","Release " + (index+1) + " of " + releases.length)
+  counter.append(action("Previous release","back","previous-release",()=>move(-1)),position,
+    action("Next release","forward","next-release",()=>move(1)))
+  return counter
 }
 
-function mountPlayer(mount) {
-  if (!mount || mount.dataset.playerState) return;
+function featured(root, song, isCatalog) {
+  if (one("[data-scrub]", root)?.dataset.scrub === song.key) return
+  const id = song.release
+  const {album,meta}=song
+  const order = isCatalog ? tracks.filter(item => item.album.artist === album.artist) : album.tracks
+  const group = el("div","shell release-layout")
+  const artLink = isCatalog ? link("",song.page,"art-slot") : el("div","art-slot")
+  if (isCatalog) artLink.setAttribute("aria-label","Open " + album.title)
+  const cover=artwork(song)
+  artLink.append(cover)
+  const info = el("div","record-info")
+  const label = el("div","byline")
+  const date = new Date(meta.date + "T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})
+  const type=id==="eyesplice-split" ? "Split" : meta.releaseType.replace("Release","")
+  label.append(el("span","eyebrow",album.artist),el("span",null,type),el("span",null,date))
+  const title=el(isCatalog?"h2":"h1",album.title.length>9?"long-title":"")
+  if (isCatalog) title.append(link(album.title,song.page))
+  else title.textContent = album.title
+  const intro = el("div","release-intro")
+  if(isCatalog) {
+    const top = el("div","feature-top")
+    top.append(label,sleeve(root,song,artLink))
+    title.setAttribute("aria-live","polite")
+    intro.append(top,title)
+  } else intro.append(label,title)
+  const note = el("p","record-text",meta.description)
+  const playerWrap = el("div","console")
+  if (!single(song)) {
+    const track = el("div","playing-title")
+    track.append(el("span","track-no",String(song.number).padStart(2,"0")),el("strong",null,song.title))
+    if (isCatalog) track.append(action("Track list","list","tiny-link",()=>showQueue(song),true))
+    playerWrap.append(track)
+  }
+  playerWrap.append(player.controls(song,order))
+  const options = el("div","record-links")
+  if (song.words) options.append(action("Lyrics","lyrics","",()=>lyricPanel(song),true))
+  options.append(action("Download","download","",()=>files(song),true))
+  options.append(link("Bandcamp ↗",meta.bandcamp),copyButton(song))
+  if (id==="eyesplice-split") note.append(document.createTextNode(" "),link("All four songs ↗","https://eyesplicenoiserock.bandcamp.com/album/eyesplice-beareab-split"))
+  info.append(intro,note,playerWrap,options)
+  group.append(artLink,info)
+  root.style.setProperty("--cover", 'url("' + art(song,480) + '")')
+  root.dataset.tone=id
+  root.replaceChildren(group)
+}
 
-  mount.dataset.playerState = "loading";
-  mount.setAttribute("aria-busy", "true");
+let changed = ()=>{}
+let fragment = ()=>{}
+function home() {
+  const slot=one("[data-home-player]")
+  const picks = all("[data-song]").map(a => {
+    const song=albums[a.dataset.release].tracks.find(t=>t.number===Number(a.dataset.number))
+    return {song,a,slug:a.dataset.song}
+  })
+  const order=picks.map(p=>p.song)
+  function show(song) {
+    if (one("[data-scrub]", slot)?.dataset.scrub === song.key) return
+    const slug = picks.find(p=>p.song===song)?.slug
+    if (!slug) return
+    const caption = el("div","home-caption")
+    const name = link(song.title,song.page,"home-title")
+    const labels=el("div")
+    const source = single(song) ? "Single" : song.album.title
+    labels.append(el("span","micro",source + " · " + song.meta.date.slice(0,4)),name)
+    const pic=link("",song.page,"mini-cover")
+    pic.append(artwork(song,true))
+    pic.setAttribute("aria-label","Open " + song.album.title)
+    caption.append(pic,labels,copyButton(song,"/#"+slug))
+    const actions = el("div","home-actions")
+    actions.append(action("Lyrics","lyrics","",()=>lyricPanel(song),true),
+      action("Download","download","",()=>files(song),true),link("Bandcamp ↗",song.meta.bandcamp))
+    slot.replaceChildren(caption,player.controls(song,order),actions)
+  }
+  for (const pick of picks) {
+    const button=player.playButton(pick.song,order,"card-play")
+    pick.a.replaceWith(button)
+  }
+  changed=()=>{ if(order.includes(player.active)) show(player.active) }
+  fragment=()=>{
+    const requested=picks.find(p=>"#"+p.slug===location.hash)
+    show(requested?.song || (order.includes(player.active)?player.active:order[0]))
+    if(requested)window.scrollTo({top:0,behavior:"instant"})
+  }
+  fragment()
+}
 
-  loadCatalog()
-    .then(([catalog, lyrics]) => {
-      const releaseId = mount.dataset.releasePlayer;
-      const release = catalog[releaseId];
+function releasePage(main) {
+  const album=record(main.dataset.release)
+  let song=album.tracks.find(t=>"#"+t.anchor===location.hash) ||
+    album.tracks.find(t=>t===player.active) || album.tracks[0]
+  const show=s=>featured(one("[data-release-hero]"),s,false)
+  show(song)
+  const mount = one("[data-release-player]")
+  mount.replaceChildren(trackList(album.tracks))
+  downloadLabels(main,song)
+  changed=()=>{if (album.tracks.includes(player.active))show(player.active)}
+  fragment=()=>{
+    const next=album.tracks.find(t=>"#"+t.anchor===location.hash)
+    if (next) { show(next); window.scrollTo({top:0,behavior:"instant"}) }
+  }
+  fragment()
+}
 
-      if (!release) {
-        throw new Error(`Player data is unavailable for ${releaseId}`);
-      }
+function sheet(main) {
+  const album = record(main.dataset.release)
+  const song = album.tracks.find(t=>t.number===Number(main.dataset.track))
+  const mount=one("[data-lyric-player]")
+  mount.id=song.anchor
+  mount.replaceChildren(player.controls(song,[song]),copyButton(song,song.sheet))
+  downloadLabels(main,song)
+  report("lyrics_view",song)
+}
 
-      renderPlayer(mount, releaseId, release, lyrics);
-      mount.dataset.playerState = "ready";
-      restoreCurrentHashPosition(mount);
+function catalog() {
+  const feature=one("[data-catalog-player]")
+  const menu=one(".catalog-nav nav")
+  const input=one("#find")
+  const results=one("#matches")
+  const count=one(".result-count")
+  const clean=s=>s.toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9]+/g," ").trim()
+  let filter="catalog"
+  const sections=all(".download-catalog")
+  const show=song=>featured(feature,song,true)
+  const view=one(".view-switch")
+  let tracksMode=false
+  view.hidden=false
+  for (const btn of all("button",view)) {
+    const isTracks=btn.dataset.mode==="tracks"
+    btn.insertAdjacentHTML("afterbegin",icon(isTracks?"list":"grid"))
+    btn.addEventListener("click",()=>{
+      tracksMode=isTracks
+      input.value=""
+      redraw()
     })
-    .catch(() => {
-      mount.dataset.playerState = "error";
-      const fallbackNote = mount.querySelector(".player-fallback-note");
-      if (fallbackNote) {
-        fallbackNote.textContent =
-          "The interactive player could not load. The track list and downloads remain available.";
-      }
-    })
-    .finally(() => {
-      mount.removeAttribute("aria-busy");
-    });
-}
-
-function mountReleasePlayer(release) {
-  mountPlayer(release?.querySelector("[data-release-player]"));
-}
-
-releaseDetails.forEach((release) => {
-  release.addEventListener("toggle", () => {
-    if (release.open) {
-      mountReleasePlayer(release);
-    } else {
-      release.querySelector("audio")?.pause();
+  }
+  const cards=all(".download-card")
+  for (const card of cards) {
+    const id=card.id.replace(/-download$/,"")
+    const album=record(id)
+    const picture=one("picture",card)
+    const cover=link("","/music/"+id+"/","cover")
+    cover.setAttribute("aria-label","Open " + album.title)
+    picture.replaceWith(cover)
+    cover.append(picture)
+    const play = player.playButton(album.tracks[0],album.tracks,"card-play")
+    play.dataset.title=album.title
+    card.append(play)
+    const overview=one(".release-overview",card)
+    const meta=one(".release-meta",overview)
+    const type=id==="eyesplice-split"?"Split":data[id].releaseType.replace("Release","")
+    meta.textContent = type + " · " + data[id].date.slice(0,4) + " · " + clock(album.tracks.reduce((a,s)=>a+s.duration,0))
+    overview.append(meta)
+    one("details",card).hidden=true
+  }
+  function redraw() {
+    const q=clean(input.value)
+    all("a",menu).forEach(a=>a.setAttribute("aria-current",String(a.hash==="#"+filter)))
+    const list=Boolean(q) || tracksMode
+    for(const btn of all("button",view)) btn.setAttribute("aria-pressed",String((btn.dataset.mode==="tracks")===list))
+    for (const section of sections) section.hidden=list || (filter!=="catalog" && section.id!==filter)
+    results.replaceChildren()
+    results.hidden=!list
+    count.textContent=""
+    if (!list) {
+      player.sync()
+      return
     }
-  });
+    const found=tracks.filter(song=>(filter==="catalog" || filter===song.album.artist) &&
+      [song.title,song.album.title,song.album.artist,song.words||""].some(text=>clean(text).includes(q)))
+    if(q) count.textContent = found.length ? found.length + (found.length===1?" track":" tracks") :
+      "No matches. Try a shorter title or a few words from a song."
+    for (const song of found) {
+      const row=el("article","result")
+      const detail=link("",song.url,"result-info")
+      const words=el("div")
+      words.append(el("strong",null,song.title),el("small",null,song.album.artist+" / "+song.album.title))
+      if(q && song.words) {
+        const match = song.words.split("\n").find(line=>clean(line).includes(q))
+        if(match)words.append(el("span","snippet","“"+match+"”"))
+      }
+      const thumbnail=artwork(song,true)
+      thumbnail.loading="lazy"
+      detail.append(thumbnail,words)
+      row.append(player.playButton(song,found),detail)
+      if(song.words)row.append(link("Lyrics",song.sheet,"words-link"))
+      row.append(el("span","duration",clock(song.duration)))
+      results.append(row)
+    }
+    player.sync()
+  }
+  one(".search-tools").hidden=false
+  input.addEventListener("input",redraw)
+  menu.addEventListener("click",event=>{
+    const a=event.target.closest("a")
+    if (!a || event.ctrlKey || event.metaKey || event.shiftKey) return
+    event.preventDefault()
+    filter=a.hash.slice(1)
+    history.replaceState(null,"",a.hash)
+    redraw()
+  })
+  fragment=()=>{
+    const hash=location.hash.slice(1)
+    if(["beareab","ucygrx","catalog"].includes(hash)) {
+      filter=hash
+      redraw()
+      if (hash!=="catalog" && !player.active)show(tracks.find(t=>t.album.artist===hash))
+      one("#catalog").scrollIntoView({behavior:"instant"})
+      return
+    }
+    const song=tracks.find(t=>t.anchor===hash) || record(hash.replace(/-download$/,""))?.tracks[0]
+    if(song) {
+      show(song)
+      window.scrollTo({top:0,behavior:"instant"})
+    }
+  }
+  show(player.active || tracks[0])
+  changed=()=>{if(player.active)show(player.active)}
+  one("main").classList.add("ready")
+  redraw()
+  fragment()
+}
 
-  if (release.open) mountReleasePlayer(release);
-});
+function mount() {
+  const main=one("main")
+  changed=()=>{}
+  fragment=()=>{}
+  if (one("[data-home-player]")) home()
+  else if (one("[data-catalog-player]")) catalog()
+  else if (main.classList.contains("release-page")) releasePage(main)
+  else if (main.classList.contains("lyric-page")) sheet(main)
+  player.sync()
+  window.beareabAnalytics?.refresh?.()
+}
+player.onChange(()=>{
+  const prev=document.activeElement
+  const skip=prev.closest(".transport") && prev.matches(".skip") ? prev.title : null
+  const container=prev.closest(".now-bar") ? ".now-bar" : "main"
+  changed()
+  player.sync()
+  if(skip && !prev.isConnected) {
+    all(container+" .skip").find(x=>x.title===skip)?.focus({preventScroll:true})
+  }
+})
+window.addEventListener("hashchange",()=>{fragment();player.sync()})
+mount()
 
-playerMounts.forEach((mount) => {
-  if (!mount.closest(".release-details")) mountPlayer(mount);
-});
+// Preserve playback only while the listener has a track loaded. Serve normal
+// links otherwise. Keep document metadata and back/forward navigation in sync.
+let loadedPath=location.pathname + location.search
+let navigation
+async function visit(url, push) {
+  navigation?.abort()
+  const request=navigation=new AbortController()
+  try {
+    const response=await fetch(url,{signal:request.signal})
+    if (!response.ok || response.redirected) throw new Error("Use browser navigation")
+    const doc=new DOMParser().parseFromString(await response.text(),"text/html")
+    const next=one("main#main",doc)
+    if (!next || !one(".site-header",doc) || !one("script[type=module]",doc)) throw new Error("Not a site page")
+    if (request.signal.aborted) return
+    if(push)history.pushState(null,"",url)
+    loadedPath=location.pathname + location.search
+    one("dialog[open]")?.close()
+    one("main").replaceWith(next)
+    document.title=doc.title
+    const metadata='meta[name=description],meta[name=robots],meta[property],meta[name^="twitter:"],link[rel=canonical],link[rel=prev],link[rel=next],script[type="application/ld+json"]'
+    all(metadata,document.head).forEach(n=>n.remove())
+    document.head.append(...all(metadata,doc.head))
+    all(".nav-list a").forEach(a=>{
+      a.removeAttribute("aria-current")
+      if (one(".nav-list a[aria-current]",doc)?.getAttribute("href")===a.getAttribute("href")) a.setAttribute("aria-current","page")
+    })
+    window.scrollTo({top:0,behavior:"instant"})
+    next.tabIndex=-1
+    next.focus({preventScroll:true})
+    mount()
+    if (url.hash && !url.hash.includes("-track-") && !one("[data-catalog-player]")) {
+      document.getElementById(url.hash.slice(1))?.scrollIntoView({behavior:"instant"})
+    }
+    player.sync()
+  } catch (error) {
+    if (!request.signal.aborted) location.assign(url.href)
+  }
+}
 
-openReleaseFromHash();
-window.addEventListener("hashchange", openReleaseFromHash);
+document.addEventListener("click",event=>{
+  const a=event.target.closest("a[href]")
+  if (!player.active || event.defaultPrevented || event.button!==0 || !a || a.target || a.hasAttribute("download") ||
+    event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
+  const url=new URL(a.href)
+  if(url.origin!==location.origin || !/^\/(?:[\w-]+\.html|music\/[\w/-]+\/)?$/.test(url.pathname)) return
+  if(url.pathname+url.search===loadedPath && url.hash) {
+    if (url.hash===location.hash && url.hash.includes("-track-")) {
+      event.preventDefault()
+      fragment()
+      player.sync()
+    }
+    return
+  }
+  event.preventDefault()
+  visit(url,true)
+})
+window.addEventListener("popstate",()=>{
+  if(location.pathname+location.search!==loadedPath)visit(new URL(location.href),false)
+})

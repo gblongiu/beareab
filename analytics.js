@@ -42,8 +42,8 @@ function announcePreference(value) {
   announcement.setAttribute("role", "status");
   announcement.setAttribute("aria-live", "polite");
   announcement.textContent = value === "granted"
-    ? "Analytics preference saved: allowed."
-    : "Analytics preference saved: declined.";
+    ? "Analytics allowed."
+    : "Analytics declined.";
   document.body.append(announcement);
 
   window.setTimeout(() => announcement.remove(), 4000);
@@ -86,7 +86,8 @@ function loadGoogleAnalytics() {
 }
 
 function track(name, parameters = {}) {
-  if (!analyticsReady || typeof window.gtag !== "function") return;
+  if (!analyticsReady || typeof window.gtag !== "function" ||
+      privacySignalEnabled() || readConsent() !== "granted") return;
   window.gtag("event", name, parameters);
 }
 
@@ -183,7 +184,7 @@ function showConsentPrompt() {
   title.textContent = "Optional analytics.";
   const description = document.createElement("span");
   description.id = "analytics-consent-description";
-  description.textContent = "May Google Analytics measure visits, listening, downloads, and support clicks? Names, emails, and payment details are not sent.";
+  description.textContent = "May I use Google Analytics to see what people listen to and download?";
   copy.append(
     title,
     " ",
@@ -214,9 +215,9 @@ function showConsentPrompt() {
   inner.append(copy, actions);
   region.append(inner);
 
-  const anchor = document.querySelector(".listen") || document.querySelector(".site-header");
+  const anchor = document.querySelector(".site-footer");
   if (anchor) {
-    anchor.insertAdjacentElement("afterend", region);
+    anchor.insertAdjacentElement("beforebegin", region);
   } else {
     document.body.prepend(region);
   }
@@ -241,11 +242,15 @@ function observeSiteEvents() {
       const card = target.closest(".download-card");
       const section = target.closest(".download-catalog");
       track("release_download", {
-        project: section?.id || "",
-        release_id: card?.id?.replace(/-download$/, "") || "",
-        release_title: card?.querySelector("h3")?.textContent?.trim() || "",
+        project: target.dataset.artist || section?.id || "",
+        release_id: target.dataset.release || card?.id?.replace(/-download$/, "") || "",
+        release_title: target.dataset.title || card?.querySelector("h3")?.textContent?.trim() || "",
         download_format: downloadFormat
       });
+    }
+
+    if (target.hostname.endsWith(".bandcamp.com")) {
+      track("bandcamp_click", { link_url: href, destination: target.hostname });
     }
 
     if (href.startsWith("https://www.paypal.com/ncp/payment/")) {
@@ -256,7 +261,13 @@ function observeSiteEvents() {
     }
   });
 
+}
+
+function setupPreferences() {
+  updatePreferenceStatus();
   document.querySelectorAll("[data-analytics-choice]").forEach((button) => {
+    if (button.dataset.bound) return;
+    button.dataset.bound = "1";
     button.addEventListener("click", () => {
       const choice = button.dataset.analyticsChoice;
       if (choice === "reset") {
@@ -274,12 +285,13 @@ window.beareabAnalytics = {
   track,
   allow: () => setConsent("granted"),
   decline: () => setConsent("denied"),
+  refresh: setupPreferences,
   reset: clearConsent
 };
 
 document.addEventListener("DOMContentLoaded", () => {
   observeSiteEvents();
-  updatePreferenceStatus();
+  setupPreferences();
 
   if (validMeasurementId() && !privacySignalEnabled()) {
     if (readConsent() === "granted") {

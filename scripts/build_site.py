@@ -34,6 +34,8 @@ PUBLIC_ROOT_FILES = {
     "leaving-streaming.html",
     "listen.js",
     "music-catalog.json",
+    "music-release-metadata.json",
+    "waveforms.json",
     "music-lyrics.json",
     "music.html",
     "music.js",

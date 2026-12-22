@@ -19,6 +19,9 @@ The production site is deliberately framework-free. HTML, CSS, JavaScript, JSON,
 ├── music-catalog.json                 Artists, tracks, durations, and audio sources
 ├── music-release-metadata.json        Release SEO, editorial copy, art, and downloads
 ├── music-lyrics.json                  Published lyrics keyed by release and track number
+├── waveforms.json                     384 measured waveform samples for each track
+├── music.js                           Song search, release views, lyrics, and navigation
+├── listen.js                          Shared HTML audio player and playback controls
 ├── scripts/
 │   ├── build_music_pages.rb           Unified release, lyric, schema, and sitemap generator
 │   ├── build_responsive_images.sh     Reproducible responsive-image source command
@@ -57,6 +60,12 @@ python3 -m http.server 8080
 ```
 
 Then open `http://localhost:8080/`. Opening HTML directly from disk is not a representative test because the site uses root-relative resources and `fetch()`.
+
+## Player and audio
+
+When adding tracks, put the MP3s in a directory outside this repository. Use the filenames from the catalog source URLs. With FFmpeg installed, run `python3 scripts/waveforms.py /path/to/mp3s` and commit `waveforms.json`. This operation checks that each file duration matches the catalog. Rebuilding the site itself needs no audio files. Tracks without a waveform still have a seek bar.
+
+The four home page selections use stable links such as `/#cottage`. Each release also has permanent track links such as `/music/solace/#solace-track-3`. Keep these identifiers when editing titles. Lyrics are searched in the browser. When a track is loaded, internal navigation keeps the same audio element playing. Direct MP3 links and full downloads work without scripts.
 
 ## Quality gate
 

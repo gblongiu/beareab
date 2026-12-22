@@ -30,7 +30,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=20260727-2">
+  <link rel="stylesheet" href="/style.css?v=20261222-1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -47,18 +47,21 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="header-inner">
+    <div class="header-inner shell">
       <a class="brand" href="/" aria-label="beareab home">
+        <svg aria-hidden="true" viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="12"/><circle cx="20" cy="20" r="7"/><path d="M20 1v18L34 6" stroke-width="4" class="needle"/></svg>
         <span class="wordmark">beareab</span>
       </a>
-      <nav aria-label="Primary">
+      <nav id="navigation" aria-label="Primary">
         <ul class="nav-list">
           <li><a href="/music.html">Music</a></li>
           <li><a href="/projects.html">Projects</a></li>
           <li><a href="/about.html">About</a></li>
+          <li><a href="/connect.html">Connect</a></li>
           <li><a href="/support.html">Support</a></li>
         </ul>
       </nav>
+      <button type="button" class="menu-toggle" aria-controls="navigation" aria-expanded="false" hidden>Menu</button>
     </div>
   </header>
 
@@ -85,14 +88,14 @@
 
         <section id="what-is-measured" aria-labelledby="measured-heading">
           <h2 id="measured-heading">What is measured</h2>
-          <p>If you allow analytics, the site records aggregate visits and a limited set of interactions: starting a track, listening for 30 seconds, completing a track, opening lyrics, choosing a download, and following the support link to PayPal.</p>
+          <p>If you allow analytics, I can see how often people visit, start a track, listen for 30 seconds, reach the end, open lyrics or click a download. I can also see clicks through to Bandcamp and PayPal. The words you type into the music search stay in your browser.</p>
           <p>Reports may also include an approximate region, device type, referring page, and pages visited. Google may set a first-party <code>_ga</code> cookie to distinguish one browser from another.</p>
         </section>
 
         <section id="what-is-not-collected" aria-labelledby="not-collected-heading">
           <h2 id="not-collected-heading">What is not collected</h2>
           <p>This site does not intentionally send Google Analytics your name, email address, PayPal details, contribution amount, message contents, or downloaded files. Advertising personalization and Google Signals are disabled in the site configuration.</p>
-          <p>Analytics is used only to understand visits, listening, download interest, and traffic to the support page.</p>
+          <p>Analytics is used only to understand visits, listening, downloads, and interest in Bandcamp and the support page.</p>
         </section>
 
         <section id="your-choice" aria-labelledby="choice-heading">
@@ -108,24 +111,32 @@
 
         <section id="measurement-limits" aria-labelledby="limits-heading">
           <h2 id="limits-heading">Measurement limits</h2>
-          <p>A download event records a click, not a completed transfer. A PayPal event records a visit to PayPal, not a completed contribution. Only PayPal can confirm a completed contribution.</p>
-          <p>Consent choices, privacy tools, ad blockers, private browsing, and cleared cookies all reduce the totals. The resulting numbers are estimates, not a census.</p>
+          <p>I can see when someone clicks a download link. I can’t tell whether the transfer finished. Only PayPal can confirm a completed contribution.</p>
+          <p>Consent choices, privacy tools, ad blockers, private browsing, and cleared cookies all reduce the totals. The totals are estimates.</p>
         </section>
       </article>
     </div>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-inner shell">
-      <p>© 2026 beareab · Gabriel Long</p>
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="/connect.html">Connect</a>
-        <a href="/support.html">Support</a>
+    <div class="shell">
+      <div class="foot-top">
+        <a href="/" class="foot-name">beareab</a>
+        <div>
+          <a href="https://beareab.bandcamp.com/">Bandcamp ↗</a>
+          <a href="/connect.html">All links</a>
+          <a href="/support.html">Support</a>
+        </div>
+      </div>
+      <div class="foot-base">
+        <span>© 2026 Gabriel Long</span>
         <a href="/leaving-streaming.html">Why this music lives here</a>
-        <a href="/privacy.html" aria-current="page">Privacy</a>
-      </nav>
+        <a href="/privacy.html">Privacy</a>
+        <a href="#main">Back to top ↑</a>
+      </div>
     </div>
   </footer>
-  <script src="/analytics.js?v=20260727-2" defer></script>
+  <script src="/analytics.js?v=20261222-1" defer></script>
+  <script src="/music.js?v=20261222-1" type="module"></script>
 </body>
 </html>
