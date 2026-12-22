@@ -66,7 +66,7 @@ Then open `http://localhost:8080/`. Opening HTML directly from disk is not a rep
 
 ## Player and audio
 
-Put playback MP3s in `assets/audio/` and use absolute `https://beareab.com/assets/audio/` URLs in the catalog. Run `python3 scripts/waveforms.py assets/audio` with FFmpeg installed to check durations and update `waveforms.json`. Commit the MP3s, catalog, generated pages and waveforms together. For each new stream, check that the live URL returns `audio/mpeg` and responds to a byte range request with HTTP 206. The full album ZIPs remain on GitHub Releases.
+Put playback MP3s in `assets/audio/` and use absolute `https://beareab.com/assets/audio/` URLs in the catalog. Run `python3 scripts/waveforms.py assets/audio` with FFmpeg installed to check durations and update `waveforms.json`. Commit the MP3s, catalog, generated pages and waveforms together. After deployment, run `python3 scripts/check_streams.py`. It checks that each live file returns an MP3 audio type and serves the right bytes for an initial request and a seek. Also test playback, pause and resume in a mobile browser. The full album ZIPs remain on GitHub Releases.
 
 The featured home page selections use stable links such as `/#cottage`. Each release also has permanent track links such as `/music/solace/#solace-track-3`. Keep these identifiers when editing titles. Lyrics are searched in the browser. When a track is loaded, internal navigation keeps the same audio element playing. Direct MP3 links and full downloads work without scripts.
 
