@@ -309,7 +309,7 @@ body:has(.drawer[open]) {overflow:hidden}
     linear-gradient(90deg,#151513 0%,#151513ee 39%,#15151377),var(--banner,url(/assets/optimized/beareab-psion-700.webp)) right 48% / 65% auto no-repeat}
 main:has(.essay-layout) .page-head {--banner:url(/assets/optimized/beareab-spectacle-700.webp)}
 main:has(.project) .page-head {--banner:url(/assets/optimized/ucygrx-nadir-700.webp)}
-main:has(.platforms) .page-head {--banner:url(/assets/optimized/beareab-eyesplice-700.webp)}
+main:has(.platforms) .page-head {--banner:url(/assets/optimized/beareab-solace-700.webp)}
 main:has(.privacy-copy) .page-head {--banner:url(/assets/optimized/ucygrx-mordant-700.webp)}
 .page-head .shell {padding-block:clamp(3.5rem,6vw,6.5rem)}
 .page-head .eyebrow {color:#ff8068}
@@ -359,7 +359,7 @@ main:has(.privacy-copy) .page-head {--banner:url(/assets/optimized/ucygrx-mordan
 .simple-links span {font-size:1.2rem;color:var(--red)}
 .platform-reference {grid-column:1/-1}
 .platform-reference p {display:flex;gap:1rem;margin-top:1rem}
-.store-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+.store-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
 .store-card-body {padding:1.4rem 0}
 .store-card-body h3 {margin:.5rem 0 1rem}
 .store-card-body p,.store-section p {font-size:.94rem}
@@ -720,4 +720,19 @@ main:not(.ready) .catalog-return {margin-top:2rem}
   .player-fallback-tracklist li {gap:.8rem;overflow-wrap:anywhere}
   .song-art:has(.player-fallback-tracklist) {grid-template-columns:1fr}
   .song-art:has(.player-fallback-tracklist) picture {display:none}
+}
+
+.home-library .covers {grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px) {
+  .home-library h2 {font-size:clamp(1.58rem,7.7vw,2.6rem)}
+  .home-library .covers {grid-template-columns:1fr;row-gap:0}
+  .home-library .record {display:flex;gap:1rem;align-items:center;border-top:1px solid var(--line);padding-block:1rem}
+  .home-library .cover {width:clamp(75px,22vw,110px);flex:none}
+  .home-library .record-caption {padding:0}
+  .home-library .record-caption h3 {font-size:clamp(1.46rem,6.3vw,2rem)}
+  .home-library .record-caption span {font-size:.695rem}
+  .home-library .card-play {position:static;margin-left:auto;width:44px;color:var(--paper);background:var(--ink)}
+  .home-library .card-play.is-running {background:var(--pop);color:var(--ink)}
+  .home-library .cut {margin-left:auto;font-size:.8rem}
+  .home-library .record:last-child {padding-bottom:0}
 }

@@ -65,7 +65,7 @@ Then open `http://localhost:8080/`. Opening HTML directly from disk is not a rep
 
 When adding tracks, put the MP3s in a directory outside this repository. Use the filenames from the catalog source URLs. With FFmpeg installed, run `python3 scripts/waveforms.py /path/to/mp3s` and commit `waveforms.json`. This operation checks that each file duration matches the catalog. Rebuilding the site itself needs no audio files. Tracks without a waveform still have a seek bar.
 
-The four home page selections use stable links such as `/#cottage`. Each release also has permanent track links such as `/music/solace/#solace-track-3`. Keep these identifiers when editing titles. Lyrics are searched in the browser. When a track is loaded, internal navigation keeps the same audio element playing. Direct MP3 links and full downloads work without scripts.
+The featured home page selections use stable links such as `/#cottage`. Each release also has permanent track links such as `/music/solace/#solace-track-3`. Keep these identifiers when editing titles. Lyrics are searched in the browser. When a track is loaded, internal navigation keeps the same audio element playing. Direct MP3 links and full downloads work without scripts.
 
 ## Quality gate
 
@@ -116,7 +116,7 @@ Compressed values are generated locally with deterministic gzip level 9. They ar
 | All first-party JavaScript | 160 KiB | 40 KiB |
 | One JSON file | 300 KiB | 80 KiB |
 
-Optimized AVIF files are capped at 140 KiB, optimized WebP files at 300 KiB, and optimized sources at 1,200 pixels on their longest edge. A numeric width in an optimized filename must match the image header. All content images after the initial above-the-fold image must be lazy-loaded; the homepage has an explicit four-image allowance because those four covers form one composite hero.
+Optimized AVIF files are capped at 140 KiB, optimized WebP files at 300 KiB, and optimized sources at 1,200 pixels on their longest edge. A numeric width in an optimized filename must match the image header. All content images after the initial above-the-fold image must be lazy-loaded; the homepage has an explicit four-image allowance to accommodate the portrait and the featured covers.
 
 Budgets are intentionally generous enough for release and lyric pages. Change a budget only alongside evidence that the user experience requires it—not simply to make a regression pass.
 

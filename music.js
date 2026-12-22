@@ -23,7 +23,7 @@ document.addEventListener("click", e => {
 })
 
 async function load(filename) {
-  const r = await fetch("/" + filename + ".json?v=20261222-1")
+  const r = await fetch("/" + filename + ".json?v=20261222-3")
   if (!r.ok) throw new Error("Unavailable " + filename)
   return r.json()
 }
@@ -104,7 +104,6 @@ function files(song) {
   }
   downloadLabels(options,song)
   content.append(el("p",null,song.meta.rightsNote || "Choose a format. Each ZIP includes the cover art."),options)
-  if(song.release==="eyesplice-split")content.append(link("Complete split ↗","https://eyesplicenoiserock.bandcamp.com/album/eyesplice-beareab-split","more"))
   openPanel("Download " + song.album.title,content)
 }
 
@@ -223,7 +222,6 @@ function featured(root, song, isCatalog) {
   if (song.words) options.append(action("Lyrics","lyrics","",()=>lyricPanel(song),true))
   options.append(action("Download","download","",()=>files(song),true))
   options.append(link("Bandcamp ↗",meta.bandcamp),copyButton(song))
-  if (id==="eyesplice-split") note.append(document.createTextNode(" "),link("All four songs ↗","https://eyesplicenoiserock.bandcamp.com/album/eyesplice-beareab-split"))
   info.append(intro,note,playerWrap,options)
   group.append(artLink,info)
   root.style.setProperty("--cover", 'url("' + art(song,480) + '")')
@@ -265,6 +263,14 @@ function home() {
   changed=()=>{ if(order.includes(player.active)) show(player.active) }
   fragment=()=>{
     const requested=picks.find(p=>"#"+p.slug===location.hash)
+    // Preserve previously shared links to tracks no longer on the home page.
+    if (!requested && location.hash) {
+      const archived=tracks.find(t=>t.words && "#"+t.title.toLowerCase()===location.hash)
+      if (archived) {
+        location.replace(archived.url)
+        return
+      }
+    }
     show(requested?.song || (order.includes(player.active)?player.active:order[0]))
     if(requested)window.scrollTo({top:0,behavior:"instant"})
   }
