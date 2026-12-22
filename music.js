@@ -1,4 +1,4 @@
-import {action, clock, createPlayer, el, icon, link, report} from "./listen.js?v=20261222-2"
+import {action, clock, createPlayer, el, icon, link, report} from "./listen.js?v=20261222-4"
 
 const one = (selector, parent=document) => parent.querySelector(selector)
 const all = (selector, parent=document) => [...parent.querySelectorAll(selector)]
@@ -413,6 +413,13 @@ function catalog() {
   fragment()
 }
 
+function radio() {
+  for (const row of all("[data-radio]")) {
+    const song = tracks.find(t => t.key === row.dataset.radio)
+    if (song) row.replaceChildren(player.controls(song, [song]))
+  }
+}
+
 function mount() {
   const main=one("main")
   changed=()=>{}
@@ -421,6 +428,7 @@ function mount() {
   else if (one("[data-catalog-player]")) catalog()
   else if (main.classList.contains("release-page")) releasePage(main)
   else if (main.classList.contains("lyric-page")) sheet(main)
+  else if (main.classList.contains("press")) radio()
   player.sync()
   window.beareabAnalytics?.refresh?.()
 }

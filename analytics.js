@@ -237,6 +237,9 @@ function observeSiteEvents() {
 
     const href = target.href;
     const downloadFormat = downloadFormatFromUrl(href);
+    if (target.dataset.pressAsset) {
+      track("press_download", { asset_name: target.dataset.pressAsset });
+    }
 
     if (downloadFormat) {
       const card = target.closest(".download-card");

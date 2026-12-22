@@ -40,6 +40,7 @@ PUBLIC_ROOT_FILES = {
     "music.html",
     "music.js",
     "privacy.html",
+    "press.html",
     "projects.html",
     "robots.txt",
     "site.webmanifest",

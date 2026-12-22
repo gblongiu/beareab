@@ -289,7 +289,7 @@ export function createPlayer(waves) {
       wrap.append(info,controls(active, queue, true),mute,volume,close)
       bar.replaceChildren(wrap)
     }
-    const inline = document.querySelector("main .transport [data-toggle]")
+    const inline = active && document.querySelector('main .transport [data-toggle="' + active.key + '"]')
     const rect = inline?.getBoundingClientRect()
     const visible = active && (!inline || inline.dataset.toggle !== active.key ||
       rect.bottom < document.querySelector(".site-header").offsetHeight || rect.top > window.innerHeight - 10)

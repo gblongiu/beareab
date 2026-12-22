@@ -1,7 +1,9 @@
-"""Keep the hand-picked home page songs in sync with the published catalog."""
+"""Keep the home page and radio selections in sync with the published catalog."""
 
 import json
 import unittest
+import wave
+import zipfile
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -14,6 +16,8 @@ class Sampler(HTMLParser):
         super().__init__()
         self.cuts = []
         self.covers = []
+        self.radio = []
+        self.files = {}
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
@@ -21,9 +25,33 @@ class Sampler(HTMLParser):
             self.cuts.append(values)
         if tag == "a" and "data-cover" in values:
             self.covers.append(values["data-cover"])
+        if "data-radio" in values:
+            self.radio.append(values["data-radio"])
+        if tag == "a" and "data-press-asset" in values and "download" in values:
+            self.files[values["data-press-asset"]] = ROOT / values["href"].lstrip("/")
 
 
 class ListeningTests(unittest.TestCase):
+    def test_press_page_downloads(self):
+        catalog = json.loads((ROOT / "music-catalog.json").read_text())
+        press = Sampler()
+        press.feed((ROOT / "press.html").read_text())
+        self.assertEqual(len(press.radio), 3)
+        self.assertEqual(len(set(press.radio)), len(press.radio))
+        with zipfile.ZipFile(press.files["kit"]) as kit:
+            self.assertIsNone(kit.testzip())
+            for name in ("beareab.txt", "Lyrics.txt", "Images/Gabriel Long.jpg"):
+                self.assertIn(name, kit.namelist())
+            for key in press.radio:
+                release, number = key.split(":")
+                track = next(t for t in catalog[release]["tracks"] if t["number"] == int(number))
+                title = track["title"]
+                self.assertIn(f"MP3/beareab - {title}.mp3", kit.namelist())
+                with wave.open(str(press.files[title.lower()])) as audio:
+                    self.assertEqual(audio.getparams()[:3], (2, 2, 44100))
+                    self.assertAlmostEqual(audio.getnframes() / audio.getframerate(),
+                                           track["duration"], delta=1)
+
     def test_sampler_links_quotes_and_covers(self):
         catalog = json.loads((ROOT / "music-catalog.json").read_text())
         lyrics = json.loads((ROOT / "music-lyrics.json").read_text())
