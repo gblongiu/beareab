@@ -1,4 +1,4 @@
-import {action, clock, createPlayer, el, icon, link, report} from "./listen.js?v=20261222-4"
+import {action, clock, createPlayer, el, icon, link, report} from "./listen.js?v=20261222-5"
 
 const one = (selector, parent=document) => parent.querySelector(selector)
 const all = (selector, parent=document) => [...parent.querySelectorAll(selector)]
@@ -23,7 +23,7 @@ document.addEventListener("click", e => {
 })
 
 async function load(filename) {
-  const r = await fetch("/" + filename + ".json?v=20261222-3")
+  const r = await fetch("/" + filename + ".json?v=20261222-5")
   if (!r.ok) throw new Error("Unavailable " + filename)
   return r.json()
 }

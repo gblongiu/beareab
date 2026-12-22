@@ -12,7 +12,10 @@ The production site is deliberately framework-free. HTML, CSS, JavaScript, JSON,
 ├── music.html                         Generated catalog markup inside a hand-authored shell
 ├── music/
 │   └── <release>/                     Generated release and lyric pages
+├── press.html                         Radio player, press kit, photos and WAVs
 ├── assets/
+│   ├── audio/                         Streaming MP3s served by beareab.com
+│   ├── press/                         Stereo WAVs and downloadable press kit
 │   ├── downloads/                     Canonical 700×700 release artwork
 │   ├── optimized/                     Responsive derivatives + integrity manifest
 │   └── fonts/                         Self-hosted fonts and their licenses
@@ -63,7 +66,7 @@ Then open `http://localhost:8080/`. Opening HTML directly from disk is not a rep
 
 ## Player and audio
 
-When adding tracks, put the MP3s in a directory outside this repository. Use the filenames from the catalog source URLs. With FFmpeg installed, run `python3 scripts/waveforms.py /path/to/mp3s` and commit `waveforms.json`. This operation checks that each file duration matches the catalog. Rebuilding the site itself needs no audio files. Tracks without a waveform still have a seek bar.
+Put playback MP3s in `assets/audio/` and use absolute `https://beareab.com/assets/audio/` URLs in the catalog. Run `python3 scripts/waveforms.py assets/audio` with FFmpeg installed to check durations and update `waveforms.json`. Commit the MP3s, catalog, generated pages and waveforms together. For each new stream, check that the live URL returns `audio/mpeg` and responds to a byte range request with HTTP 206. The full album ZIPs remain on GitHub Releases.
 
 The featured home page selections use stable links such as `/#cottage`. Each release also has permanent track links such as `/music/solace/#solace-track-3`. Keep these identifiers when editing titles. Lyrics are searched in the browser. When a track is loaded, internal navigation keeps the same audio element playing. Direct MP3 links and full downloads work without scripts.
 

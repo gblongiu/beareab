@@ -101,31 +101,40 @@ export function createPlayer(waves) {
 
   function toggle(song, order, start = true) {
     if (!song) return
-    if (active === song && !audio.paused && start) {
+    if (active === song && !audio.paused && !audio.error && start) {
       audio.pause()
       return
     }
-    if (active !== song) {
+    const switched = active !== song
+    if (switched) {
       audio.pause()
       started = engaged = false
       active = song
       waitedFor = null
       audio.src = song.source
-      if ("mediaSession" in navigator && window.MediaMetadata) {
+    }
+    queue = order || song.album.tracks
+    // Start playback inside the tap, before rendering or updating lock-screen controls.
+    if (start) resume()
+    change()
+    if (switched && "mediaSession" in navigator && window.MediaMetadata) {
+      try {
         navigator.mediaSession.metadata = new MediaMetadata({
           title: song.title, album: song.album.title, artist: song.album.artist,
           artwork: [{src: song.meta.artwork, sizes:"700x700", type:"image/jpeg"}]
         })
-      }
+      } catch { /* Lock-screen artwork is optional. */ }
     }
-    queue = order || song.album.tracks
-    change()
-    if (start) resume()
   }
 
   function resume() {
+    if (!active) return
+    const song = active
+    if (audio.error) audio.load()
+    toast.textContent = ""
     audio.play().catch(error => {
-      if (error.name !== "AbortError") announce("Audio unavailable. Try the download or Bandcamp.")
+      if (active !== song || error.name === "AbortError") return
+      announce(error.name === "NotAllowedError" ? "Tap play to start the song." : "Couldn’t load the song. Tap play to retry.")
       change()
     })
   }
@@ -166,7 +175,7 @@ export function createPlayer(waves) {
   function refresh() {
     document.querySelectorAll("[data-toggle]").forEach(btn => {
       const selected = active?.key === btn.dataset.toggle
-      const playing = selected && !audio.paused
+      const playing = selected && !audio.paused && !audio.error
       if (btn.classList.contains("is-running") !== playing) {
         btn.classList.toggle("is-running", playing)
         btn.querySelector("svg").outerHTML = icon(playing ? "pause" : "play")
@@ -175,7 +184,7 @@ export function createPlayer(waves) {
       btn.title = btn.getAttribute("aria-label")
       btn.closest(".track-row, .record, .download-card")?.classList.toggle("is-active", selected)
     })
-    document.body.classList.toggle("playing", !audio.paused)
+    document.body.classList.toggle("playing", !audio.paused && !audio.error)
     progress()
   }
 
@@ -335,7 +344,9 @@ export function createPlayer(waves) {
   window.addEventListener("scroll",refreshDock,{passive:true})
   window.addEventListener("resize",refreshDock)
   audio.addEventListener("error", () => {
-    if (active) announce("Audio unavailable. Try the download or Bandcamp.")
+    if (!active || !audio.error) return
+    announce("Couldn’t load the song. Tap play to retry.")
+    sync()
   })
   return {
     get active(){return active}, get queue(){return queue},

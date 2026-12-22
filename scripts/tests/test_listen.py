@@ -32,6 +32,18 @@ class Sampler(HTMLParser):
 
 
 class ListeningTests(unittest.TestCase):
+    def test_streams_are_first_party_mp3s(self):
+        catalog = json.loads((ROOT / "music-catalog.json").read_text())
+        for album in catalog.values():
+            for track in album["tracks"]:
+                source = track["source"]
+                self.assertRegex(source, r"^https://beareab\.com/assets/audio/[a-z0-9-]+\.mp3$")
+                path = ROOT / source.removeprefix("https://beareab.com/")
+                with path.open("rb") as stream:
+                    header = stream.read(3)
+                self.assertTrue(header == b"ID3" or header.startswith(b"\xff"), path)
+                self.assertGreater(path.stat().st_size, 1024, path)
+
     def test_press_page_downloads(self):
         catalog = json.loads((ROOT / "music-catalog.json").read_text())
         press = Sampler()
