@@ -1,4 +1,4 @@
-import {action, clock, createPlayer, el, icon, link, report} from "./listen.js?v=20261226-1"
+import {action, clock, createPlayer, el, icon, link, report} from "./listen.js?v=20261226-3"
 
 const one = (selector, parent=document) => parent.querySelector(selector)
 const all = (selector, parent=document) => [...parent.querySelectorAll(selector)]
@@ -333,6 +333,7 @@ function catalog() {
   for (const card of cards) {
     const id=card.id.replace(/-download$/,"")
     const album=record(id)
+    downloadLabels(card,album.tracks[0])
     const picture=one("picture",card)
     const cover=link("","/music/"+id+"/","cover")
     cover.setAttribute("aria-label","Open " + album.title)

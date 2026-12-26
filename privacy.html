@@ -88,23 +88,28 @@
 
         <section id="what-is-measured" aria-labelledby="measured-heading">
           <h2 id="measured-heading">What is measured</h2>
-          <p>If you allow analytics, I can see how often people visit, start a track, listen for 30 seconds, reach the end, open lyrics or click a music or press kit download. The player distinguishes a song you choose from one that starts automatically at the end of another track. I can also see clicks through to Bandcamp and PayPal. The words you type into the music search stay in your browser.</p>
+          <p>With basic analytics, I can see visits, lyric views, clicks on release downloads and their file formats, and clicks on individual press files or the entire kit. I can also see clicks through to Bandcamp and PayPal. Music searches stay in your browser.</p>
+          <p>The player reports the track and release, whether you selected the song or it followed another automatically, and whether playback started, reached 30 seconds of distinct audio or reached the end.</p>
+          <p>When a play ends, you switch tracks, close the player or leave the page, the player counts the different parts you played. Less than 10% counts as a skip, 10% to under 90% as a partial play and 90% or more as a full play. Seeking past a section does not count it. Repeating a section counts it once. Pausing and resuming keep the same play.</p>
           <p>Reports may also include an approximate region, device type, referring page, and pages visited. Google may set a first-party <code>_ga</code> cookie to distinguish one browser from another.</p>
+          <p><strong>Optional Google signals.</strong> If you separately allow this, Google may use advertising identifiers and link visits across devices for eligible signed-in Google accounts. I may see group estimates of age, gender and interests. Google can withhold reports for small audiences. Choosing basic analytics keeps this feature off.</p>
         </section>
 
         <section id="what-is-not-collected" aria-labelledby="not-collected-heading">
           <h2 id="not-collected-heading">What is not collected</h2>
-          <p>This site does not intentionally send Google Analytics your name, email address, PayPal details, contribution amount, message contents, or downloaded files. Advertising personalization and Google Signals are disabled in the site configuration.</p>
+          <p>The player does not assign you a listener ID. I do not send Google Analytics your name, email address, PayPal details, contribution amount, message contents or downloaded files. Advertising personalization stays off for every choice.</p>
           <p>Analytics is used only to understand visits, listening, downloads, and interest in Bandcamp and the support page.</p>
         </section>
 
         <section id="your-choice" aria-labelledby="choice-heading">
           <h2 id="choice-heading">Your choice</h2>
-          <p>Declining analytics changes nothing about the catalog, player, lyrics, downloads, or support page. If your browser sends Global Privacy Control or Do Not Track, analytics stays off automatically.</p>
+          <p>Declining analytics changes nothing about the catalog, player, lyrics, downloads or support page. If your browser sends Global Privacy Control or Do Not Track, analytics stays off automatically.</p>
+          <p>You can change your choice here at any time. Choose basic analytics to turn off Google signals alone. Declining analytics stops future reporting and clears the site's analytics cookies. Clearing your choice also lets you decide again. These actions do not erase reports already sent.</p>
           <p data-analytics-status role="status" aria-live="polite">Checking this device’s analytics preference.</p>
           <div class="privacy-actions">
-            <button class="button" type="button" data-analytics-choice="allow">Allow analytics</button>
-            <button class="button secondary" type="button" data-analytics-choice="deny">Decline analytics</button>
+            <button class="button" type="button" data-analytics-choice="allow">Basic analytics only</button>
+            <button class="button secondary" type="button" data-analytics-choice="enhanced">Allow analytics and Google signals</button>
+            <button class="button secondary" type="button" data-analytics-choice="deny">Decline all analytics</button>
             <button class="text-button" type="button" data-analytics-choice="reset">Clear saved choice</button>
           </div>
         </section>
@@ -112,7 +117,7 @@
         <section id="measurement-limits" aria-labelledby="limits-heading">
           <h2 id="limits-heading">Measurement limits</h2>
           <p>I can see when someone clicks a download link. I can’t tell whether the transfer finished. Only PayPal can confirm a completed contribution.</p>
-          <p>Consent choices, privacy tools, ad blockers, private browsing, and cleared cookies all reduce the totals. The totals are estimates.</p>
+          <p>Reaching the end by seeking can still count as a partial play or skip. Playback errors and closing a tab can leave a start without a final result. Consent choices, privacy tools, ad blockers, private browsing and cleared cookies also affect the totals.</p>
         </section>
       </article>
     </div>
@@ -136,7 +141,7 @@
       </div>
     </div>
   </footer>
-  <script src="/analytics.js?v=20261222-4" defer></script>
-  <script src="/music.js?v=20261222-5" type="module"></script>
+  <script src="/analytics.js?v=20261226-3" defer></script>
+  <script src="/music.js?v=20261226-3" type="module"></script>
 </body>
 </html>

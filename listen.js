@@ -53,7 +53,7 @@ export function clock(seconds) {
 }
 
 export function report(event, song, extra = {}) {
-  window.beareabAnalytics?.track(event, {
+  return window.beareabAnalytics?.track(event, {
     project: song.album.artist, release_id: song.release, release_title: song.album.title,
     track_id: song.key, track_title: song.title, track_number: song.number,
     duration_seconds: Math.round(song.duration), ...extra
@@ -76,8 +76,8 @@ export function createPlayer(waves) {
   let active = null
   let queue = []
   let playbackOrigin = "manual"
-  let started = false
-  let engaged = false
+  let listen = null
+  let replay = false
   let waitedFor = null
   let pending = 0
   const notify = new EventTarget()
@@ -96,8 +96,48 @@ export function createPlayer(waves) {
   function adopt(song, order) {
     active = song
     queue = order
-    started = !audio.paused
-    if (started) report("audio_start", song, {playback_origin:playbackOrigin})
+    if (audio.currentTime > 0) begin()
+  }
+
+  function begin() {
+    if (!active || listen || audio.paused || audio.error || audio.ended) return
+    const measured = report("audio_start", active, {playback_origin:playbackOrigin})
+    listen = {measured, engaged:false}
+  }
+
+  // The browser merges overlapping played ranges, so repeating a passage or
+  // jumping over one never inflates the amount of the track actually played.
+  function playedSeconds() {
+    const ranges = audio.played
+    let seconds = 0
+    for (let i=0; i<ranges.length; i++) seconds += ranges.end(i) - ranges.start(i)
+    if (!listen.engaged && seconds >= 30) {
+      report("audio_engaged", active, {engagement_seconds:30, playback_origin:playbackOrigin})
+      listen.engaged = true
+    }
+    return seconds
+  }
+
+  function finish(ended = false) {
+    if (listen?.measured && !audio.error) {
+      const seconds = playedSeconds()
+      const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : active.duration
+      const fields = {playback_origin:playbackOrigin}
+      if (ended) report("audio_complete", active, fields)
+      if (duration > 0) {
+        const outcome = seconds >= duration * .9 ? "audio_full" :
+          seconds >= duration * .1 ? "audio_partial" : "audio_skip"
+        report(outcome, active, fields)
+      }
+    }
+    listen = null
+  }
+
+  function prepareReplay() {
+    // Replaying the same URL otherwise carries the previous played ranges.
+    if (!replay && !audio.error) return
+    replay = false
+    audio.load()
   }
 
   function toggle(song, order, start = true, origin = "manual") {
@@ -107,18 +147,17 @@ export function createPlayer(waves) {
       return
     }
     const switched = active !== song
-    // Preserve the origin through a pause. A new selection or replay starts a new listen.
-    if (switched || !started) playbackOrigin = origin
     if (switched) {
       audio.pause()
-      started = engaged = false
+      finish()
+      replay = false
       active = song
       waitedFor = null
       audio.src = song.source
     }
     queue = order || song.album.tracks
     // Start playback inside the tap, before rendering or updating lock-screen controls.
-    if (start) resume()
+    if (start) resume(origin)
     change()
     if (switched && "mediaSession" in navigator && window.MediaMetadata) {
       try {
@@ -130,10 +169,12 @@ export function createPlayer(waves) {
     }
   }
 
-  function resume() {
+  function resume(origin = "manual") {
     if (!active) return
     const song = active
-    if (audio.error) audio.load()
+    // A pause and resume belong to the same listen, including queue playback.
+    if (!listen) playbackOrigin = origin
+    prepareReplay()
     toast.textContent = ""
     audio.play().catch(error => {
       if (active !== song || error.name === "AbortError") return
@@ -150,6 +191,7 @@ export function createPlayer(waves) {
 
   function seek(song, order, fraction) {
     if (active !== song) toggle(song, order, false)
+    prepareReplay()
     const position = Math.min(1, Math.max(0, fraction))
     if (audio.readyState > 0) {
       audio.currentTime = position * audio.duration
@@ -292,7 +334,9 @@ export function createPlayer(waves) {
       audio.onvolumechange()
       const close = action("Stop and close player","close","close-bar", () => {
         audio.pause()
+        finish()
         active = shown = null
+        waitedFor = null
         audio.removeAttribute("src")
         audio.load()
         if ("mediaSession" in navigator) navigator.mediaSession.metadata = null
@@ -318,28 +362,28 @@ export function createPlayer(waves) {
   })
   audio.addEventListener("timeupdate", () => {
     progress()
-    if (!active || !started || engaged) return
-    let listened = 0
-    for (let i=0; i<audio.played.length; i++) listened += audio.played.end(i) - audio.played.start(i)
-    if (listened >= 30) {
-      report("audio_engaged",active,{engagement_seconds:30,playback_origin:playbackOrigin})
-      engaged = true
-    }
+    if (listen?.measured && !listen.engaged && !audio.error) playedSeconds()
   })
   audio.addEventListener("playing", () => {
-    if (!started && active) report("audio_start",active,{playback_origin:playbackOrigin})
-    started = true
+    begin()
     sync()
   })
   audio.addEventListener("play",sync)
   audio.addEventListener("pause",sync)
   audio.addEventListener("ended", () => {
-    if (active) report("audio_complete",active,{playback_origin:playbackOrigin})
-    started = engaged = false
+    if (!listen || !audio.ended || audio.error) return
+    finish(true)
+    replay = true
     step(1, "autoplay")
   })
+  window.addEventListener("pagehide", event => {
+    if (!event.persisted) finish()
+  })
+  window.addEventListener("beareab-analytics-disabled", () => {
+    if (listen) listen.measured = false
+  })
   if ("mediaSession" in navigator) {
-    const actions = { play:resume, pause:()=>audio.pause(), nexttrack:()=>step(1), previoustrack:()=>step(-1) }
+    const actions = { play:()=>resume(), pause:()=>audio.pause(), nexttrack:()=>step(1), previoustrack:()=>step(-1) }
     for (const [name,fn] of Object.entries(actions)) {
       try { navigator.mediaSession.setActionHandler(name, fn) } catch { /* Browser lacks this control. */ }
     }
@@ -348,6 +392,7 @@ export function createPlayer(waves) {
   window.addEventListener("resize",refreshDock)
   audio.addEventListener("error", () => {
     if (!active || !audio.error) return
+    listen = null
     announce("Couldn’t load the song. Tap play to retry.")
     sync()
   })
