@@ -75,6 +75,7 @@ export function createPlayer(waves) {
   document.body.append(audio)
   let active = null
   let queue = []
+  let playbackOrigin = "manual"
   let started = false
   let engaged = false
   let waitedFor = null
@@ -96,16 +97,18 @@ export function createPlayer(waves) {
     active = song
     queue = order
     started = !audio.paused
-    if (started) report("audio_start", song)
+    if (started) report("audio_start", song, {playback_origin:playbackOrigin})
   }
 
-  function toggle(song, order, start = true) {
+  function toggle(song, order, start = true, origin = "manual") {
     if (!song) return
     if (active === song && !audio.paused && !audio.error && start) {
       audio.pause()
       return
     }
     const switched = active !== song
+    // Preserve the origin through a pause. A new selection or replay starts a new listen.
+    if (switched || !started) playbackOrigin = origin
     if (switched) {
       audio.pause()
       started = engaged = false
@@ -139,9 +142,9 @@ export function createPlayer(waves) {
     })
   }
 
-  function step(amount) {
+  function step(amount, origin = "manual") {
     const next = queue[queue.indexOf(active) + amount]
-    if (next) toggle(next, queue)
+    if (next) toggle(next, queue, true, origin)
     else if (amount < 0 && active) audio.currentTime = 0
   }
 
@@ -319,21 +322,21 @@ export function createPlayer(waves) {
     let listened = 0
     for (let i=0; i<audio.played.length; i++) listened += audio.played.end(i) - audio.played.start(i)
     if (listened >= 30) {
-      report("audio_engaged",active,{engagement_seconds:30})
+      report("audio_engaged",active,{engagement_seconds:30,playback_origin:playbackOrigin})
       engaged = true
     }
   })
   audio.addEventListener("playing", () => {
-    if (!started && active) report("audio_start",active)
+    if (!started && active) report("audio_start",active,{playback_origin:playbackOrigin})
     started = true
     sync()
   })
   audio.addEventListener("play",sync)
   audio.addEventListener("pause",sync)
   audio.addEventListener("ended", () => {
-    if (active) report("audio_complete",active)
+    if (active) report("audio_complete",active,{playback_origin:playbackOrigin})
     started = engaged = false
-    step(1)
+    step(1, "autoplay")
   })
   if ("mediaSession" in navigator) {
     const actions = { play:resume, pause:()=>audio.pause(), nexttrack:()=>step(1), previoustrack:()=>step(-1) }

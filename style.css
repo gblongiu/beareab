@@ -722,13 +722,21 @@ main:not(.ready) .catalog-return {margin-top:2rem}
   .song-art:has(.player-fallback-tracklist) picture {display:none}
 }
 
-.home-library .covers {grid-template-columns:repeat(3,minmax(0,1fr))}
+.follow-artist {display:inline-flex;align-items:center;min-height:44px;margin-top:.4rem;color:var(--light);font:500 .91rem/1.35 var(--ui);text-decoration-color:var(--pop);text-underline-offset:.35em}
+.follow-artist:hover {color:var(--red)}
+.home-library .covers {grid-template-columns:repeat(4,minmax(0,1fr))}
+.home-library .record-caption p {margin-top:.66rem;max-width:32ch;line-height:1.45;color:#514b43;font-size:.95rem;text-wrap:pretty}
+@media(min-width:761px) and (max-width:960px) {
+  .home-library .covers {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media(max-width:760px) {
   .home-library h2 {font-size:clamp(1.58rem,7.7vw,2.6rem)}
   .home-library .covers {grid-template-columns:1fr;row-gap:0}
   .home-library .record {display:flex;gap:1rem;align-items:center;border-top:1px solid var(--line);padding-block:1rem}
   .home-library .cover {width:clamp(75px,22vw,110px);flex:none}
   .home-library .record-caption {padding:0}
+  .home-library .record-caption p {font-size:.82rem;line-height:1.38;margin-top:.32rem}
+  .home-library .record-caption span {letter-spacing:0}
   .home-library .record-caption h3 {font-size:clamp(1.46rem,6.3vw,2rem)}
   .home-library .record-caption span {font-size:.695rem}
   .home-library .card-play {position:static;margin-left:auto;width:44px;color:var(--paper);background:var(--ink)}

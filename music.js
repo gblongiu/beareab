@@ -1,4 +1,4 @@
-import {action, clock, createPlayer, el, icon, link, report} from "./listen.js?v=20261222-5"
+import {action, clock, createPlayer, el, icon, link, report} from "./listen.js?v=20261226-1"
 
 const one = (selector, parent=document) => parent.querySelector(selector)
 const all = (selector, parent=document) => [...parent.querySelectorAll(selector)]
@@ -243,7 +243,7 @@ function home() {
     const slug = picks.find(p=>p.song===song)?.slug
     if (!slug) return
     const caption = el("div","home-caption")
-    const name = link(song.title,song.page,"home-title")
+    const name = link(song.title,song.url,"home-title")
     const labels=el("div")
     const source = single(song) ? "Single" : song.album.title
     labels.append(el("span","micro",source + " · " + song.meta.date.slice(0,4)),name)
@@ -253,7 +253,7 @@ function home() {
     caption.append(pic,labels,copyButton(song,"/#"+slug))
     const actions = el("div","home-actions")
     actions.append(action("Lyrics","lyrics","",()=>lyricPanel(song),true),
-      action("Download","download","",()=>files(song),true),link("Bandcamp ↗",song.meta.bandcamp))
+      action("Free download","download","",()=>files(song),true),link("Bandcamp ↗",song.meta.bandcamp))
     slot.replaceChildren(caption,player.controls(song,order),actions)
   }
   for (const pick of picks) {
@@ -267,7 +267,9 @@ function home() {
     if (!requested && location.hash) {
       const archived=tracks.find(t=>t.words && "#"+t.title.toLowerCase()===location.hash)
       if (archived) {
-        location.replace(archived.url)
+        const destination = new URL(archived.url, location.href)
+        destination.search = location.search
+        location.replace(destination.href)
         return
       }
     }
