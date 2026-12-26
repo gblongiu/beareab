@@ -252,8 +252,9 @@ function home() {
     pic.setAttribute("aria-label","Open " + song.album.title)
     caption.append(pic,labels,copyButton(song,"/#"+slug))
     const actions = el("div","home-actions")
-    actions.append(action("Lyrics","lyrics","",()=>lyricPanel(song),true),
-      action("Free download","download","",()=>files(song),true),link("Bandcamp ↗",song.meta.bandcamp))
+    if (song.words) actions.append(action("Lyrics","lyrics","",()=>lyricPanel(song),true))
+    else actions.append(link("Instrumental · "+song.album.title,song.url))
+    actions.append(action("Free download","download","",()=>files(song),true),link("Bandcamp ↗",song.meta.bandcamp))
     slot.replaceChildren(caption,player.controls(song,order),actions)
   }
   for (const pick of picks) {

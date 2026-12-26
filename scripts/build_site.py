@@ -55,6 +55,7 @@ PUBLIC_LICENSE_FILES = {
     "assets/fonts/OFL-Newsreader.txt",
 }
 PRESS_PHOTOS = {
+    "Images/Gabriel Long - Spectacle - Portrait.jpg": "assets/beareab-spectacle-close.jpg",
     "Images/Gabriel Long - Spectacle - Vocals.jpg": "assets/beareab-spectacle-vocals.jpg",
     "Images/Gabriel Long - Spectacle - Guitar.jpg": "assets/beareab-spectacle-guitar.jpg",
 }

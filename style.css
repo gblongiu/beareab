@@ -116,9 +116,23 @@ main {min-height:58vh}
 /* A portrait and a four-song sequence */
 .front {position:relative;isolation:isolate;overflow:hidden;background:#11110f}
 .performance,.front::after,.catalog-feature::before,.catalog-feature::after {position:absolute;inset:0;z-index:-1;pointer-events:none}
-.performance {left:auto;width:60%;max-width:1080px}
-.performance img {height:100%;object-position:50% 26%}
-.front::after {content:"";background:linear-gradient(90deg,#11110f 0%,#11110f 40%,rgba(17,17,15,.84) 46%,transparent 67%),linear-gradient(0deg,#11110f66,transparent 38%)}
+.performance {left:auto;width:66%;max-width:1160px;overflow:hidden;isolation:isolate}
+.performance img {position:absolute;height:100%;max-width:none}
+.performance .vocal-main {
+  left:-4%;z-index:1;width:86%;object-position:60% 26%;filter:contrast(1.09);
+  mask-image:linear-gradient(90deg,transparent 2%,#000 36%,#000 79%,transparent 100%)
+}
+.performance .vocal-right {
+  width:71%;right:-6%;object-position:50% 3%;
+  filter:grayscale(1) sepia(.6) hue-rotate(157deg) saturate(.83) contrast(1.32) blur(1.6px);
+  mask-image:linear-gradient(90deg,transparent 26%,#000 54%,#000);
+  opacity:.38
+}
+.performance::after,.portrait picture::before {
+  content:"";position:absolute;inset:0;z-index:2;background:url("/assets/film-grain.svg");
+  pointer-events:none;mix-blend-mode:overlay;opacity:.28
+}
+.front::after {content:"";background:linear-gradient(90deg,#11110f 34%,#11110fa0 45%,transparent 64%),linear-gradient(0deg,#11110fd0,transparent 35%)}
 .front-copy {padding-block:clamp(3rem,5.2vw,5.4rem) clamp(3rem,5vw,5rem)}
 .front-copy .eyebrow,.record-info .eyebrow {display:flex;gap:10px;align-items:center}
 .front-copy .eyebrow::before,.record-info .eyebrow::before {content:"";width:.55rem;height:.55rem;background:var(--pop);border-radius:50%}
@@ -279,7 +293,7 @@ main:not(.ready) .download-card>picture {max-width:12rem}
 .crumbs a {text-decoration:none;color:var(--red)}
 .song-sheet {grid-template-columns:minmax(0,.93fr) minmax(0,1.45fr);align-items:start}
 .song-art {position:sticky;top:calc(var(--nav) + 2rem);max-width:440px}
-.song-art picture img,.portrait picture img {box-shadow:0 2px 15px #26210c1a}
+.song-art picture img {box-shadow:0 2px 15px #26210c1a}
 .song-art [data-lyric-player] {display:flex;align-items:center;gap:1rem}
 .song-art .transport {flex:1;min-width:0;padding-block:1rem}
 .song-lyrics .eyebrow {margin-bottom:1.25rem}
@@ -319,6 +333,22 @@ main:has(.privacy-copy) .page-head {--banner:url(/assets/optimized/ucygrx-mordan
 .about-layout,.project,.statement-layout,.store-intro,.store-section-head {grid-template-columns:minmax(0,.94fr) minmax(0,1.17fr);align-items:start}
 .about-layout,.statement-layout {padding-block:clamp(2.8rem,6vw,6.8rem)}
 .portrait {position:sticky;top:calc(var(--nav) + 2rem)}
+.portrait picture {position:relative;background:var(--dark);overflow:hidden}
+.portrait img {filter:contrast(1.13) saturate(.86) brightness(1.08)}
+.portrait picture::after {
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at 58% 42%,transparent 30%,#12141148 74%,#12141195),
+             linear-gradient(transparent 63%,#15151340 75%,#151513f5)
+}
+.portrait figcaption {
+  position:relative;z-index:3;margin-top:-4rem;height:4rem;display:flex;align-items:center;
+  justify-content:space-between;color:var(--light);padding-inline:6%
+}
+.portrait figcaption a {display:flex;align-items:center;gap:.55rem;text-decoration:none;min-height:44px}
+.portrait figcaption em {font:italic 430 1.55rem/1 var(--serif);letter-spacing:-.03em}
+.portrait figcaption a span {color:#ff805c;font-size:.98rem}
+.portrait figcaption a:hover,.portrait figcaption a:focus-visible {color:#ff977e}
+.portrait figcaption .micro {color:var(--light);font-size:.67rem}
 .about-copy h1,.statement-lead h1 {font-size:clamp(4rem,6.8vw,7.1rem)}
 .approach,.essay section {margin-top:2.5rem}
 .approach h2,.essay h2 {margin-bottom:1rem}
@@ -379,7 +409,7 @@ main:has(.privacy-copy) .page-head {--banner:url(/assets/optimized/ucygrx-mordan
 /* Fit the player, artwork and reading column to the available room. */
 @media(min-width:1770px) {
   .performance {right:calc(50% - 905px);mask-image:linear-gradient(to left,transparent,#000 16%)}
-  .front::after {background:linear-gradient(90deg,#11110f calc(50% - 175px),transparent calc(50% + 275px))}
+  .front::after {background:linear-gradient(90deg,#11110f calc(50% - 255px),transparent calc(50% + 275px))}
 }
 @media(max-width:1040px) {
   :root {--gutter:4.4vw;--nav:70px}
@@ -436,7 +466,8 @@ main:has(.privacy-copy) .page-head {--banner:url(/assets/optimized/ucygrx-mordan
   h1 {font-size:clamp(3.3rem,12.5vw,5.25rem)}
   .eyebrow {font-size:.7rem}
   .performance {width:100%;height:clamp(340px,89vw,520px);inset:0 0 auto}
-  .performance img {object-position:50% 36%}
+  .performance .vocal-main {left:-15%;width:102%;object-position:57% 20%}
+  .performance .vocal-right {right:-4%;object-position:50% 0}
   .front::after {background:linear-gradient(180deg,transparent 0,transparent clamp(126px,39vw,203px),#11110faa clamp(218px,56vw,320px),#11110f clamp(330px,88vw,515px))}
   .front-copy {padding-block:clamp(214px,55vw,312px) 1.3rem}
   .front h1 {font-size:min(26.5vw,11rem);line-height:.9;padding-top:.125em;letter-spacing:-.063em}
@@ -553,6 +584,8 @@ main:has(.privacy-copy) .page-head {--banner:url(/assets/optimized/ucygrx-mordan
   .page-head::before {background-size:cover,cover;background-position:right center}
   .portrait,.essay-index {position:static}
   .portrait img,.project img {height:clamp(230px,66vw,380px);object-position:50% 56%}
+  .portrait img {object-position:50% 27%}
+  .portrait figcaption {margin-top:-3.5rem;height:3.5rem}
   .about-layout,.project,.project+.project,.statement-layout,.essay-layout {padding-block:2rem 2.6rem}
   .about-copy h1,.statement-lead h1 {font-size:clamp(3.25rem,12.9vw,5rem)}
   .project+.project>div:first-child {order:0}
@@ -726,6 +759,11 @@ main:not(.ready) .catalog-return {margin-top:2rem}
 .follow-artist:hover {color:var(--red)}
 .home-library .covers {grid-template-columns:repeat(4,minmax(0,1fr))}
 .home-library .record-caption p {margin-top:.66rem;max-width:32ch;line-height:1.45;color:#514b43;font-size:.95rem;text-wrap:pretty}
+.instrumental {display:flex;align-items:center;gap:1.4rem;margin-top:2rem;border-top:1px solid var(--line);padding-top:1.6rem}
+.instrumental .record-caption {padding:0}
+.instrumental .card-play {position:static;order:-1;background:var(--ink);color:var(--paper)}
+.instrumental .card-play:hover,.instrumental .card-play.is-running {background:var(--pop);color:var(--ink)}
+.instrumental p {margin-left:auto;color:#514b43;font-size:.95rem}
 @media(min-width:761px) and (max-width:960px) {
   .home-library .covers {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -743,6 +781,9 @@ main:not(.ready) .catalog-return {margin-top:2rem}
   .home-library .card-play.is-running {background:var(--pop);color:var(--ink)}
   .home-library .cut {margin-left:auto;font-size:.8rem}
   .home-library .record:last-child {padding-bottom:0}
+  .instrumental {margin-top:1rem;padding-top:1rem;gap:.8rem 1rem;flex-wrap:wrap}
+  .instrumental p {flex:0 0 100%;font-size:.82rem}
+  .home-library .instrumental .card-play {margin-left:0}
 }
 
 /* Performance photos */
@@ -751,12 +792,15 @@ main:not(.ready) .catalog-return {margin-top:2rem}
 .playing-photos img,.photo-downloads img {width:100%;aspect-ratio:4/5;object-position:50% 5%}
 .playing-photos .credit {margin-top:.6rem}
 .press-photos {padding-bottom:var(--space)}
-.photo-downloads {grid-template-columns:repeat(3,minmax(0,1fr))}
+.photo-downloads {grid-template-columns:repeat(4,minmax(0,1fr))}
 .photo-downloads img {margin-bottom:1rem}
-.photo-downloads a:last-child img {object-position:center}
+.photo-downloads a:first-child img,.photo-downloads a:last-child img {object-position:center}
 .photo-downloads a {display:block;text-decoration:none;font:500 clamp(1.4rem,2.4vw,2.4rem)/1.15 var(--serif);letter-spacing:-.025em}
 .photo-downloads a:hover {color:var(--red)}
 .photo-downloads .credit {display:block;letter-spacing:0;margin-top:.35rem}
+@media (min-width:681px) and (max-width:1000px) {
+  .photo-downloads {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media (max-width:680px) {
   .photo-downloads {grid-template-columns:1fr;gap:2rem}
   .photo-downloads img {aspect-ratio:1}

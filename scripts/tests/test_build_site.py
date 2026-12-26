@@ -52,6 +52,7 @@ class BuildSiteTests(unittest.TestCase):
         source.parent.mkdir(parents=True)
         vocals = "Images/Gabriel Long - Spectacle - Vocals.jpg"
         guitar = "Images/Gabriel Long - Spectacle - Guitar.jpg"
+        still = "Images/Gabriel Long - Spectacle - Portrait.jpg"
         with zipfile.ZipFile(source, "w", zipfile.ZIP_DEFLATED) as archive:
             archive.writestr("beareab.txt", b"original bio")
             archive.writestr("Images/Gabriel Long.jpg", b"portrait")
@@ -59,7 +60,9 @@ class BuildSiteTests(unittest.TestCase):
         original = source.read_bytes()
         (self.root / "assets/beareab-spectacle-vocals.jpg").write_bytes(b"vocals")
         (self.root / "assets/beareab-spectacle-guitar.jpg").write_bytes(b"guitar")
+        (self.root / "assets/beareab-spectacle-close.jpg").write_bytes(b"still")
         (self.root / "press.html").write_text(
+            '<a href="/assets/beareab-spectacle-close.jpg">Still</a>'
             '<a href="/assets/press/beareab-press.zip">Kit</a>'
             '<a href="/assets/beareab-spectacle-vocals.jpg">Vocals</a>'
             '<a href="/assets/beareab-spectacle-guitar.jpg">Guitar</a>',
@@ -72,12 +75,13 @@ class BuildSiteTests(unittest.TestCase):
             self.assertEqual(source.read_bytes(), original)
             with zipfile.ZipFile(output / kit) as archive:
                 self.assertCountEqual(
-                    archive.namelist(), ["beareab.txt", "Images/Gabriel Long.jpg", vocals, guitar]
+                    archive.namelist(), ["beareab.txt", "Images/Gabriel Long.jpg", vocals, guitar, still]
                 )
                 self.assertEqual(archive.read("beareab.txt"), b"original bio")
                 self.assertEqual(archive.read("Images/Gabriel Long.jpg"), b"portrait")
                 self.assertEqual(archive.read(vocals), b"vocals")
                 self.assertEqual(archive.read(guitar), b"guitar")
+                self.assertEqual(archive.read(still), b"still")
             staged = [path for path in output.rglob("*") if path.is_file()]
             self.assertEqual(count, len(staged))
             self.assertEqual(size, sum(path.stat().st_size for path in staged))
