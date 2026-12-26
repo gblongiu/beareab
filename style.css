@@ -761,9 +761,10 @@ main:not(.ready) .catalog-return {margin-top:2rem}
 .home-library .record-caption p {margin-top:.66rem;max-width:32ch;line-height:1.45;color:#514b43;font-size:.95rem;text-wrap:pretty}
 .instrumental {display:flex;align-items:center;gap:1.4rem;margin-top:2rem;border-top:1px solid var(--line);padding-top:1.6rem}
 .instrumental .record-caption {padding:0}
-.instrumental .card-play {position:static;order:-1;background:var(--ink);color:var(--paper)}
+.instrumental .cover {width:90px;flex:none}
+.instrumental .card-play {position:static;margin-left:auto;background:var(--ink);color:var(--paper)}
 .instrumental .card-play:hover,.instrumental .card-play.is-running {background:var(--pop);color:var(--ink)}
-.instrumental p {margin-left:auto;color:#514b43;font-size:.95rem}
+.home-library .instrumental p {max-width:none}
 @media(min-width:761px) and (max-width:960px) {
   .home-library .covers {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -781,9 +782,7 @@ main:not(.ready) .catalog-return {margin-top:2rem}
   .home-library .card-play.is-running {background:var(--pop);color:var(--ink)}
   .home-library .cut {margin-left:auto;font-size:.8rem}
   .home-library .record:last-child {padding-bottom:0}
-  .instrumental {margin-top:1rem;padding-top:1rem;gap:.8rem 1rem;flex-wrap:wrap}
-  .instrumental p {flex:0 0 100%;font-size:.82rem}
-  .home-library .instrumental .card-play {margin-left:0}
+  .instrumental {margin-top:1rem}
 }
 
 /* Performance photos */

@@ -77,8 +77,13 @@ class ListeningTests(unittest.TestCase):
             number = int(cut["data-number"])
             track = next(t for t in catalog[release]["tracks"] if t["number"] == number)
             self.assertEqual(cut["data-song"], track["title"].lower())
-            self.assertEqual(cut["href"], f"/music/{release}/lyrics/{cut['data-song']}/")
-            self.assertIn(cut["data-quote"], " ".join(lyrics[f"{release}:{number}"].split()))
+            key = f"{release}:{number}"
+            if key in lyrics:
+                self.assertEqual(cut["href"], f"/music/{release}/lyrics/{cut['data-song']}/")
+                self.assertIn(cut["data-quote"], " ".join(lyrics[key].split()))
+            else:
+                self.assertNotIn("data-quote", cut)
+                self.assertEqual(cut["href"], f"/music/{release}/#{release}-track-{number}")
             self.assertTrue(track["source"].startswith("https://"))
 
     def test_waveforms_match_the_catalog(self):
