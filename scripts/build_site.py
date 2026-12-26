@@ -17,6 +17,9 @@ from pathlib import Path
 
 
 PUBLIC_ROOT_FILES = {
+    "insights/index.html",
+    "insights/unlock.js",
+    "insights/report.bin",
     "404.html",
     "CNAME",
     "about.html",

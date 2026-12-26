@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+  <meta name="referrer" content="strict-origin">
+  <meta name="description" content="Private area for beareab.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'self' blob: https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com https://accounts.google.com https://analyticsadmin.googleapis.com https://analyticsdata.googleapis.com https://oauth2.googleapis.com; frame-src https://accounts.google.com; form-action 'none'; object-src 'none'">
+  <link rel="canonical" href="https://beareab.com/insights/">
+  <link rel="icon" href="/favicon.ico">
+  <title>Private area · beareab</title>
+  <style id="gate-css">
+  @font-face{font-family:Inter;src:url(/assets/fonts/inter-latin.woff2)}
+  @font-face{font-family:Newsreader;src:url(/assets/fonts/newsreader-latin.woff2)}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:22px;background:#151613;color:#f8f3e9;font:16px/1.6 Inter,system-ui,sans-serif}
+  main{max-width:440px;width:100%}
+  a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:12px;font:540 2.4rem/1 Newsreader,Georgia,serif;letter-spacing:-.055em}
+  svg{color:#fd643e;margin-top:-6px}
+  section{border-top:1px solid #ffffff40;margin-top:33px;padding:38px 0}
+  h1{font:480 clamp(2.6rem,8vw,3.7rem)/1 Newsreader,Georgia,serif;letter-spacing:-.05em;margin:0}
+  p{color:#cdcdc6;margin:12px 0 24px}
+  button{font:600 15px/1.25 Inter,system-ui,sans-serif;background:#ff7953;color:#1c1915;border:0;border-radius:40px;padding:15px 26px;cursor:pointer}
+  button:hover{background:#ff9779}button:focus-visible{outline:3px solid #fff;outline-offset:5px}
+  small{display:block;color:#b3b3ae;margin-top:18px}#status{color:#ffa790;font-size:14px}
+  </style>
+  <script src="/insights/unlock.js" defer></script>
+</head>
+<body><div id="root"><main id="main">
+  <a href="/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="12"/><circle cx="20" cy="20" r="7"/><path d="M20 1v18L34 6" stroke-width="4"/></svg>beareab</a>
+  <section><h1>Private area</h1><p>Select your owner key file to unlock this dashboard on this device.</p>
+  <input id="keyfile" type="file" accept=".json,application/json" autocomplete="off" hidden>
+  <button id="choose" type="button">Choose owner key</button>
+  <small>Your key stays on this device. The dashboard locks when you reload or after 15 minutes of inactivity.</small>
+  <p id="status" role="status"></p><noscript>JavaScript is required to unlock this page.</noscript></section>
+</main></div></body>
+</html>
