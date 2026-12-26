@@ -45,7 +45,7 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/avif" href="/assets/optimized/beareab-psion-700.avif" imagesrcset="/assets/optimized/beareab-psion-480.avif 480w, /assets/optimized/beareab-psion-700.avif 700w" imagesizes="(max-width: 760px) 48vw, 480px" fetchpriority="high">
-  <link rel="stylesheet" href="/style.css?v=20261226-4">
+  <link rel="stylesheet" href="/style.css?v=20261226-5">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -56,7 +56,7 @@
         "url": "https://beareab.com/music/psion/",
         "name": "Psion by beareab",
         "description": "Psion by beareab: three songs moving from spoken word and melody into screaming and collapse. Read the lyrics, stream the EP, or download it free.",
-        "dateModified": "2026-12-22",
+        "dateModified": "2026-12-26",
         "isPartOf": {
           "@id": "https://beareab.com/#website"
         },
@@ -128,7 +128,7 @@
         "name": "Psion",
         "description": "I wrote these songs between 2020 and 2025. I finished the vocals and drums the week before I put the record out.",
         "datePublished": "2025-07-23",
-        "dateModified": "2026-12-22",
+        "dateModified": "2026-12-26",
         "albumReleaseType": "https://schema.org/EPRelease",
         "image": {
           "@type": "ImageObject",
@@ -143,11 +143,8 @@
           "@id": "https://beareab.com/#beareab"
         },
         "genre": [
-          "Experimental rock",
-          "Skramz",
-          "Noise rock",
           "Post-hardcore",
-          "Post-rock"
+          "Screamo"
         ],
         "isAccessibleForFree": true,
         "track": [
@@ -177,7 +174,14 @@
               "url": "https://beareab.com/music/psion/lyrics/projection/",
               "name": "Projection lyrics",
               "inLanguage": "en"
-            }
+            },
+            "genre": [
+              "Post-hardcore",
+              "Emo",
+              "Math rock"
+            ],
+            "description": "At 0:36 a heavier pulse slips under the guitar. The volume barely moves, yet the same nervous phrasing suddenly feels like it has something to push against.",
+            "keywords": "Anxious, Reflective, angular, intimate, restless"
           },
           {
             "@type": "MusicRecording",
@@ -205,7 +209,15 @@
               "url": "https://beareab.com/music/psion/lyrics/shadow/",
               "name": "Shadow lyrics",
               "inLanguage": "en"
-            }
+            },
+            "genre": [
+              "Post-hardcore",
+              "Screamo",
+              "Noise rock",
+              "Post-rock"
+            ],
+            "description": "For most of the song the pressure comes from one layer rubbing against another. At 3:28 the top suddenly disappears. A low sound stays planted in the center, almost as loud as the commotion it replaces.",
+            "keywords": "Anxious, Ominous, volatile, layered, confrontational"
           },
           {
             "@type": "MusicRecording",
@@ -233,7 +245,14 @@
               "url": "https://beareab.com/music/psion/lyrics/channel/",
               "name": "Channel lyrics",
               "inLanguage": "en"
-            }
+            },
+            "genre": [
+              "Screamo",
+              "Black metal",
+              "Emoviolence"
+            ],
+            "description": "The bright, scouring sound barely lets up. Underneath it the low end keeps surging in roughly sixteen-second waves. Catch the first two around 0:08 and 0:24.",
+            "keywords": "Frantic, Ominous, abrasive, ritualistic, repetitive"
           }
         ],
         "albumRelease": {
@@ -326,6 +345,7 @@
     <div class="shell album-body" id="listen">
       <div class="album-main" id="psion-download">
         <div class="section-row"><h2>Tracks</h2><span class="meta">3 tracks · 7:50</span></div>
+        <a class="more release-guide" href="/music/genres/">Explore genres &amp; moods ↗</a>
         <div class="music-card-player" data-release-player="psion">
           <ol class="player-fallback-tracklist" aria-label="Psion track list">
 <li id="psion-track-1">
@@ -334,6 +354,7 @@
   <a class="fallback-lyrics" href="/music/psion/lyrics/projection/">Lyrics</a>
   <a class="audio-file" href="https://beareab.com/assets/audio/beareab-psion-01-projection.mp3">MP3</a>
   <span class="fallback-track-duration">1:38</span>
+  <small class="track-genres"><a href="/music/genres/#projection">Post-hardcore · Emo · Math rock ↗</a></small>
 </li>
 <li id="psion-track-2">
   <span class="fallback-track-number">02</span>
@@ -341,6 +362,7 @@
   <a class="fallback-lyrics" href="/music/psion/lyrics/shadow/">Lyrics</a>
   <a class="audio-file" href="https://beareab.com/assets/audio/beareab-psion-02-shadow.mp3">MP3</a>
   <span class="fallback-track-duration">4:12</span>
+  <small class="track-genres"><a href="/music/genres/#shadow">Post-hardcore · Screamo · Noise rock · Post-rock ↗</a></small>
 </li>
 <li id="psion-track-3">
   <span class="fallback-track-number">03</span>
@@ -348,6 +370,7 @@
   <a class="fallback-lyrics" href="/music/psion/lyrics/channel/">Lyrics</a>
   <a class="audio-file" href="https://beareab.com/assets/audio/beareab-psion-03-channel.mp3">MP3</a>
   <span class="fallback-track-duration">2:00</span>
+  <small class="track-genres"><a href="/music/genres/#channel">Screamo · Black metal · Emoviolence ↗</a></small>
 </li>
 </ol>
 <p class="player-fallback-note">You can listen to individual MP3s or download the whole release.</p>
@@ -412,6 +435,6 @@
     </div>
   </footer>
   <script src="/analytics.js?v=20261226-4" defer></script>
-  <script src="/music.js?v=20261226-3" type="module"></script>
+  <script src="/music.js?v=20261226-5" type="module"></script>
 </body>
 </html>

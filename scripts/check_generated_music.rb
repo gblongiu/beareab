@@ -11,6 +11,9 @@ require "tmpdir"
 
 ROOT = File.expand_path("..", __dir__)
 INPUTS = %w[
+  scripts/genre-scenes.json
+  scripts/guide.rb
+  scripts/guide.html.erb
   music-catalog.json
   music-lyrics.json
   music-release-metadata.json

@@ -36,7 +36,13 @@ def local_target(root, raw_url)
     path.end_with?("/") ? File.join(root, path, "index.html") : File.join(root, path)
 end
 
-expected_pages = {}
+scenes = JSON.parse(File.read(File.join(__dir__, "genre-scenes.json")))
+guide_root = File.join(ROOT, "music", "genres")
+expected_pages = {"/music/genres/" => File.join(guide_root, "index.html")}
+scenes.each_key do |name|
+  slug = slugify(name)
+  expected_pages["/music/genres/#{slug}/"] = File.join(guide_root, slug, "index.html")
+end
 catalog.each do |release_id, release|
   expected_pages[release_path(release_id)] = File.join(ROOT, "music", release_id, "index.html")
   release.fetch("tracks").each do |track|
@@ -50,6 +56,20 @@ catalog.each do |release_id, release|
       slugify(track.fetch("title")),
       "index.html"
     )
+  end
+end
+
+guide = File.read(expected_pages.fetch("/music/genres/"))
+catalog.each do |id, release|
+  next unless release["artist"] == "beareab"
+  release["tracks"].each do |song|
+    key = "#{id}:#{song["number"]}"
+    tag = %(data-key="#{key}")
+    errors << "Missing or duplicated guide entry for #{key}" unless guide.scan(tag).length == 1
+    song.fetch("guide").values_at("primary", "secondary").flatten.each do |name|
+      page = expected_pages.fetch("/music/genres/#{slugify(name)}/")
+      errors << "Missing #{name} connection for #{key}" unless File.read(page).include?(tag)
+    end
   end
 end
 

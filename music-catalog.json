@@ -8,7 +8,29 @@
         "title": "Spectacle",
         "duration": 160,
         "source": "https://beareab.com/assets/audio/beareab-spectacle-01-spectacle.mp3",
-        "lyrics": null
+        "lyrics": null,
+        "guide": {
+          "primary": [
+            "Post-hardcore",
+            "Mathcore"
+          ],
+          "secondary": [
+            "Screamo",
+            "Noise rock"
+          ],
+          "moods": [
+            "Ominous",
+            "Frantic"
+          ],
+          "descriptors": [
+            "angular",
+            "dissonant",
+            "claustrophobic"
+          ],
+          "cue": 13,
+          "note": "On headphones, the house in the lyric seems to change size. At 0:16 nearly everything pulls into the left ear. Ten seconds later the low end rushes back across both sides.",
+          "detail": "The riffs keep interrupting the sense of a steady floor. That rhythmic misdirection is the mathcore part. The post-hardcore part is the argument between a voice trying to tell a story and a band sound that keeps making the room too small for it. By the repeated shrine passage, remembering the house feels like a ritual."
+        }
       }
     ]
   },
@@ -21,21 +43,85 @@
         "title": "Projection",
         "duration": 98,
         "source": "https://beareab.com/assets/audio/beareab-psion-01-projection.mp3",
-        "lyrics": null
+        "lyrics": null,
+        "guide": {
+          "primary": [
+            "Post-hardcore"
+          ],
+          "secondary": [
+            "Emo",
+            "Math rock"
+          ],
+          "moods": [
+            "Anxious",
+            "Reflective"
+          ],
+          "descriptors": [
+            "angular",
+            "intimate",
+            "restless"
+          ],
+          "cue": 32,
+          "note": "At 0:36 a heavier pulse slips under the guitar. The volume barely moves, yet the same nervous phrasing suddenly feels like it has something to push against.",
+          "detail": "The accusation in the opening turns back on the speaker. The guitar has a similar double function, outlining a melody and constantly nudging it off balance. There’s a little of math rock’s pleasure in the placement of a note here. The last few seconds let the edges of the sound drain away, as if the speaker has run out of defenses."
+        }
       },
       {
         "number": 2,
         "title": "Shadow",
         "duration": 251.594,
         "source": "https://beareab.com/assets/audio/beareab-psion-02-shadow.mp3",
-        "lyrics": null
+        "lyrics": null,
+        "guide": {
+          "primary": [
+            "Post-hardcore",
+            "Screamo"
+          ],
+          "secondary": [
+            "Noise rock",
+            "Post-rock"
+          ],
+          "moods": [
+            "Anxious",
+            "Ominous"
+          ],
+          "descriptors": [
+            "volatile",
+            "layered",
+            "confrontational"
+          ],
+          "cue": 205,
+          "note": "For most of the song the pressure comes from one layer rubbing against another. At 3:28 the top suddenly disappears. A low sound stays planted in the center, almost as loud as the commotion it replaces.",
+          "detail": "The lyric keeps addressing somebody who sees an attack in an offer of help. The music makes a similar trap out of space. It opens up around the first minute, keeps changing the distance between the parts, then leaves that low sound with nowhere to go. The long closing stretch is where the song borrows post-rock’s patience."
+        }
       },
       {
         "number": 3,
         "title": "Channel",
         "duration": 120,
         "source": "https://beareab.com/assets/audio/beareab-psion-03-channel.mp3",
-        "lyrics": null
+        "lyrics": null,
+        "guide": {
+          "primary": [
+            "Screamo"
+          ],
+          "secondary": [
+            "Black metal",
+            "Emoviolence"
+          ],
+          "moods": [
+            "Frantic",
+            "Ominous"
+          ],
+          "descriptors": [
+            "abrasive",
+            "ritualistic",
+            "repetitive"
+          ],
+          "cue": 6,
+          "note": "The bright, scouring sound barely lets up. Underneath it the low end keeps surging in roughly sixteen-second waves. Catch the first two around 0:08 and 0:24.",
+          "detail": "That continuous, high, almost blinding texture is the black metal connection. The short, urgent phrases pull the song toward screamo. The words move from computer commands to an invocation. Once the ear finds the cycle under the racket, the commands start to sound like a chant."
+        }
       }
     ]
   },
@@ -48,14 +134,59 @@
         "title": "Love",
         "duration": 144.425,
         "source": "https://beareab.com/assets/audio/beareab-eyesplice-01-love.mp3",
-        "lyrics": null
+        "lyrics": null,
+        "guide": {
+          "primary": [
+            "Emo",
+            "Screamo"
+          ],
+          "secondary": [
+            "Post-rock",
+            "Noise rock"
+          ],
+          "moods": [
+            "Bittersweet",
+            "Tender",
+            "Anxious"
+          ],
+          "descriptors": [
+            "dynamic",
+            "vulnerable",
+            "repetitive"
+          ],
+          "cue": 44,
+          "note": "The outburst comes early. A sharp edge cuts through at 0:46, the sound caves in, and a low pulse starts to show through around 0:59. The song spends its second half learning to live at that quieter level.",
+          "detail": "The starkest line puts ordinary affection next to the possibility of getting shot. The music makes a comparable turn by putting the fragile stretch after the violence. The little returns in the last minute are the post-rock thread. Each repetition makes that new, precarious calm feel more precious."
+        }
       },
       {
         "number": 3,
         "title": "Problems",
         "duration": 171.187,
         "source": "https://beareab.com/assets/audio/beareab-eyesplice-03-problems.mp3",
-        "lyrics": null
+        "lyrics": null,
+        "guide": {
+          "primary": [
+            "Noise rock",
+            "Emoviolence"
+          ],
+          "secondary": [
+            "Grindcore",
+            "Screamo"
+          ],
+          "moods": [
+            "Furious",
+            "Frantic"
+          ],
+          "descriptors": [
+            "abrasive",
+            "chaotic",
+            "confrontational"
+          ],
+          "cue": 5,
+          "note": "For eight seconds the opening is practically all sharp edges. Then the bass hits. Around 1:18 the sound turns much darker with surprisingly little change in overall volume.",
+          "detail": "The first stretch has grindcore’s crowded, splintering impact. The second lets the ugliness of the sound itself take over. The lyric swaps “you” and “we” while the accusation stays intact. By the end it’s hard to stand outside the complaint. Try it next to “Love” for two ways to make a song change direction halfway through."
+        }
       }
     ]
   },
@@ -68,14 +199,56 @@
         "title": "Limit",
         "duration": 83.126,
         "source": "https://beareab.com/assets/audio/beareab-solace-01-limit.mp3",
-        "lyrics": null
+        "lyrics": null,
+        "guide": {
+          "primary": [
+            "Mathcore",
+            "Hardcore punk"
+          ],
+          "secondary": [
+            "Industrial rock"
+          ],
+          "moods": [
+            "Frantic",
+            "Furious"
+          ],
+          "descriptors": [
+            "mechanical",
+            "dense",
+            "disorienting"
+          ],
+          "cue": 22,
+          "note": "An emphatic pulse lands about every four tenths of a second. Around 0:28 it starts slipping out of that pattern. The sound stays so dense that the change feels like a stumble inside a machine.",
+          "detail": "The words try to reach past linear time. The music gives you just enough regularity to feel the grid buckle, then finds another spacing near the last third. The hard stop around 1:19 leaves the pressure unresolved. Compare “Figment,” which occupies the same amount of time and seems to have all the room in the world."
+        }
       },
       {
         "number": 2,
         "title": "Dialect",
         "duration": 69.473,
         "source": "https://beareab.com/assets/audio/beareab-solace-02-dialect.mp3",
-        "lyrics": null
+        "lyrics": null,
+        "guide": {
+          "primary": [
+            "Emo",
+            "Screamo"
+          ],
+          "secondary": [
+            "Post-hardcore"
+          ],
+          "moods": [
+            "Anxious",
+            "Cathartic"
+          ],
+          "descriptors": [
+            "explosive",
+            "melodic",
+            "abrupt"
+          ],
+          "cue": 36,
+          "note": "Follow the quick pulse through 0:40. The sound jumps about eight decibels and the high end opens up, but the pulse carries on underneath. It feels like a thought that suddenly has to be shouted.",
+          "detail": "The words circle back to a letter, a discarded book and the fear of being erased. When the earlier images return, the force behind them has changed. That combination of a small, private image and a very public eruption is the hinge between emo and screamo here. Just past 1:02 the weight falls away."
+        }
       },
       {
         "number": 3,
@@ -83,7 +256,28 @@
         "duration": 163.681,
         "source": "https://beareab.com/assets/audio/beareab-solace-03-cottage.mp3",
         "lyrics": null,
-        "lyricsCredit": "Quoted lines are from We Have Always Lived in the Castle by Shirley Jackson."
+        "lyricsCredit": "Quoted lines are from We Have Always Lived in the Castle by Shirley Jackson.",
+        "guide": {
+          "primary": [
+            "Screamo",
+            "Noise rock"
+          ],
+          "secondary": [
+            "Sludge metal"
+          ],
+          "moods": [
+            "Ominous",
+            "Furious"
+          ],
+          "descriptors": [
+            "bass-heavy",
+            "literary",
+            "menacing"
+          ],
+          "cue": 8,
+          "note": "The opening sits low and dead center. Around 0:12 the sound spreads out and grows teeth. A remarkably steady half-second thud keeps going under the exchange between the two sisters.",
+          "detail": "Shirley Jackson’s We Have Always Lived in the Castle supplies the sisters and the poisoned hospitality. The voice gives the scene its screamo urgency. The weight under it moves with a much slower, sludgier insistence. The steadiness is what makes the threat feel domestic, as if everyone already knows how this conversation goes."
+        }
       },
       {
         "number": 4,
@@ -91,70 +285,280 @@
         "duration": 242.87,
         "source": "https://beareab.com/assets/audio/beareab-solace-04-temptation.mp3",
         "lyrics": null,
-        "credits": "Lyrics, vocals, production, and electronics by Paul Isham. Drums by Matt Nichols. Guitar by Gabriel Long."
+        "credits": "Lyrics, vocals, production, and electronics by Paul Isham. Drums by Matt Nichols. Guitar by Gabriel Long.",
+        "guide": {
+          "primary": [
+            "Industrial rock",
+            "Post-hardcore"
+          ],
+          "secondary": [
+            "Noise rock"
+          ],
+          "moods": [
+            "Ominous",
+            "Hypnotic"
+          ],
+          "descriptors": [
+            "electronic",
+            "repetitive",
+            "tense"
+          ],
+          "cue": 27,
+          "note": "The low figure drops out around 0:30. It takes another half minute for the full weight to arrive. That delay makes the repeated warning sound increasingly like an invitation.",
+          "detail": "Paul Isham’s voice and electronics, Matt Nichols’s drums and Gabriel Long’s guitar each pull at the pulse. The near-empty passage gives a sense of just how much space the low end was occupying. When the rhythm bears down again around 1:01, the industrial repetition and the physical push of the drums come into focus together."
+        }
       },
       {
         "number": 5,
         "title": "Curve",
         "duration": 353.462,
         "source": "https://beareab.com/assets/audio/beareab-solace-05-curve.mp3",
-        "lyrics": null
+        "lyrics": null,
+        "guide": {
+          "primary": [
+            "Post-hardcore",
+            "Math rock"
+          ],
+          "secondary": [
+            "Post-rock",
+            "Noise rock"
+          ],
+          "moods": [
+            "Restless",
+            "Reflective"
+          ],
+          "descriptors": [
+            "intricate",
+            "expansive",
+            "cyclical"
+          ],
+          "cue": 109,
+          "note": "At 1:52 the bright layer drops away. Four seconds later it snaps back. In the stretch that follows, listen for the figure near 3:02 returning around 4:41.",
+          "detail": "The lyric turns division, tangents and limits into an argument about how people end up on opposite sides. The arrangement keeps testing how far a phrase can travel before it bends back on itself. Across nearly six minutes, the precision of math rock gradually gives way to the longer memory of post-rock."
+        }
       },
       {
         "number": 6,
         "title": "Figment",
         "duration": 83.126,
         "source": "https://beareab.com/assets/audio/beareab-solace-06-figment.mp3",
-        "lyrics": null
+        "lyrics": null,
+        "guide": {
+          "primary": [
+            "Post-rock"
+          ],
+          "secondary": [
+            "Indie rock"
+          ],
+          "moods": [
+            "Dreamy",
+            "Tender"
+          ],
+          "descriptors": [
+            "instrumental",
+            "hazy",
+            "warm"
+          ],
+          "cue": 14,
+          "note": "At 0:18 the upper notes come into focus over a low figure that barely budges. They recede again around 1:14. The effect is like watching a familiar shape appear through fog.",
+          "detail": "After “Curve,” this first instrumental feels like a change in the light. It has the economy of a short indie song, but its central event is a change of color. The low part does enough melodic work to make the absence of a voice feel natural. “Limit” runs exactly as long and makes time feel much more crowded."
+        }
       },
       {
         "number": 7,
         "title": "Obstruct",
         "duration": 65.377,
         "source": "https://beareab.com/assets/audio/beareab-solace-07-obstruct.mp3",
-        "lyrics": null
+        "lyrics": null,
+        "guide": {
+          "primary": [
+            "Indie rock"
+          ],
+          "secondary": [
+            "Math rock",
+            "Midwest emo"
+          ],
+          "moods": [
+            "Playful",
+            "Bittersweet"
+          ],
+          "descriptors": [
+            "instrumental",
+            "bright",
+            "nimble"
+          ],
+          "cue": 10,
+          "note": "The guitar leaves little pockets of air between the notes. Around 0:14 the sound gains weight, while the quick accents underneath keep landing a quarter second apart.",
+          "detail": "There’s a spring to the plucked line that recalls the interlocking guitars of Midwest emo. Math rock comes through in the way the accents hold their positions as the surrounding sound fills in. By 0:56 the pattern has all but dissolved. It’s the shortest piece here, and one of the most spacious."
+        }
       },
       {
         "number": 8,
         "title": "Prudent",
         "duration": 163.681,
         "source": "https://beareab.com/assets/audio/beareab-solace-08-prudent.mp3",
-        "lyrics": null
+        "lyrics": null,
+        "guide": {
+          "primary": [
+            "Post-rock"
+          ],
+          "secondary": [
+            "Trip hop",
+            "Indie rock"
+          ],
+          "moods": [
+            "Hypnotic",
+            "Dreamy"
+          ],
+          "descriptors": [
+            "instrumental",
+            "beat-driven",
+            "unhurried"
+          ],
+          "cue": 117,
+          "note": "Follow the drum pattern while the bass steps forward around 2:02. The balance changes, then turns again near 2:13. The beat hardly seems to notice.",
+          "detail": "The dry, neatly spaced hits make a pocket deep enough to suggest trip hop. The guitar and the gradual shifts in weight give the piece its post-rock shape. “Cottage” is exactly the same length. There, repetition tightens a threat. Here, staying with a pattern for long enough starts to feel reassuring."
+        }
       },
       {
         "number": 9,
         "title": "Mistake",
         "duration": 170.508,
         "source": "https://beareab.com/assets/audio/beareab-solace-09-mistake.mp3",
-        "lyrics": null
+        "lyrics": null,
+        "guide": {
+          "primary": [
+            "Math rock"
+          ],
+          "secondary": [
+            "Noise rock",
+            "Post-rock"
+          ],
+          "moods": [
+            "Restless",
+            "Playful"
+          ],
+          "descriptors": [
+            "instrumental",
+            "angular",
+            "intricate"
+          ],
+          "cue": 28,
+          "note": "The top edge brightens at 0:31. Ten seconds later the sound starts opening out from the center. Listen to the space between the guitar and the drum accents as that happens.",
+          "detail": "What first sounds like a rough interruption turns into a pattern you can anticipate. The passage around 1:05 has a close counterpart about thirty seconds later. That return brings out the pleasure in the rhythmic puzzle. The noise rock bite is still there even when the parts start locking together."
+        }
       },
       {
         "number": 10,
         "title": "Hubris",
         "duration": 121.356,
         "source": "https://beareab.com/assets/audio/beareab-solace-10-hubris.mp3",
-        "lyrics": null
+        "lyrics": null,
+        "guide": {
+          "primary": [
+            "Indie rock",
+            "Post-rock"
+          ],
+          "secondary": [
+            "Noise rock"
+          ],
+          "moods": [
+            "Restless",
+            "Cathartic"
+          ],
+          "descriptors": [
+            "instrumental",
+            "driving",
+            "abrasive"
+          ],
+          "cue": 101,
+          "note": "At 1:46 the sound falls back sharply and spreads across the headphones. A fast, even pulse keeps running through the fade. The last of the five instrumentals lets go in stages.",
+          "detail": "The blunt rock attack brings some abrasion back into the middle of Solace. What connects it to the gentler pieces is the way the ending works. The parts lose weight at different rates. For a few seconds, what had been pushing the song forward seems to be receding into the distance."
+        }
       },
       {
         "number": 11,
         "title": "Desolate",
         "duration": 158.22,
         "source": "https://beareab.com/assets/audio/beareab-solace-11-desolate.mp3",
-        "lyrics": null
+        "lyrics": null,
+        "guide": {
+          "primary": [
+            "Emo"
+          ],
+          "secondary": [
+            "Folk punk",
+            "Screamo"
+          ],
+          "moods": [
+            "Reflective",
+            "Anxious"
+          ],
+          "descriptors": [
+            "stripped down",
+            "raw",
+            "intimate"
+          ],
+          "cue": 54,
+          "note": "At 0:58 the bright edge drops away and the grain of the strings comes forward. Compare the strumming at 0:06 with its return at 1:47. The familiar figure feels a little lonelier the second time.",
+          "detail": "After five instrumentals, the voice returns to sing about people kept apart at work. There’s a folk-punk directness in how much of the arrangement a strummed figure can carry. The harsher passage makes the retreat into that small sound more pointed. Wanting company and wanting to be left alone get to occupy the same song."
+        }
       },
       {
         "number": 12,
         "title": "Orwell",
         "duration": 72.204,
         "source": "https://beareab.com/assets/audio/beareab-solace-12-orwell.mp3",
-        "lyrics": null
+        "lyrics": null,
+        "guide": {
+          "primary": [
+            "Hardcore punk"
+          ],
+          "secondary": [
+            "Emoviolence",
+            "Noise rock"
+          ],
+          "moods": [
+            "Furious",
+            "Anxious"
+          ],
+          "descriptors": [
+            "repetitive",
+            "abrasive",
+            "political"
+          ],
+          "cue": 34,
+          "note": "By 0:35 the attacks are falling into a tight repeating pattern. The low end steps forward at 0:47, and the pattern keeps going as if nothing could switch it off.",
+          "detail": "The lyric watches a person voluntarily return to the very screen that records them. The relentless figure turns that idea into something physical. The rasp and speed brush against emoviolence, but the song’s force comes from how directly the hardcore pulse drives the accusation home."
+        }
       },
       {
         "number": 13,
         "title": "Cope",
         "duration": 106.337,
         "source": "https://beareab.com/assets/audio/beareab-solace-13-cope.mp3",
-        "lyrics": null
+        "lyrics": null,
+        "guide": {
+          "primary": [
+            "Hardcore punk",
+            "Noise rock"
+          ],
+          "secondary": [
+            "Industrial rock"
+          ],
+          "moods": [
+            "Cathartic",
+            "Furious"
+          ],
+          "descriptors": [
+            "punchy",
+            "mechanical",
+            "confrontational"
+          ],
+          "cue": 3,
+          "note": "The first few seconds are all treble and friction. Around 0:06 the bottom hits hard. The phrase at 0:26 comes around again at 0:47, with almost the same physical jolt.",
+          "detail": "The words keep trying to throw something out of the body. Each time the rhythm resets, there’s more to get rid of. The almost mechanical insistence of the closing stretch gives the song an industrial edge. It’s a pointed way to end Solace, with relief still taking effort."
+        }
       }
     ]
   },

@@ -1,0 +1,322 @@
+{
+  "Black metal": {
+    "where": "Norway · Early 1990s",
+    "history": "In early-1990s Norway, Darkthrone moved from death metal into the second wave of black metal. On A Blaze in the Northern Sky (1992), they reworked earlier material with simpler riffs and a rawer recording. Mayhem’s guitarist Euronymous ran Helvete, a record shop where the scene gathered.",
+    "connection": "In “Channel” the high, abrasive layer is so continuous it seems to hang in place. That’s where the resemblance is strongest. The short verbal bursts and recurring waves of bass keep pulling the song back toward screamo.",
+    "related": [
+      "Screamo",
+      "Grindcore"
+    ],
+    "sources": [
+      {
+        "label": "Pitchfork on Darkthrone",
+        "url": "https://pitchfork.com/reviews/albums/darkthrone-a-blaze-in-the-northern-sky/"
+      }
+    ]
+  },
+  "Emo": {
+    "where": "Washington, D.C. · Mid-1980s",
+    "history": "Rites of Spring took the intensity of Washington hardcore into songs about memory, regret and private reckonings. In a scene where toughness had become a rule, that exposure could be confrontational in its own right. Some listeners called it emocore. The name eventually shortened to emo.",
+    "connection": "“Projection” starts with a judgment and turns it back on the person speaking. “Love” starts with a small, ordinary wish and lets the possibility of losing it reshape the song. That movement inward connects two very different arrangements.",
+    "related": [
+      "Screamo",
+      "Midwest emo",
+      "Post-hardcore"
+    ],
+    "sources": [
+      {
+        "label": "Dischord on Rites of Spring",
+        "url": "https://dischord.com/band/rites-of-spring"
+      },
+      {
+        "label": "Britannica on emo",
+        "url": "https://www.britannica.com/art/emo"
+      }
+    ]
+  },
+  "Emoviolence": {
+    "where": "The Carolinas & Florida · 1990s",
+    "history": "South Carolina’s In/Humanity used the term as a joke. It stuck around a circle of bands that included Palatka in Gainesville, Florida. The combination of screamo and powerviolence made abrupt contrast a central pleasure. A few seconds of melody could feel vast inside a rush of blast beats.",
+    "connection": "On “Problems,” the opening has barely had time to establish itself when the bass changes the scale of the whole thing. “Channel” takes a different route, threading short commands through a nearly continuous roar.",
+    "related": [
+      "Screamo",
+      "Grindcore",
+      "Hardcore punk"
+    ],
+    "sources": [
+      {
+        "label": "Heavy Blog Is Heavy on emoviolence",
+        "url": "https://www.heavyblogisheavy.com/2015/07/15/starter-kit-screamoemoviolence/"
+      },
+      {
+        "label": "Origins of the term",
+        "url": "https://en.wikipedia.org/wiki/Screamo#Emoviolence"
+      }
+    ]
+  },
+  "Folk punk": {
+    "where": "London · 1980s",
+    "history": "One branch of folk punk grew in London’s Irish community. The Pogues brought punk energy to Irish folk tunes and their own songwriting, drawing on the Dubliners. Their first pub show was in October 1982. Red Roses for Me followed in 1984.",
+    "connection": "“Desolate” comes closest to this tradition through its exposed strumming and the directness of a complaint about work. The sound is spare enough that when the opening comes back, each scrape of the strings feels familiar.",
+    "related": [
+      "Emo",
+      "Hardcore punk"
+    ],
+    "sources": [
+      {
+        "label": "The Guardian on Shane MacGowan and the Pogues",
+        "url": "https://www.theguardian.com/music/2023/nov/30/shane-macgowan-obituary"
+      }
+    ]
+  },
+  "Grindcore": {
+    "where": "Birmingham · 1980s",
+    "history": "Birmingham’s Napalm Death grew out of political punk. On Scum (1987), two almost entirely different lineups combined hardcore riffs, death metal and rapid blast beats. BBC DJ John Peel’s airplay brought new listeners to their shows.",
+    "connection": "The first minute of “Problems” packs the attacks so tightly that it’s hard to pick out a single one. When that mass turns into a much darker sound around 1:18, the noise rock side of the song comes into focus.",
+    "related": [
+      "Emoviolence",
+      "Hardcore punk",
+      "Industrial rock"
+    ],
+    "sources": [
+      {
+        "label": "Decibel on Napalm Death’s Scum",
+        "url": "https://www.decibelmagazine.com/2008/05/01/napalm-death-scum/"
+      }
+    ]
+  },
+  "Hardcore punk": {
+    "where": "Southern California & D.C. · Late 1970s–80s",
+    "history": "By the end of the 1970s, bands in several American cities were compressing punk into faster, more confrontational songs. Black Flag grew out of the Los Angeles suburbs. In Washington, D.C., Minor Threat lasted from 1980 to 1983. The bands left behind a way of getting records made and shows booked by the people playing them.",
+    "connection": "Try the two ends of Solace. “Limit” opens the record by knocking the beat sideways. Near the end, “Orwell” finds a pulse and bears down on it. Both get their point across in under a minute and a half.",
+    "related": [
+      "Post-hardcore",
+      "Grindcore",
+      "Emoviolence"
+    ],
+    "sources": [
+      {
+        "label": "Britannica on hardcore punk",
+        "url": "https://www.britannica.com/art/hardcore-punk"
+      },
+      {
+        "label": "Dischord on Minor Threat",
+        "url": "https://dischord.com/band/minor-threat"
+      }
+    ]
+  },
+  "Indie rock": {
+    "where": "California · Early 1990s",
+    "history": "In the early 1990s, a home studio could give an indie band a sound that stuck with listeners. Pavement made Slanted and Enchanted (1992) in drummer Gary Young’s home studio. On “Trigger Cut,” the rough edges of the recording make the sweetness of the melody come as a surprise.",
+    "connection": "“Obstruct” fits a bright guitar idea into barely a minute. “Figment” softens the edges and leaves the same kind of space for a tune to emerge. There’s a home-recording connection here, too. Gabriel held on to some of the material on Solace for fifteen years while he thought he needed a band.",
+    "related": [
+      "Midwest emo",
+      "Post-rock",
+      "Noise rock"
+    ],
+    "sources": [
+      {
+        "label": "The Quietus on Pavement’s debut",
+        "url": "https://thequietus.com/opinion-and-essays/anniversary/pavement-slanted-and-enchanted/"
+      }
+    ]
+  },
+  "Industrial rock": {
+    "where": "Chicago & the U.S. · 1980s",
+    "history": "In late-1980s industrial rock, programmed rhythms met the force of a live band. Ministry used synthesizers to mimic blast beats on “Stigmata” (1988). Nine Inch Nails paired hard guitar sounds with a pop hook on “Head Like a Hole” (1989).",
+    "connection": "Gabriel and eyesplice both programmed beats for their split. On “Temptation,” the tension between human impact and machine-like repetition comes from a different lineup. Paul Isham handles electronics and vocals, Matt Nichols plays drums and Gabriel plays guitar.",
+    "related": [
+      "Noise rock",
+      "Hardcore punk",
+      "Trip hop"
+    ],
+    "sources": [
+      {
+        "label": "Treble on industrial music",
+        "url": "https://www.treblezine.com/history-industrial-music-best-tracks/"
+      },
+      {
+        "label": "Notes on the split",
+        "url": "https://beareab.bandcamp.com/album/beareab-eyesplice"
+      }
+    ]
+  },
+  "Math rock": {
+    "where": "Pittsburgh · 1990s",
+    "history": "In Pittsburgh, Don Caballero built instrumental pieces around patterns that could make the first beat hard to place. Guitarist Ian Williams later used loops to stack phrases against each other. One joy of this music is the moment a tangle of sounds resolves into a pattern you can follow.",
+    "connection": "“Mistake” lets the guitar and drums pull apart and meet again. “Curve” makes you wait much longer for the return of a familiar figure. Follow the repeats in either song before trying to count the beats.",
+    "related": [
+      "Midwest emo",
+      "Mathcore",
+      "Post-rock"
+    ],
+    "sources": [
+      {
+        "label": "Jeff Gomez on Don Caballero",
+        "url": "https://stereogum.com/2257843/math-rock-jeff-gomez-excerpt/columns/sounding-board"
+      }
+    ]
+  },
+  "Mathcore": {
+    "where": "Tacoma & the U.S. hardcore circuit · 1990s",
+    "history": "Hardcore bands were borrowing the technical demands of metal, math rock and jazz fusion. In Tacoma, Botch formed in 1993 and made the angular We Are the Romans in 1999. A riff could cut across the beat, repeat just long enough to make sense, then pull away from it.",
+    "connection": "“Spectacle” changes the apparent size of the room as quickly as it changes the emphasis of a riff. “Limit” gets a related feeling of disorientation by keeping the level steady and disturbing the spacing of the hits.",
+    "related": [
+      "Math rock",
+      "Hardcore punk",
+      "Noise rock"
+    ],
+    "sources": [
+      {
+        "label": "Bandcamp Daily’s mathcore guide",
+        "url": "https://daily.bandcamp.com/lists/mathcore-guide"
+      }
+    ]
+  },
+  "Midwest emo": {
+    "where": "Champaign-Urbana & Milwaukee · 1990s",
+    "history": "In the 1990s, scenes in Illinois, Wisconsin and Missouri helped bring emo into contact with indie rock and the rhythmic curiosity of math rock. Braid and American Football came out of Champaign-Urbana. The space between the guitar parts on American Football’s 1999 debut became a sound that traveled well beyond the region.",
+    "connection": "Gabriel grew up in the Midwest. The connection on “Obstruct” is in the playing. The spaces around the plucked notes give a minute-long instrumental the conversational quality of two people finishing each other’s sentences.",
+    "related": [
+      "Emo",
+      "Math rock",
+      "Indie rock"
+    ],
+    "sources": [
+      {
+        "label": "Loudwire on the regional scenes",
+        "url": "https://loudwire.com/midwest-emo-explained/"
+      },
+      {
+        "label": "The Post on Midwest emo",
+        "url": "https://www.thepostathens.com/article/2023/09/origins-of-midwest-emo"
+      }
+    ]
+  },
+  "Noise rock": {
+    "where": "New York & Chicago · 1980s",
+    "history": "In the 1980s, New York’s Sonic Youth took the feedback of the no wave scene into increasingly structured songs. In 1986, their EVOL and Big Black’s Atomizer offered two takes on noise rock alongside the US hardcore circuit.",
+    "connection": "Gabriel recommends KEN mode’s Nerve EP on Bandcamp. Try “Cottage” and “Problems” back to back. The first builds a threat on a steady thud. The second opens with eight seconds of almost pure treble. Both use the texture of a sound to tell part of the story.",
+    "related": [
+      "Industrial rock",
+      "Sludge metal",
+      "Post-hardcore"
+    ],
+    "sources": [
+      {
+        "label": "The Quietus on noise rock in 1986",
+        "url": "https://thequietus.com/opinion-and-essays/anniversary/noise-rock-1986-big-black-sonic-youth-butthole-surfers/"
+      },
+      {
+        "label": "Britannica on Sonic Youth",
+        "url": "https://www.britannica.com/topic/Sonic-Youth"
+      },
+      {
+        "label": "Gabriel’s Bandcamp picks",
+        "url": "https://beareab.bandcamp.com/track/love"
+      }
+    ]
+  },
+  "Post-hardcore": {
+    "where": "Washington, D.C. · 1980s",
+    "history": "When musicians from Minor Threat and Rites of Spring came together in Fugazi, they gave the bass, drums and gaps between guitar parts as much say as the shouting. Fugazi played their first show in 1987. Their commitment to all-ages shows carried the politics of the D.C. scene into the rooms where the music happened.",
+    "connection": "Gabriel has described post-hardcore as a continuing presence in screamo. “Projection” gives the low end room to argue with the guitar. “Shadow” follows that argument until the song is practically all low end. On Bandcamp, Gabriel singles out Unwound for changing from record to record.",
+    "related": [
+      "Emo",
+      "Screamo",
+      "Math rock"
+    ],
+    "sources": [
+      {
+        "label": "Dischord on Fugazi",
+        "url": "https://dischord.com/band/fugazi"
+      },
+      {
+        "label": "Bandwagon’s post-hardcore history",
+        "url": "https://www.bandwagon.asia/articles/rising-above-the-noise-the-history-and-evolution-of-post-hardcore"
+      },
+      {
+        "label": "Gabriel on screamo",
+        "url": "https://www.tiktok.com/@beareaband/video/7543262003456904503"
+      },
+      {
+        "label": "Gabriel’s Bandcamp picks",
+        "url": "https://beareab.bandcamp.com/track/love"
+      }
+    ]
+  },
+  "Post-rock": {
+    "where": "Britain & Chicago · 1990s",
+    "history": "Two records show how broad 1990s post-rock could be. Britain’s Bark Psychosis drew on dub and jazz on Hex (1994). In Chicago, Tortoise used repeated rounds of studio editing to shape the 21-minute “Djed” on Millions Now Living Will Never Die (1996).",
+    "connection": "The turn into the five instrumentals on Solace begins inside “Curve.” A returning figure can hold a long piece together. In “Figment,” a shift in the brightness of a single layer can do the same work in less than ninety seconds.",
+    "related": [
+      "Math rock",
+      "Indie rock",
+      "Trip hop"
+    ],
+    "sources": [
+      {
+        "label": "Paste on post-rock",
+        "url": "https://www.pastemagazine.com/music/post-rock/the-50-best-post-rock-albums"
+      },
+      {
+        "label": "Thrill Jockey on the making of “Djed”",
+        "url": "https://www.thrilljockey.com/products/millions-now-living-will-never-die"
+      }
+    ]
+  },
+  "Screamo": {
+    "where": "San Diego · Early 1990s",
+    "history": "In San Diego, Heroin and the records coming out on Gravity pushed emotional hardcore into short, ragged eruptions. By the end of the decade, bands like Orchid in Massachusetts were pushing the extremes further. As the name screamo spread, some listeners took up “skramz” for that underground tradition.",
+    "connection": "Gabriel names Off Minor’s The Heat Death of the Universe among his Bandcamp picks. Listen for how much the position of an outburst matters. “Dialect” holds it back until the turn around 0:40. “Love” gives the aftermath more time than the explosion.",
+    "related": [
+      "Emo",
+      "Emoviolence",
+      "Post-hardcore"
+    ],
+    "sources": [
+      {
+        "label": "Treble on screamo records",
+        "url": "https://www.treblezine.com/10-best-screamo-albums/"
+      },
+      {
+        "label": "Gabriel’s Bandcamp picks",
+        "url": "https://beareab.bandcamp.com/track/love"
+      }
+    ]
+  },
+  "Sludge metal": {
+    "where": "Washington & New Orleans · 1980s–90s",
+    "history": "Sludge brought the weight of doom metal together with abrasive punk. Washington’s Melvins helped shape it on Gluey Porch Treatments (1987). In New Orleans, Eyehategod and Soilent Green developed a distinctive local strain.",
+    "connection": "Gabriel has singled out Cursed for the way they fold sludge into faster punk and metal. On “Cottage,” follow the weight of the low end under the scream. It makes the song feel like it’s dragging its heels even as the pulse stays remarkably steady.",
+    "related": [
+      "Noise rock",
+      "Hardcore punk"
+    ],
+    "sources": [
+      {
+        "label": "Bandcamp Daily on sludge",
+        "url": "https://daily.bandcamp.com/lists/sludge-metal-list"
+      },
+      {
+        "label": "Gabriel on Cursed",
+        "url": "https://www.tiktok.com/@beareaband/video/7550550790428036366"
+      }
+    ]
+  },
+  "Trip hop": {
+    "where": "Bristol · 1990s",
+    "history": "Bristol’s post-punk community helped shape a distinctive branch of downtempo music. Trip-hop paired slow hip-hop beats with samples and cinematic atmosphere. Portishead’s Dummy (1994) and Tricky’s Maxinquaye (1995) brought wider attention to that Bristol sound.",
+    "connection": "“Prudent” is the place to listen for that beat-led approach. Pay attention to the short, dry hits and the space they leave for the bass. The kinship is in the groove. You can hear it without making assumptions about how the drums were recorded.",
+    "related": [
+      "Post-rock",
+      "Industrial rock"
+    ],
+    "sources": [
+      {
+        "label": "Britannica on trip-hop",
+        "url": "https://www.britannica.com/art/trip-hop"
+      }
+    ]
+  }
+}

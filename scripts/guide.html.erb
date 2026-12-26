@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Generated from music-catalog.json and scripts/genre-scenes.json. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f0e9">
+  <title><%= h(title) %></title>
+  <meta name="description" content="<%= h(description) %>">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="<%= url %>">
+  <meta property="og:site_name" content="beareab">
+  <meta property="og:title" content="<%= h(title) %>">
+  <meta property="og:description" content="<%= h(description) %>">
+  <meta property="og:url" content="<%= url %>">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://beareab.com/assets/beareab-music-share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cover art for Spectacle, Psion and Solace by beareab">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<%= h(title) %>">
+  <meta name="twitter:description" content="<%= h(description) %>">
+  <meta name="twitter:image" content="https://beareab.com/assets/beareab-music-share.jpg">
+  <meta name="twitter:image:alt" content="Cover art for Spectacle, Psion and Solace by beareab">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="<%= h(asset_versions.fetch(:style)) %>">
+  <script type="application/ld+json">
+<%= render_json_script(schema) %>
+  </script>
+</head>
+<%= menu %>
+
+  <main id="main" class="listening-guide">
+    <div class="shell">
+<% if scene -%>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/music.html">Music</a> / <a href="/music/genres/">Listening guide</a></nav>
+      <header class="scene-heading">
+        <p class="eyebrow"><%= h(scene['where']) %></p>
+        <h1><%= h(name) %></h1>
+        <div class="scene-copy">
+          <div>
+            <h2>Scene history</h2>
+            <p><%= h(scene['history']) %></p>
+          </div>
+          <div>
+            <h2>In beareab’s music</h2>
+            <p><%= h(scene['connection']) %></p>
+          </div>
+        </div>
+        <details class="read-further"><summary>Sources &amp; further reading</summary>
+          <% scene["sources"].each do |source| -%>
+          <a href="<%= h(source['url']) %>" rel="noreferrer"><%= h(source["label"]) %> ↗</a>
+          <% end -%>
+        </details>
+        <p class="nearby">Related sounds &nbsp; <%= genre_links(scene["related"]) %></p>
+      </header>
+      <div class="guide-toolbar">
+        <p class="eyebrow"><%= songs.length %> <%= songs.length == 1 ? "song" : "songs" %> · Primary &amp; secondary</p>
+        <a class="more" href="/music/genres/?genre=<%= slugify(name) %>">Filter by mood ↗</a>
+      </div>
+<% else -%>
+      <header class="guide-intro">
+        <div>
+          <p class="eyebrow">beareab &nbsp; / &nbsp; <%= songs.size %> songs &nbsp; / &nbsp; <%= format_time(songs.sum { |s| s[:track]["duration"] }) %></p>
+          <h1>Listening guide</h1>
+          <p>Start with a mood, mix two genres or follow a sound back to its scene. Each song has a moment to listen for.</p>
+          <a href="#scenes" class="more">Explore all <%= SCENES.size %> scenes ↓</a>
+        </div>
+        <div class="guide-sleeves" aria-hidden="true">
+          <% projects.keys.reverse.each_with_index do |id,i| -%>
+          <img src="<%= optimized_artwork_base(metadata.fetch(id)) %>-480.webp" width="480" height="480" loading="<%= i.zero? ? 'eager' : 'lazy' %>" alt="">
+          <% end -%>
+        </div>
+      </header>
+      <div class="guide-filters" role="group" aria-label="Find songs" hidden>
+        <% [['genre','Genre','All genres', SCENES.keys],['with','Cross with','Any genre', SCENES.keys],['mood','Mood','All moods',moods],['voice','Vocals','All songs',['Vocal','Instrumental']]].each do |key, label, any, choices| -%>
+        <label><span class="micro"><%= label %></span>
+          <select name="<%= key %>"><option value=""><%= any %></option>
+            <% choices.each do |choice| -%>
+            <option value="<%= slugify(choice) %>"><%= h(choice == "Screamo" ? "Screamo (skramz)" : choice) %></option>
+            <% end -%>
+          </select>
+        </label>
+        <% end -%>
+      </div>
+      <div class="guide-toolbar">
+        <p class="eyebrow" role="status"><%= songs.length %> songs</p>
+        <button class="guide-reset more" type="button" hidden>Reset</button>
+        <button class="guide-share more" type="button" hidden>Copy selection link</button>
+      </div>
+<% end -%>
+      <div class="guide-list">
+<% songs.each do |s|
+     t = s[:track]
+     g = t.fetch("guide")
+     anchor = slugify(t["title"])
+     cue = format_time(g["cue"]) -%>
+        <article class="guide-song" id="<%= anchor %>" data-key="<%= s[:key] %>" aria-labelledby="<%= anchor %>-name">
+          <div class="guide-cover">
+            <img src="<%= s[:cover] %>" alt="" width="480" height="480" loading="<%= scene && s == songs.first ? 'eager' : 'lazy' %>">
+            <a class="guide-mp3" href="<%= h(t["source"]) %>">Play MP3</a>
+          </div>
+          <header>
+            <p class="micro"><a href="<%= release_path(s[:id]) %>"><%= h(s[:album]["title"]) %></a> · <%= format_time(t["duration"]) %><%= " · Instrumental" unless s[:words] %></p>
+            <h2 id="<%= anchor %>-name"><a href="<%= s[:path] %>"><%= h(t["title"]) %></a></h2>
+            <div class="guide-terms">
+              <p class="primary"><span class="visually-hidden">Primary genres </span><%= genre_links(g["primary"]) %></p>
+              <p><span>Also</span> <%= genre_links(g["secondary"]) %></p>
+            </div>
+          </header>
+          <div class="guide-reading">
+            <p><%= h(g["note"]) %></p>
+            <div class="guide-actions">
+              <a class="cue" href="<%= h(t["source"]) %>#t=<%= g["cue"] %>">Listen from <%= cue %></a>
+              <details>
+                <summary>Listening notes</summary>
+                <p><%= h(g["detail"]) %></p>
+                <p class="qualities"><%= h(g["descriptors"].join(" · ")) %></p>
+              </details>
+            </div>
+          </div>
+          <div class="guide-foot">
+            <span><%= g["moods"].map { |m| %(<a href="/music/genres/?mood=#{slugify(m)}">#{h(m)}</a>) }.join(" · ") %></span>
+            <% if s[:words] -%>
+            <a class="words-link" href="<%= lyric_page_path(s[:id],t) %>">Lyrics</a>
+            <% end -%>
+            <a href="/music/genres/#<%= anchor %>" class="guide-permalink" aria-label="Link to the listening notes for <%= h(t['title']) %>">#</a>
+          </div>
+        </article>
+<% end -%>
+      </div>
+      <section class="scene-index" id="scenes" aria-labelledby="scenes-title">
+        <h2 id="scenes-title">Genres &amp; scenes</h2>
+        <p>Primary genres describe the center of a song. Secondary genres pick out a rhythm, texture or passage. These interpretations draw on the recordings, lyrics and Gabriel’s notes. A resemblance alone doesn’t imply a direct influence.</p>
+        <nav aria-label="Scene histories">
+          <% SCENES.each do |genre, info| -%>
+          <a href="<%= scene_path(genre) %>"><strong><%= h(genre == "Screamo" ? "Screamo / skramz" : genre) %> ↗</strong><small><%= h(info["where"]) %></small></a>
+          <% end -%>
+        </nav>
+        <a href="/music/genres/" class="more">All songs by genre &amp; mood ↗</a>
+      </section>
+    </div>
+  </main>
+<%= footer %>

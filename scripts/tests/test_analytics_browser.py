@@ -139,6 +139,29 @@ class AnalyticsBrowserTests(unittest.TestCase):
             ["audio_skip", 3, "manual"]
         ])
 
+    def test_guide_cues_filter_queue_and_back(self):
+        p = self.open("/music/genres/")
+        p.locator("#spectacle button.cue").click()
+        self.assertGreater(p.evaluate("document.querySelector('audio').currentTime"), 0)
+        p.select_option("select[name=genre]", "mathcore")
+        self.assertEqual(p.locator(".guide-song:visible").count(), 2)
+        p.evaluate("hear([85,100]); end()")
+        p.select_option("select[name=genre]", "trip-hop")
+        p.evaluate("hear([0,100]); end()")
+        starts = p.evaluate("""commands('event').filter(([n]) => n==='audio_start')
+            .map(([,p]) => [p.track_title,p.playback_origin])""")
+        self.assertEqual(starts, [
+            ["Spectacle", "manual"], ["Limit", "autoplay"], ["Prudent", "autoplay"]
+        ])
+        p.locator(".guide-reset").click()
+        p.locator("#cope summary").click()
+        p.locator("#cope .primary a").first.click()
+        p.wait_for_selector(".scene-heading")
+        p.go_back()
+        p.wait_for_selector("#cope details[open]")
+        self.assertGreater(p.evaluate("scrollY"), 1000)
+        self.assertFalse(p.evaluate("document.querySelector('audio').paused"))
+
     def test_failed_or_blocked_playback_and_scrub_only(self):
         p = self.open()
         p.evaluate("""() => {

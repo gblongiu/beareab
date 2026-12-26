@@ -203,6 +203,14 @@ export function createPlayer(waves) {
     progress()
   }
 
+  // Use the existing audio element, reporting session and deferred metadata seek.
+  function playFrom(song, order, seconds) {
+    seek(song, order, seconds / song.duration)
+    queue = order
+    if (audio.paused) resume()
+    sync()
+  }
+
   function progress() {
     document.querySelectorAll("[data-scrub]").forEach(box => {
       const here = active?.key === box.dataset.scrub
@@ -277,16 +285,18 @@ export function createPlayer(waves) {
   function controls(song, order, compact = false) {
     const group = el("div","transport")
     const steps = el("div","steps")
+    const position = order.indexOf(song)
+    const canSkip = order.length > 1 || (order.length && position < 0)
     function skip(amount) {
-      const index = order.indexOf(song) + amount
+      const index = position < 0 ? (amount > 0 ? 0 : order.length-1) : position + amount
       return action(amount > 0 ? "Next track" : "Previous track", amount > 0 ? "next" : "previous", "skip", () => {
         const item = order[(index+order.length)%order.length]
         toggle(item, order)
       })
     }
-    if (order.length > 1) steps.append(skip(-1))
+    if (canSkip) steps.append(skip(-1))
     steps.append(playButton(song, order))
-    if (order.length > 1) steps.append(skip(1))
+    if (canSkip) steps.append(skip(1))
     group.append(steps, timeline(song,order,compact))
     return group
   }
@@ -398,8 +408,11 @@ export function createPlayer(waves) {
   })
   return {
     get active(){return active}, get queue(){return queue},
+    // Filtering a guide should only update a queue started on that guide.
+    // An excluded song finishes normally, then step(1) starts at index zero.
+    replaceQueue(previous, next) { if (queue === previous) queue = next },
     adoptInitial(song, order) { if (alreadyPlaying) adopt(song, order) },
-    toggle, controls, playButton, sync, announce,
+    toggle, controls, playButton, playFrom, sync, announce,
     onChange(fn){ notify.addEventListener("change", fn) }
   }
 }
