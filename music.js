@@ -1,4 +1,4 @@
-import {action, clock, createPlayer, el, icon, link, report} from "./listen.js?v=20261226-9"
+import {action, clock, createPlayer, el, icon, link, report} from "./listen.js?v=20261226-10"
 
 const one = (selector, parent=document) => parent.querySelector(selector)
 const all = (selector, parent=document) => [...parent.querySelectorAll(selector)]
@@ -163,8 +163,20 @@ function trackList(order, inDialog=false) {
     const row = el("li","track-row")
     if (!inDialog) row.id = song.anchor
     const play = player.playButton(song,order,"track-start")
+    if (!inDialog) {
+      const cover = el("span","track-art")
+      const image = artwork(song,true)
+      image.loading = "lazy"
+      cover.append(image,play.querySelector("svg"))
+      play.append(cover)
+    }
     play.prepend(el("span","track-no",String(song.number).padStart(2,"0")))
-    play.append(el("span","track-title",song.title))
+    const title=el("span","track-title")
+    for (const part of song.title.split("_")) {
+      if (title.hasChildNodes()) title.append("_",el("wbr"))
+      title.append(part)
+    }
+    play.append(title)
     row.append(play)
     if (song.words) row.append(link("Lyrics",song.sheet,"words-link"))
     row.append(el("span","duration",clock(song.duration)),copyButton(song))
@@ -575,7 +587,17 @@ function songCards(main,albumOrder) {
     const song=order[i]
     songSummary(row,song,saved ? saved.includes(row.id) : rows.length===1)
     one(".guide-mp3",row).replaceWith(player.playButton(song,order))
-    one(".guide-permalink",row).replaceWith(copyButton(song))
+    const copy=copyButton(song)
+    one(".guide-permalink",row).replaceWith(copy)
+    if (albumOrder) {
+      const file=one(".track-download",row)
+      const longLabel=el("span","download-label")
+      longLabel.append(...file.childNodes)
+      file.append(longLabel,el("span","compact-label","MP3"))
+      file.insertAdjacentHTML("afterbegin",icon("download"))
+      one(".words-link",row)?.insertAdjacentHTML("afterbegin",icon("lyrics"))
+      copy.append(el("span","compact-label","Copy link"))
+    }
     const jump=one(".cue",row)
     const cue=action(jump.textContent,"play","cue",()=>player.playFrom(song,order,song.guide.cue),true)
     cue.setAttribute("aria-label","Play "+song.title+" from "+clock(song.guide.cue))

@@ -351,7 +351,9 @@ export function createPlayer(waves) {
       cover.src = active.meta.artwork
       const info = link("", active.url,"bar-info")
       const name = el("div")
-      name.append(el("strong",null,active.title),el("span",null,active.album.artist + " / " + active.album.title))
+      const {artist,title} = active.album
+      const subtitle = title.startsWith(artist + " / ") ? title : artist + " / " + title
+      name.append(el("strong",null,active.title),el("span",null,subtitle))
       info.append(cover,name)
       const wrap = el("div","shell")
       const volume = el("input","volume")

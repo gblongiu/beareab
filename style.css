@@ -470,7 +470,7 @@ main:has(.privacy-copy) .page-head {--banner:url(/assets/optimized/ucygrx-mordan
   .nav-list a {font-size:1.02rem;min-height:47px;border-top:1px solid var(--line)}
 }
 @media(max-width:760px) {
-  :root {--gutter:clamp(1rem,5.5vw,2rem);--nav:64px;--dock-height:78px;--gap:clamp(.875rem,4vw,1.5rem)}
+  :root {--gutter:clamp(1rem,5.5vw,2rem);--nav:64px;--dock-height:70px;--gap:clamp(.875rem,4vw,1.5rem)}
   .foot-top,.foot-base,.analytics-consent-inner,.download-note {align-items:flex-start;flex-direction:column}
   .foot-top {padding-block:3rem 1.5rem}
   .foot-name {font-size:23vw}
@@ -515,7 +515,7 @@ main:has(.privacy-copy) .page-head {--banner:url(/assets/optimized/ucygrx-mordan
   .now-bar>.shell {gap:.65rem;padding-inline:1rem .55rem}
   .now-bar .transport {flex:0 0 auto}
   .bar-info {flex:1;min-width:0;gap:.65rem}
-  .bar-info img {width:42px;height:42px}
+  .bar-info img {width:40px;height:40px;border-radius:3px}
   .bar-info strong {font-size:1.13rem}
   .bar-info span {font-size:.65rem}
   .mute,.volume {display:none}
@@ -626,7 +626,8 @@ main:has(.privacy-copy) .page-head {--banner:url(/assets/optimized/ucygrx-mordan
   .track-title {font-size:1.15rem}
   .byline {gap:.25rem .5rem}
   .byline span+span::before {margin-right:.5rem}
-  .bar-info img,.result-info img {display:none}
+  .bar-info img {width:36px;height:36px;border-radius:3px}
+  .result-info img {display:none}
   .now-bar>.shell {gap:.4rem}
   .catalog-nav p {font-size:.61rem}
   .song-art {grid-template-columns:44px minmax(0,1fr);column-gap:.65rem}
@@ -636,7 +637,7 @@ main:has(.privacy-copy) .page-head {--banner:url(/assets/optimized/ucygrx-mordan
   .release-layout {column-gap:1rem}
   .record-info h1,.record-info h2 {font-size:11vw}
   .record-info .long-title {font-size:7.4vw}
-  .track-row .duration {display:none}
+  .bar-info img,.track-row .duration {display:none}
   .dialog-content {padding-inline:1rem}
   .analytics-consent button {padding-inline:.75rem}
 }
@@ -952,7 +953,7 @@ main:not(.ready) .catalog-return {margin-top:2rem}
 
 
 
-/* Full-width track notes, with the release files immediately above. */
+/* Full-width track notes. Downloads sit beside the heading on desktop. */
 .album-tracks {display:block;padding-block:clamp(2rem,3.6vw,3.7rem) var(--space)}
 .album-tracks .album-main {display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 2.6rem;align-items:center}
 .album-tracks .album-main>:not(.section-row,.album-save) {grid-column:1/-1}
@@ -992,7 +993,7 @@ main:not(.ready) .catalog-return {margin-top:2rem}
 /* An album and a playlist share exactly the same song layout. */
 .guide-terms {grid-column:2/-1;display:grid;gap:.36rem;margin-top:.65rem;color:#a69987;font-size:.9rem;line-height:1.6}
 .guide-terms p {padding-left:6.8rem}
-.guide-terms span {display:inline-block;margin-left:-6.8rem;width:6.4rem;font:400 .7rem/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#736654}
+.guide-terms span:first-child {display:inline-block;margin-left:-6.8rem;width:6.4rem;font:400 .7rem/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#736654}
 .guide-terms a {display:inline-block;padding:.06rem .16rem;max-width:100%;font-weight:410;color:#403e38;text-decoration:underline;text-decoration-color:#d7d0c3;text-underline-offset:.27em}
 .guide-terms .primary a {font-weight:460;color:var(--red);text-decoration-color:#dfbaa7}
 .guide-reading {grid-column:3;grid-row:1}
@@ -1058,12 +1059,14 @@ main:not(.ready) .catalog-return {margin-top:2rem}
 .scene-copy {display:grid;grid-template-columns:1fr 1fr;gap:5%;margin:2rem 0 1rem}
 .scene-copy h3 {font:600 .95rem/1.5 var(--ui);letter-spacing:0;margin-bottom:.65rem;color:var(--red)}
 .scene-copy p {font:430 clamp(1.3rem,1.7vw,1.8rem)/1.4 var(--serif);letter-spacing:-.014em;text-wrap:pretty}
+.scene-copy p+p {margin-top:.8em}
 .scene-copy a:hover {color:var(--red);text-decoration-thickness:2px}
+.scene-songs,.nearby {display:flex;align-items:center;flex-wrap:wrap;column-gap:1.1rem;margin-top:.9rem}
+.scene-songs a,.nearby a {display:inline-flex;align-items:center;min-height:36px;font-size:.9rem;color:var(--red);text-underline-offset:.22em}
 .read-further {color:var(--quiet);font-size:.85rem}
 .read-further summary {width:max-content;display:flex;align-items:center;min-height:44px;gap:.6rem}
 .read-further a {display:inline-block;margin-right:1.5rem;padding:.35rem 0}
-.nearby {text-wrap:pretty;font-size:.96rem;margin-top:1.25rem}
-.nearby a {color:var(--red);display:inline-block}
+.nearby {font-size:.9rem;margin-top:1.25rem}
 .playlist-exit {border-top:1px solid var(--line);font-size:.92rem;justify-content:start;padding-block:1.7rem 3rem}
 .playlist-exit a:last-child {margin-left:auto}
 @media(max-width:1050px) {
@@ -1078,7 +1081,7 @@ main:not(.ready) .catalog-return {margin-top:2rem}
   .guide-song .micro {font-size:.65rem}
   .guide-song>.credit,.guide-terms,.guide-reading {grid-column:1/-1}
   .guide-terms {margin-top:0;font-size:.87rem}
-  .guide-terms span {margin:0 .15rem 0 0;width:auto;padding-right:.25rem}
+  .guide-terms span:first-child {margin:0 .15rem 0 0;width:auto;padding-right:.25rem}
   .guide-terms p {padding:0}
   .guide-terms a {padding:.09rem .08rem}
   .guide-terms .descriptors a {line-height:1.75}
@@ -1116,7 +1119,6 @@ main:not(.ready) .catalog-return {margin-top:2rem}
     color:var(--ink);border:1px solid #bdb6a8
   }
   .song-summaries .guide-cover .round-play svg {width:19px}
-  .release-page.song-summaries .guide-cover img,
   .release-page.song-summaries .guide-song .micro,
   .song-summaries .guide-song h2>a {display:none}
   .playlist.song-summaries .guide-song .micro {font-size:0}
@@ -1130,7 +1132,6 @@ main:not(.ready) .catalog-return {margin-top:2rem}
     position:absolute;bottom:5px;left:5px;width:33px;height:33px;padding:7px;
     background:var(--paper);border-radius:50%;box-shadow:0 1px 5px #0004
   }
-  .release-page.song-summaries .guide-cover .is-running,
   .playlist.song-summaries .guide-cover .is-running svg {background:var(--pop);border-color:var(--pop)}
   .song-summaries .guide-song h2 {margin:0;font-size:clamp(1.65rem,7vw,2.125rem)}
   .song-toggle {
@@ -1157,7 +1158,7 @@ main:not(.ready) .catalog-return {margin-top:2rem}
   .song-summaries .guide-actions {margin-top:.35rem;justify-content:space-between}
   .song-summaries .guide-terms {display:grid;gap:.52rem;margin:.65rem 0 0;font-size:.91rem;line-height:1.65}
   .song-summaries .guide-terms p {padding:0}
-  .song-summaries .guide-terms span {display:block;width:100%;margin:0 0 .12rem;font-size:.67rem}
+  .song-summaries .guide-terms span:first-child {display:block;width:100%;margin:0 0 .12rem;font-size:.67rem}
   .song-summaries .guide-terms a {padding:.08rem .04rem}
   .song-summaries .guide-terms .descriptors a {line-height:1.65}
   .song-summaries .guide-foot {gap:0 1rem;font-size:.81rem}
@@ -1171,6 +1172,7 @@ main:not(.ready) .catalog-return {margin-top:2rem}
   .scene-index {padding-block:2rem}
   .scene-index nav a {padding-block:1rem;gap:.18rem 1rem}
   .genre-story {padding:2.2rem 0}
+  .nearby span {width:100%;margin-bottom:.2rem}
   .genre-story h2 {font-size:clamp(2.2rem,10vw,3rem);text-wrap:balance}
   .scene-copy {margin-top:1.5rem}
   .scene-copy p {font-size:1.22rem;line-height:1.42}
@@ -1191,4 +1193,107 @@ main:not(.ready) .catalog-return {margin-top:2rem}
   .playlist-actions .micro {font-size:.625rem}
   .song-summaries .guide-song h2 {font-size:1.48rem}
   .song-toggle {gap:.4rem}
+}
+
+/* Album track controls. The sleeve and the song title have separate targets. */
+.tag-values i {font-style:normal}
+.track-art {display:contents}
+.track-art img,.guide-foot .compact-label,.guide-foot a svg {display:none}
+@media(max-width:760px) {
+  .release-page {--thumb:46px;--track-gap:clamp(.75rem,3.6vw,1.1rem)}
+  .release-page .album-body {padding-top:1.65rem}
+  .album-tracks .album-main {display:flex;flex-direction:column;align-items:stretch;reading-flow:flex-visual}
+  .album-tracks .guide-list {order:1;margin-top:.9rem}
+  .album-tracks .album-save {order:2;margin:0;padding-block:1.1rem}
+  .album-tracks .album-main>:is(.inline-release-notes,.rights-note) {order:3}
+  .release-page .album-main>.section-row {justify-content:space-between;align-items:baseline;width:100%}
+  .release-page .album-main>.section-row h2 {font-size:2.1rem}
+  .release-page .album-main .meta {font-size:.68rem}
+  .release-page.song-summaries .guide-song {
+    grid-template-columns:var(--thumb) minmax(0,1fr);column-gap:var(--track-gap);
+    padding: .74rem 0;align-items:center
+  }
+  .release-page .guide-song:where(:has(.is-running)) {border-color:var(--line)}
+  .release-page.song-summaries .guide-song h2 {font-size:clamp(1.43rem,6.3vw,1.7rem);letter-spacing:-.038em}
+  .release-page .song-toggle {min-height:44px;margin:-.38rem 0 -.35rem;padding-top:.15em;gap:.65rem}
+  .release-page .song-toggle .duration,.release-page .track-row .duration {
+    display:block;width:auto;color:var(--quiet);font-size:.72rem;letter-spacing:.01em;font-variant-numeric:tabular-nums
+  }
+  .release-page .song-toggle::after {width:7px;height:7px;margin-inline:.3rem;transform:translateY(-3px) rotate(45deg)}
+  .release-page .song-toggle[aria-expanded=true]::after {transform:rotate(225deg)}
+  .release-page .quick-genres {font-size:.78rem;line-height:1.45}
+  .release-page .quick-genres a {line-height:1.9}
+  .release-page .track-row {gap:.7rem;flex-wrap:nowrap;min-height:80px}
+  .release-page .track-start {gap:var(--track-gap)}
+  .release-page .track-start .track-no {display:none}
+  .release-page .track-title {font-size:clamp(1.25rem,5.8vw,1.6rem);letter-spacing:-.03em}
+  .release-page .track-row .copy-link {width:40px}
+  .release-page.song-summaries .guide-cover,.track-art {
+    position:relative;display:grid;place-items:center;isolation:isolate;
+    flex:none;width:var(--thumb);height:var(--thumb);border-radius:4px;
+    background:var(--dark);box-shadow:0 1px 3px #1a110c24
+  }
+  .release-page.song-summaries .guide-cover img,.track-art img {
+    display:block;position:absolute;inset:0;z-index:-2;width:100%;height:100%;
+    object-fit:cover;border-radius:inherit;box-shadow:none
+  }
+  .release-page.song-summaries .guide-cover .round-play,.track-art::before {
+    position:absolute;inset:0;display:grid;place-items:center;margin:0;
+    width:100%;height:100%;border:0;border-radius:inherit;box-shadow:none;
+    transform:none;background:linear-gradient(#0e0c092b,#0e0c097d);transition:background-color .18s,box-shadow .18s
+  }
+  .track-art::before {content:"";z-index:-1}
+  .release-page.song-summaries .guide-cover .round-play svg,.track-art svg {
+    width:21px;height:21px;color:#fff;filter:drop-shadow(0 1px 3px #000b)
+  }
+  .release-page.song-summaries .guide-cover .round-play.is-running,.is-running .track-art::before {
+    background-color:#12100c4d;box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--red)
+  }
+  .release-page .guide-cover:active,.track-start:active .track-art {opacity:.78}
+  .release-page.song-summaries .guide-song.expanded {padding-block:.8rem 1.25rem}
+  .release-page .expanded .guide-cover {align-self:start;margin-top:.38rem}
+  .release-page.song-summaries .guide-foot {gap:.2rem clamp(.7rem,4.6vw,1.45rem);font-size:.79rem}
+  .guide-foot .download-label {display:none}
+  .guide-foot .compact-label,.guide-foot a svg {display:inline-block}
+  .release-page .guide-foot :is(.track-download,.words-link,.copy-link) {
+    display:inline-flex;align-items:center;min-height:38px;height:auto;width:auto;
+    gap:.35rem;margin:0;color:var(--quiet);font-weight:500
+  }
+  .release-page .guide-foot :is(.track-download,.words-link,.copy-link) svg {width:15px;height:15px}
+  .release-page .guide-foot :is(a,button):is(:active,:focus-visible,:hover) {color:var(--red)}
+  .release-page .guide-reading {margin-top:.65rem}
+  .release-page .guide-reading>p {font-size:clamp(1.09rem,4.7vw,1.23rem);line-height:1.42;letter-spacing:-.008em}
+  .release-page .guide-actions {margin-top:.18rem;gap:.25rem .8rem}
+  .release-page .guide-actions button {gap:.38rem;font-size:.79rem}
+  .release-page .guide-terms {
+    margin-top:.45rem;border-top:1px solid var(--line);padding-top:.85rem;
+    font-size:.85rem;gap:.32rem;line-height:1.68;--role:5.45rem
+  }
+  .release-page .guide-terms p {position:relative;padding-left:var(--role);text-wrap:pretty}
+  .release-page .guide-terms span:first-child {
+    position:absolute;inset:.31rem auto auto 0;margin:0;padding:0;width:auto;
+    font-size:.625rem;letter-spacing:.045em;line-height:1.35;color:var(--quiet)
+  }
+  /* Clip the separator at the beginning of each wrapped line. */
+  .release-page .tag-values {
+    display:flex;flex-wrap:wrap;column-gap:.94rem;
+    overflow:clip;padding-inline:.2rem;margin-inline:-.2rem
+  }
+  .release-page .guide-terms a {
+    position:relative;padding:.04rem 0;text-underline-offset:.22em;
+    font-size:var(--term-size,.85rem);outline-offset:1px
+  }
+  .release-page .tag-values i {display:none}
+  .release-page .tag-values a~a::before {
+    content:"";position:absolute;inset:50% auto auto -.54rem;
+    width:2px;height:2px;border-radius:50%;background:var(--quiet);opacity:.65
+  }
+  .release-page .guide-terms .descriptors a {line-height:inherit}
+  .release-page .guide-song>.credit {font-size:.8rem}
+}
+@media(max-width:355px) {
+  .release-page.song-summaries .guide-foot {gap:.15rem .75rem;font-size:.74rem}
+  .release-page .guide-terms {--role:5.1rem;--term-size:.825rem}
+  .release-page .guide-terms span:first-child {font-size:.6rem}
+  .release-page .track-row {gap:.36rem}
 }

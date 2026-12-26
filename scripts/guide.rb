@@ -63,8 +63,8 @@ def descriptors(guide)
   (guide["moods"] + guide["descriptors"]).map(&:downcase).uniq
 end
 
-# Link each term once per occurrence. A scene can discuss several songs, so
-# a listening cue belongs to the most recently named song in that paragraph.
+# A single-track genre links its song inline. For a larger set the template
+# builds the links together from the playlist, separate from the commentary.
 GENRE_ALIASES = {"skramz" => "Screamo", "emotional hardcore" => "Emocore", "folk-punk" => "Folk punk"}.freeze
 
 def editorial_terms(moods)
@@ -135,9 +135,14 @@ def playlist_pages(all_songs, moods, vocabulary, music_html, asset_versions)
       by_title = songs.to_h { |s| [s[:track]["title"], s[:track]] }
       if scene
         connection = scene.fetch("connection")
+        abort "Missing commentary for #{name}" if connection.strip.empty?
         abort "Remove timestamps from #{name} prose" if connection.match?(/\b\d+:\d{2}\b/)
         titles = connection.scan(/“([^”]+)”/).flatten.map { |t| t.sub(/[,.]\z/, "") }
-        abort "Check song links in #{name}" if titles.empty? || (titles - by_title.keys).any?
+        if songs.one?
+          abort "Check song link in #{name}" unless titles.uniq == by_title.keys
+        elsif titles.any?
+          abort "Describe the shared sound of #{name} and leave song links to the playlist"
+        end
       end
       display = scene ? name : name.capitalize
       title = scene ? "#{name} | beareab genres" : "#{display} | beareab moods and sounds"

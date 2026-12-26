@@ -59,11 +59,22 @@
         <div class="scene-copy">
           <div>
             <h3>Scene history</h3>
-            <p><%= listening_text(scene["history"], vocabulary) %></p>
+            <% scene["history"].split("\n\n").each do |paragraph| -%>
+            <p><%= listening_text(paragraph, vocabulary) %></p>
+            <% end -%>
           </div>
           <div>
             <h3>In beareab’s music</h3>
-            <p><%= listening_text(scene["connection"], vocabulary, songs: by_title) %></p>
+            <% scene["connection"].split("\n\n").each do |paragraph| -%>
+            <p><%= listening_text(paragraph, vocabulary, songs: by_title) %></p>
+            <% end -%>
+            <% if songs.size > 1 -%>
+            <nav class="scene-songs" aria-label="Jump to a song">
+              <% by_title.each_key do |song_title| -%>
+              <a href="#<%= slugify(song_title) %>"><%= h(song_title) %></a>
+              <% end -%>
+            </nav>
+            <% end -%>
           </div>
         </div>
         <details class="read-further"><summary>Sources</summary>
@@ -71,7 +82,10 @@
           <a href="<%= h(source['url']) %>" rel="noreferrer"><%= h(source["label"]) %> ↗</a>
           <% end -%>
         </details>
-        <p class="nearby">Related sounds &nbsp; <%= genre_links(scene["related"]) %></p>
+        <nav class="nearby" aria-label="Related sounds">
+          <span>Related sounds</span>
+          <%= scene["related"].map { |genre| tag_link(genre) }.join(" ") %>
+        </nav>
       </section>
       <% end -%>
       <nav class="playlist-exit" aria-label="More music">

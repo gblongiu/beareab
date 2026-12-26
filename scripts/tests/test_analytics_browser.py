@@ -331,6 +331,19 @@ class AnalyticsBrowserTests(unittest.TestCase):
             song.locator(".song-toggle").click()
         self.assertEqual(self.playback_starts(p), [])
 
+    def test_genre_commentary_covers_the_playlist(self):
+        p = self.open("/music/genres/emo/#history")
+        section = p.locator(".scene-copy > div").last
+        self.assertEqual(section.locator("p a[href^='#']").count(), 0)
+        links = section.locator(".scene-songs a")
+        self.assertEqual(links.all_text_contents(), ["Projection", "Love", "Dialect", "Desolate"])
+        self.assertEqual(links.evaluate_all("links => links.map(link => link.hash)"),
+                         p.locator(".guide-list article").evaluate_all("rows => rows.map(row => '#' + row.id)"))
+
+        single = self.open("/music/genres/thrash-metal/#history")
+        self.assertEqual(single.locator(".scene-songs").count(), 0)
+        self.assertTrue(single.locator(".scene-copy p a[href='#limit']").is_visible())
+
     def test_shared_links_land_at_section_start_after_mobile_layout(self):
         for path, target in (("/music/genres/post-hardcore/", "#history"),
                              ("/music/solace/", "#listen")):
@@ -340,6 +353,45 @@ class AnalyticsBrowserTests(unittest.TestCase):
                 top = p.locator(target).bounding_box()["y"]
                 self.assertGreaterEqual(top, p.locator(".site-header").bounding_box()["height"])
                 self.assertLess(top, 145)
+
+    def test_mobile_cover_playback_and_details_are_independent(self):
+        p = self.open("/music/psion/")
+        p.set_viewport_size({"width": 375, "height": 812})
+        row = p.locator("#psion-track-1")
+        image = row.locator(".guide-cover img")
+        play = row.locator(".guide-cover button")
+        toggle = row.locator(".song-toggle")
+        toggle.wait_for()
+        self.assertAlmostEqual(row.bounding_box()["width"], p.locator("#listen .section-row").bounding_box()["width"], delta=1)
+        cover = image.bounding_box()
+        self.assertEqual((cover["width"], cover["height"]), (46, 46))
+        self.assertEqual(cover, play.bounding_box())
+        play.click()
+        self.assertEqual(toggle.get_attribute("aria-expanded"), "false")
+        toggle.click()
+        self.assertEqual(play.get_attribute("aria-label"), "Pause Projection")
+        for selector in (".track-download[download]", ".words-link", ".copy-link",
+                         ".guide-reading", ".guide-terms .descriptors"):
+            self.assertTrue(row.locator(selector).is_visible(), selector)
+        play.click()
+        self.assertEqual(play.get_attribute("aria-label"), "Play Projection")
+        self.assertEqual(toggle.get_attribute("aria-expanded"), "true")
+        self.assertEqual(self.playback_starts(p), [["Projection", "manual"]])
+        p.set_viewport_size({"width": 1440, "height": 900})
+        self.assertGreater(image.bounding_box()["width"], 100)
+        self.assertEqual(row.locator(".compact-label:visible").count(), 0)
+
+    def test_compact_release_on_narrow_phone(self):
+        p = self.open("/music/archivulance/")
+        p.set_viewport_size({"width": 320, "height": 720})
+        row = p.locator("[data-release-player] .track-row").first
+        cover = row.locator(".track-start img")
+        cover.wait_for()
+        self.assertEqual(cover.bounding_box()["width"], 46)
+        self.assertTrue(row.locator(".duration").is_visible())
+        row.locator(".track-start").click()
+        self.assertFalse(p.evaluate("document.querySelector('audio').paused"))
+        self.assertTrue(p.evaluate("document.documentElement.scrollWidth <= innerWidth"))
 
     def test_phone_deep_link_and_desktop_notes(self):
         p = self.open("/music/solace/#solace-track-4")
