@@ -24,6 +24,17 @@
       const bytes = Uint8Array.from(atob(data.key), c=>c.charCodeAt(0))
       if (bytes.length !== 32) throw Error()
       const key = await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt'])
+      // Derive a non-exportable key for optional device-local storage.
+      // The application never receives the file key or its raw bytes.
+      let localKey
+      try {
+        const seed = await crypto.subtle.importKey('raw',bytes,'HKDF',false,['deriveKey'])
+        const enc = new TextEncoder()
+        localKey = await crypto.subtle.deriveKey({
+          name:'HKDF', hash:'SHA-256', salt:enc.encode('beareab.com/insights/v1'),
+          info:enc.encode('local play counts')
+        },seed,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+      } catch { /* The dashboard can run without local storage. */ }
       data.key = ''
       bytes.fill(0)
       const response = await fetch('/insights/report.bin',{cache:'no-store',credentials:'omit',redirect:'error'})
@@ -36,7 +47,8 @@
       style.textContent = app.css
       resource = URL.createObjectURL(new Blob([app.js],{type:'text/javascript'}))
       document.head.append(style)
-      await import(resource)
+      const dashboard = await import(resource)
+      if (localKey) dashboard.enableStorage?.(localKey)
       document.getElementById('gate-css').remove()
       document.title = 'beareab · Listener analytics'
     } catch (e) {
