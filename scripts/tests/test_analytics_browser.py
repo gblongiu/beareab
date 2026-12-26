@@ -396,6 +396,32 @@ class AnalyticsBrowserTests(unittest.TestCase):
         self.assertGreater(image.bounding_box()["width"], 100)
         self.assertEqual(row.locator(".compact-label:visible").count(), 0)
 
+    def test_desktop_track_labels_stay_separate_during_a_site_update(self):
+        # An open player keeps the original stylesheet as it fetches new pages.
+        for path in ("/music/psion/", "/music/genres/emo/", "/music/moods/anxious/"):
+            with self.subTest(path=path):
+                p = self.open(path)
+                p.set_viewport_size({"width": 1440, "height": 900})
+                p.evaluate("document.fonts.ready")
+                rows = p.locator(".guide-terms p")
+                self.assertGreaterEqual(rows.count(), 4)
+                for legacy in (False, True):
+                    if legacy:
+                        p.add_style_tag(content="""
+                            .guide-terms span {display:inline-block; margin-left:-6.8rem;
+                                width:6.4rem; text-transform:uppercase}
+                        """)
+                    failures = rows.evaluate_all("""rows => rows.flatMap(row => {
+                        const label = row.firstElementChild.getBoundingClientRect()
+                        return [...row.querySelectorAll("a")].filter(link => {
+                            const box = link.getBoundingClientRect()
+                            return box.left < label.right - 1 ||
+                                box.right > row.getBoundingClientRect().right + 1 ||
+                                getComputedStyle(link).textTransform === "uppercase"
+                        }).map(a => a.textContent)
+                    })""")
+                    self.assertEqual(failures, [], f"legacy stylesheet = {legacy}")
+
     def test_compact_release_on_narrow_phone(self):
         p = self.open("/music/archivulance/")
         p.set_viewport_size({"width": 320, "height": 720})
