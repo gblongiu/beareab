@@ -63,8 +63,8 @@ def descriptors(guide)
   (guide["moods"] + guide["descriptors"]).map(&:downcase).uniq
 end
 
-# A single-track genre links its song inline. For a larger set the template
-# builds the links together from the playlist, separate from the commentary.
+# Curly double quotes in genre commentary mark song titles. Quoted lyric
+# fragments use single quotes, so they stay separate from the song links.
 GENRE_ALIASES = {"skramz" => "Screamo", "emotional hardcore" => "Emocore", "folk-punk" => "Folk punk"}.freeze
 
 def editorial_terms(moods)
@@ -137,12 +137,11 @@ def playlist_pages(all_songs, moods, vocabulary, music_html, asset_versions)
         connection = scene.fetch("connection")
         abort "Missing commentary for #{name}" if connection.strip.empty?
         abort "Remove timestamps from #{name} prose" if connection.match?(/\b\d+:\d{2}\b/)
-        titles = connection.scan(/“([^”]+)”/).flatten.map { |t| t.sub(/[,.]\z/, "") }
-        if songs.one?
-          abort "Check song link in #{name}" unless titles.uniq == by_title.keys
-        elsif titles.any?
-          abort "Describe the shared sound of #{name} and leave song links to the playlist"
-        end
+        titles = connection.scan(/“([^”]+)”/).flatten.map { |t| t.sub(/[,.]\z/, "") }.uniq
+        unknown = titles - by_title.keys
+        abort "Songs outside the #{name} playlist: #{unknown.join(', ')}" if unknown.any?
+        minimum = [2, songs.size].min
+        abort "Include #{minimum} distinct song examples in #{name}" if titles.size < minimum
       end
       display = scene ? name : name.capitalize
       title = scene ? "#{name} | beareab genres" : "#{display} | beareab moods and sounds"

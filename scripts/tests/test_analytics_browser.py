@@ -340,7 +340,7 @@ class AnalyticsBrowserTests(unittest.TestCase):
         for name in ("problems", "channel", "channel"):
             song = p.locator("#" + name)
             self.assertFalse(song.locator(".guide-reading").is_visible())
-            prose.locator(f'a[href="#{name}"]').click()
+            prose.locator(f'p a[href="#{name}"]').click()
             song.locator(".guide-reading").wait_for()
             self.assertEqual(urlsplit(p.url).fragment, name)
             song.locator(".song-toggle").click()
@@ -349,9 +349,11 @@ class AnalyticsBrowserTests(unittest.TestCase):
     def test_genre_commentary_covers_the_playlist(self):
         p = self.open("/music/genres/emo/#history")
         section = p.locator(".scene-copy > div").last
-        self.assertEqual(section.locator("p a[href^='#']").count(), 0)
+        examples = section.locator("p a[href^='#']").all_text_contents()
+        self.assertGreaterEqual(len(set(examples)), 2)
         links = section.locator(".scene-songs a")
         self.assertEqual(links.all_text_contents(), ["Projection", "Love", "Dialect", "Desolate"])
+        self.assertTrue(set(examples).issubset(links.all_text_contents()))
         self.assertEqual(links.evaluate_all("links => links.map(link => link.hash)"),
                          p.locator(".guide-list article").evaluate_all("rows => rows.map(row => '#' + row.id)"))
 

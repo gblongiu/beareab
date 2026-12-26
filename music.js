@@ -23,7 +23,7 @@ document.addEventListener("click", e => {
 })
 
 async function load(filename) {
-  const r = await fetch("/" + filename + ".json?v=20261226-11")
+  const r = await fetch("/" + filename + ".json?v=20261226-12")
   if (!r.ok) throw new Error("Unavailable " + filename)
   return r.json()
 }
