@@ -400,13 +400,18 @@ main:has(.privacy-copy) .page-head {--banner:url(/assets/optimized/ucygrx-mordan
 .not-found,.legacy-redirect {display:grid;align-content:center;padding-block:var(--space)}
 .legacy-redirect {padding-inline:var(--gutter)}
 .legacy-redirect h1 {font-size:clamp(2rem,5vw,5rem);margin-block:1.5rem}
-.analytics-consent {background:#e6e1d6}
-.analytics-consent-inner {display:flex;justify-content:space-between;align-items:center;gap:1.25rem;width:var(--edge);margin-inline:auto;padding:1.15rem var(--gutter);font-size:.815rem}
-.analytics-consent-actions {display:flex;align-items:center;gap:.6rem;flex-shrink:0}
-.analytics-consent button {min-height:42px;border:1px solid #8d897e;border-radius:2rem;padding:.45rem 1rem;font-weight:560;font-size:.8rem}
+.analytics-consent {background:#e6e1d6;border-bottom:1px solid var(--line)}
+.analytics-consent-inner {display:flex;justify-content:space-between;align-items:center;gap:1.25rem;width:var(--edge);margin-inline:auto;padding:.8rem var(--gutter);font-size:.84rem;line-height:1.4}
+.analytics-consent label {display:flex;align-items:flex-start;gap:.5rem;margin-top:.4rem;cursor:pointer}
+.analytics-consent input {flex:none;width:1.1rem;height:1.1rem;margin:.05rem 0 0;accent-color:var(--ink)}
+.analytics-consent-actions {display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;flex-shrink:0}
+.analytics-consent button {min-height:44px;border:1px solid #767266;border-radius:2rem;padding:.45rem 1rem;font-weight:560;font-size:.815rem}
 .analytics-consent button:hover {background:var(--ink);color:var(--paper)}
 
 /* Fit the player, artwork and reading column to the available room. */
+@media(min-width:761px) and (max-height:865px) {
+  .front-copy:has([data-home-player]) {padding-block:2rem}
+}
 @media(min-width:1770px) {
   .performance {right:calc(50% - 905px);mask-image:linear-gradient(to left,transparent,#000 16%)}
   .front::after {background:linear-gradient(90deg,#11110f calc(50% - 255px),transparent calc(50% + 275px))}
@@ -462,7 +467,8 @@ main:has(.privacy-copy) .page-head {--banner:url(/assets/optimized/ucygrx-mordan
   .foot-top>div a,.foot-base a {display:flex;align-items:center;min-height:44px}
   .foot-base {flex-direction:row;gap:0 1.25rem;padding-top:1.2rem}
   .foot-base span {width:100%;margin-bottom:.6rem}
-  .analytics-consent-inner {gap:.9rem;padding-block:1.2rem}
+  .analytics-consent-inner {gap:.6rem;padding-block:.65rem}
+  .analytics-consent-actions {width:100%}
   h1 {font-size:clamp(3.3rem,12.5vw,5.25rem)}
   .eyebrow {font-size:.7rem}
   .performance {width:100%;height:clamp(340px,89vw,520px);inset:0 0 auto}
@@ -597,6 +603,10 @@ main:has(.privacy-copy) .page-head {--banner:url(/assets/optimized/ucygrx-mordan
   .platform-reference a,.link-list a,.link-list span,.prose a {overflow-wrap:anywhere}
 }
 @media(max-width:380px) {
+  .front-copy:has([data-home-player]) {padding-block:198px .45rem}
+  .home-caption {padding-top:.65rem}
+  .home-controls .transport {padding-block:.8rem .35rem}
+  .front-copy .follow-artist {margin-top:0}
   .home-actions,.record-links {gap:.85rem}
   .home-actions>*,.record-links>* {font-size:.77rem}
   .track-row,.track-start {gap:.42rem}
@@ -721,6 +731,7 @@ main:has(.privacy-copy) .page-head {--banner:url(/assets/optimized/ucygrx-mordan
   [data-catalog-player] .art-slot {margin-inline:auto;transform:translateX(-24%)}
 }
 @media(max-width:380px) {
+  [data-catalog-player] .release-layout {padding-block:1rem .65rem}
   [data-catalog-player] .record-links button:not(.copy-link) svg,.view-switch svg {display:none}
   [data-catalog-player] .byline {gap:.2rem .45rem}
   [data-catalog-player] .byline span {font-size:.62rem}

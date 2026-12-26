@@ -77,7 +77,7 @@ class AnalyticsBrowserTests(unittest.TestCase):
             source = ROOT / url.path.lstrip("/")
             if source.is_dir():
                 source /= "index.html"
-            if url.hostname == "beareab.test" and source.suffix in {".js", ".html", ".css", ".json"}:
+            if url.hostname == "beareab.test" and source.suffix in {".js", ".html", ".css", ".json", ".woff2"}:
                 route.fulfill(path=source)
             else:
                 # Never load Google tags, send live events or fetch any audio.
@@ -155,6 +155,62 @@ class AnalyticsBrowserTests(unittest.TestCase):
         self.assertEqual(p.evaluate("commands('event').map(c=>c[0])"),
                          ["audio_start", "audio_start", "audio_skip"])
 
+    def test_consent_follows_first_player_without_covering_it(self):
+        for path, lead in (("/", ".front"), ("/music.html", "[data-catalog-player]"),
+                           ("/music/solace/", "[data-release-hero]")):
+            p = self.open(path, consent=None)
+            p.wait_for_selector(f"{lead} [data-toggle]")
+            p.evaluate("document.fonts.ready")
+            for width, height in [(360, 780), (390, 844), (1366, 768), (320, 640)]:
+                with self.subTest(path=path, width=width):
+                    p.set_viewport_size({"width": width, "height": height})
+                    row = p.locator(f"main > {lead} + .analytics-consent")
+                    self.assertEqual(row.count(), 1)
+                    self.assertEqual(row.evaluate("el => getComputedStyle(el).position"), "static")
+                    player = p.locator(f"{lead} [data-toggle]").first.bounding_box()
+                    self.assertGreaterEqual(row.bounding_box()["y"], player["y"] + player["height"])
+                    allow, decline = [b.bounding_box() for b in row.locator("button").all()]
+                    self.assertAlmostEqual(allow["width"], decline["width"], delta=1)
+                    self.assertGreaterEqual(allow["height"], 44)
+                    self.assertLessEqual(decline["x"] + decline["width"], width)
+                    if width >= 360:
+                        self.assertLessEqual(decline["y"] + decline["height"], height)
+            self.assertEqual(p.evaluate("commands('config')"), [])
+
+    def test_consent_on_player_navigation_and_saved_decline(self):
+        p = self.open("/", consent=None)
+        p.evaluate("""() => {
+          window.startedHere = true
+          tap('[data-home-player] [data-toggle]')
+          tap('.nav-list a[href="/music.html"]')
+        }""")
+        p.wait_for_selector("[data-catalog-player] + .analytics-consent")
+        self.assertTrue(p.evaluate("window.startedHere"))
+        self.assertEqual(p.locator(".analytics-consent").count(), 1)
+        self.assertFalse(p.locator(".analytics-consent input").is_checked())
+        self.assertEqual(p.evaluate("commands('event')"), [])
+        p.locator("[data-consent-action=decline]").click()
+        self.assertEqual(p.evaluate(f"localStorage.getItem('{KEY}')"), "denied")
+        p.evaluate("""tap('.nav-list a[href="/about.html"]')""")
+        p.wait_for_selector(".about-layout")
+        self.assertTrue(p.evaluate("window.startedHere"))
+        self.assertEqual(p.locator(".analytics-consent").count(), 0)
+        p.reload()
+        p.wait_for_selector(".now-bar", state="attached")
+        self.assertEqual(p.locator(".analytics-consent, script[src*='googletagmanager']").count(), 0)
+        p.evaluate("beareabAnalytics.reset()")
+        self.assertEqual(p.locator("main > .analytics-consent:first-child").count(), 1)
+
+    def test_failed_consent_storage_keeps_analytics_off_on_refresh(self):
+        p = self.open("/", consent=None)
+        p.evaluate("""() => {
+          Storage.prototype.setItem = () => { throw new Error('blocked') }
+          tap('[data-consent-action=allow]')
+          beareabAnalytics.refresh()
+        }""")
+        self.assertEqual(p.locator(".analytics-consent, script[src*='googletagmanager']").count(), 0)
+        self.assertEqual(p.evaluate("commands('config')"), [])
+
     def test_default_basic_opt_in_and_no_backfill(self):
         p = self.open(consent=None)
         self.assertFalse(p.locator(".analytics-consent input").is_checked())
@@ -217,6 +273,8 @@ class AnalyticsBrowserTests(unittest.TestCase):
                 }""")
                 self.assertEqual(p.evaluate("commands('config')"), [])
                 self.assertEqual(p.evaluate("commands('event')"), [])
+                p.evaluate("beareabAnalytics.reset()")
+                self.assertEqual(p.locator(".analytics-consent, script[src*='googletagmanager']").count(), 0)
 
     def test_download_clicks(self):
         p = self.open()

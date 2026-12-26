@@ -3,6 +3,7 @@ const CONSENT_KEY = "beareab-analytics-consent-v1";
 const GOOGLE_COOKIE_NAMES = ["_ga"];
 let analyticsReady = false;
 let appliedConsent = null;
+let declinedInMemory = false;
 
 function validMeasurementId() {
   return /^G-[A-Z0-9]+$/i.test(GA_MEASUREMENT_ID);
@@ -22,6 +23,7 @@ function privacySignalEnabled() {
 }
 
 function readConsent() {
+  if (declinedInMemory) return "denied";
   try {
     return localStorage.getItem(CONSENT_KEY);
   } catch {
@@ -33,8 +35,11 @@ function writeConsent(value) {
   try {
     if (value === null) localStorage.removeItem(CONSENT_KEY);
     else localStorage.setItem(CONSENT_KEY, value);
+    declinedInMemory = false;
     return true;
   } catch {
+    // If saving fails, keep analytics off and don't ask on every player navigation.
+    declinedInMemory = value !== null;
     return false;
   }
 }
@@ -185,22 +190,21 @@ function showConsentPrompt() {
   title.textContent = "Optional analytics.";
   const description = document.createElement("span");
   description.id = "analytics-consent-description";
-  description.textContent = "May I use Google Analytics to see what people listen to and download?";
+  description.textContent = "May I use Google Analytics to count visits, plays and downloads?";
   const extra = document.createElement("label");
   const enhanced = document.createElement("input");
   enhanced.type = "checkbox";
   enhanced.autocomplete = "off";
-  extra.append(enhanced, " Also allow Google signals to use advertising identifiers for group reports on age, gender and interests.");
+  extra.append(enhanced, "Also let Google signals use ad IDs for group reports on age, gender and interests.");
   copy.append(
     title,
     " ",
     description,
     " ",
     Object.assign(document.createElement("a"), {
-      href: "/privacy.html",
+      href: "/privacy.html#what-is-measured",
       textContent: "Details"
     }),
-    document.createElement("br"),
     extra
   );
 
@@ -223,12 +227,12 @@ function showConsentPrompt() {
   inner.append(copy, actions);
   region.append(inner);
 
-  const anchor = document.querySelector(".site-footer");
-  if (anchor) {
-    anchor.insertAdjacentElement("beforebegin", region);
-  } else {
-    document.body.prepend(region);
-  }
+  // Keep the player first and stay outside the controls it redraws. Navigation
+  // replaces main, so the new page gets its own placement on refresh.
+  const main = document.querySelector("main") || document.body;
+  const lead = main.firstElementChild;
+  if (lead?.matches(".front, .catalog-feature, .page-head")) lead.after(region);
+  else main.prepend(region);
 }
 
 function downloadFormatFromUrl(url) {
@@ -301,7 +305,7 @@ window.beareabAnalytics = {
   track,
   allow: () => setConsent("granted"),
   decline: () => setConsent("denied"),
-  refresh: setupPreferences,
+  refresh: syncConsent,
   reset: clearConsent
 };
 
