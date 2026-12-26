@@ -30,11 +30,11 @@ def check_guide(catalog)
     end
     abort "Duplicate genre" unless genres(song).uniq == genres(song)
     abort "Invalid listening cue" unless g["cue"].is_a?(Integer) && g["cue"].between?(0, song["duration"] - 1)
-    abort "Missing song description" if g.fetch("note").strip.empty?
   end
   abort "Genre pages and track tags disagree" unless listed.flat_map { |s| genres(s) }.uniq.sort == SCENES.keys.sort
   SCENES.each do |name, scene|
     abort "Unknown related genre in #{name}" unless (scene.fetch("related") - SCENES.keys).empty?
+    abort "Missing scene history for #{name}" if scene.fetch("history").strip.empty?
     abort "No sources for #{name}" unless scene.fetch("sources").any? && scene["sources"].all? { |s| s["url"].start_with?("https://") }
   end
 end
@@ -63,8 +63,6 @@ def descriptors(guide)
   (guide["moods"] + guide["descriptors"]).map(&:downcase).uniq
 end
 
-# Curly double quotes in genre commentary mark song titles. Quoted lyric
-# fragments use single quotes, so they stay separate from the song links.
 GENRE_ALIASES = {"skramz" => "Screamo", "emotional hardcore" => "Emocore", "folk-punk" => "Folk punk"}.freeze
 
 def editorial_terms(moods)
@@ -75,14 +73,12 @@ def editorial_terms(moods)
   [terms, /(?<![\w-])(?:#{words.source})(?![\w-])|“[^”]+”/i]
 end
 
-def listening_text(text, vocabulary, songs: {})
+def history_text(text, vocabulary)
   terms, pattern = vocabulary
   # Always escape the plain segments. No source text is treated as HTML.
   text.split(/(#{pattern})/).map do |token|
     if (term = terms[token.downcase])
       tag_link(token, term[0], value: term[1])
-    elsif token.start_with?("“") && (title = token[1...-1].sub(/[,.]\z/, "")) && songs.key?(title)
-      h(token).sub(h(title), %(<a href="##{slugify(title)}">#{h(title)}</a>))
     else
       h(token)
     end
@@ -105,7 +101,7 @@ def album_songs(id, album, meta, lyrics)
   end
 end
 
-def song_cards(songs, vocabulary, on_album: false)
+def song_cards(songs, on_album: false)
   songs.map do |song|
     track = song[:track]
     guide = track.fetch("guide")
@@ -132,20 +128,9 @@ def playlist_pages(all_songs, moods, vocabulary, music_html, asset_versions)
   pages.to_h do |entry|
     name, path, scene, songs = entry.values_at(:name, :path, :scene, :songs)
     if songs
-      by_title = songs.to_h { |s| [s[:track]["title"], s[:track]] }
-      if scene
-        connection = scene.fetch("connection")
-        abort "Missing commentary for #{name}" if connection.strip.empty?
-        abort "Remove timestamps from #{name} prose" if connection.match?(/\b\d+:\d{2}\b/)
-        titles = connection.scan(/“([^”]+)”/).flatten.map { |t| t.sub(/[,.]\z/, "") }.uniq
-        unknown = titles - by_title.keys
-        abort "Songs outside the #{name} playlist: #{unknown.join(', ')}" if unknown.any?
-        minimum = [2, songs.size].min
-        abort "Include #{minimum} distinct song examples in #{name}" if titles.size < minimum
-      end
       display = scene ? name : name.capitalize
       title = scene ? "#{name} | beareab genres" : "#{display} | beareab moods and sounds"
-      description = scene ? "Listen to #{name.downcase} from beareab. Explore its history, related sounds and where you can hear it on each record." :
+      description = scene ? "Listen to #{name.downcase} from beareab. Read the scene history, discover related genres and download the tracks." :
         "Play beareab songs tagged “#{name}” and explore each song’s lyrics, genres and free downloads."
       items = songs.map { |song| [song[:track]["title"], song[:path]] }
     else

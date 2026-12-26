@@ -50,41 +50,35 @@
         </div>
       </header>
       <div class="guide-list" id="songs">
-<%= song_cards(songs, vocabulary) -%>
+<%= song_cards(songs) -%>
       </div>
       <% if scene -%>
       <section class="genre-story" id="history" aria-labelledby="history-title">
-        <p class="eyebrow"><%= h(scene["where"]) %></p>
-        <h2 id="history-title"><a href="#songs"><%= h(name) %></a></h2>
+        <header class="scene-title">
+          <p class="eyebrow"><%= h(scene["where"]) %></p>
+          <h2 id="history-title"><a href="#songs"><%= h(name) %></a></h2>
+        </header>
         <div class="scene-copy">
-          <div>
-            <h3>Scene history</h3>
-            <% scene["history"].split("\n\n").each do |paragraph| -%>
-            <p><%= listening_text(paragraph, vocabulary) %></p>
-            <% end -%>
-          </div>
-          <div>
-            <h3>In beareab’s music</h3>
-            <% scene["connection"].split("\n\n").each do |paragraph| -%>
-            <p><%= listening_text(paragraph, vocabulary, songs: by_title) %></p>
-            <% end -%>
-            <% if songs.size > 1 -%>
-            <nav class="scene-songs" aria-label="Jump to a song">
-              <% by_title.each_key do |song_title| -%>
-              <a href="#<%= slugify(song_title) %>"><%= h(song_title) %></a>
-              <% end -%>
-            </nav>
-            <% end -%>
-          </div>
-        </div>
-        <details class="read-further"><summary>Sources</summary>
-          <% scene["sources"].each do |source| -%>
-          <a href="<%= h(source['url']) %>" rel="noreferrer"><%= h(source["label"]) %> ↗</a>
+          <h3 class="visually-hidden">Scene history</h3>
+          <% scene["history"].split("\n\n").each do |paragraph| -%>
+          <p><%= history_text(paragraph, vocabulary) %></p>
           <% end -%>
-        </details>
+          <details class="read-further"><summary>Sources</summary>
+            <% scene["sources"].each do |source| -%>
+            <a href="<%= h(source['url']) %>" rel="noreferrer"><%= h(source["label"]) %> ↗</a>
+            <% end -%>
+          </details>
+        </div>
         <nav class="nearby" aria-label="Related sounds">
-          <span>Related sounds</span>
+          <span class="micro">Related sounds</span>
           <%= scene["related"].map { |genre| tag_link(genre) }.join(" ") %>
+        </nav>
+        <nav class="scene-songs" aria-label="Jump to a song">
+          <span class="micro">On this playlist</span>
+          <% songs.each do |song|
+            song_title = song[:track]["title"] -%>
+          <a href="#<%= slugify(song_title) %>"><%= h(song_title) %></a>
+          <% end -%>
         </nav>
       </section>
       <% end -%>

@@ -1,5 +1,6 @@
 """Offline GA4 player tests. Run with Python Playwright and Chromium installed."""
 
+import json
 import shutil
 import unittest
 from pathlib import Path
@@ -210,28 +211,37 @@ class AnalyticsBrowserTests(unittest.TestCase):
             [title, "manual" if i == 0 else "autoplay"] for i, title in enumerate(titles)
         ])
 
-    def assert_song_descriptions(self, page):
+    def test_home_picks_link_to_genres_without_song_notes(self):
+        p = self.open("/")
+        picks = p.locator("[data-home-record] .record-caption")
+        self.assertGreater(picks.count(), 0)
+        self.assertEqual(picks.locator("p").count(), 0)
+        self.assertEqual(picks.get_by_text("Song notes", exact=True).count(), 0)
+        for pick in picks.all():
+            self.assertTrue(pick.locator(".pick-guide a[href^='/music/genres/']").first.is_visible())
+
+    def assert_song_details(self, page):
         cards = page.locator("article.guide-song")
         self.assertGreater(cards.count(), 0)
-        self.assertEqual(cards.locator(".timecode, .guide-reading details").count(), 0)
+        self.assertEqual(cards.locator(".timecode, .guide-reading").count(), 0)
         for card in cards.all():
             toggle = card.locator(".song-toggle")
             if toggle.is_visible() and toggle.get_attribute("aria-expanded") == "false":
-                self.assertFalse(card.locator(".guide-reading").is_visible())
+                self.assertFalse(card.locator(".guide-terms").is_visible())
+                self.assertFalse(card.locator("button.cue").is_visible())
                 toggle.click()
                 self.assertEqual(toggle.get_attribute("aria-expanded"), "true")
-            copy = card.locator(".guide-reading > p")
-            self.assertTrue(copy.is_visible())
-            self.assertEqual(copy.count(), 1)
-            description = copy.inner_text().strip()
-            self.assertTrue(description)
-            self.assertNotRegex(description, r"\b\d+:\d{2}\b")
-            self.assertTrue(card.locator("button.cue").is_visible())
+            terms = card.locator(".guide-terms")
+            for role in ("primary", "secondary", "additional", "descriptors"):
+                kind = "moods" if role == "descriptors" else "genres"
+                self.assertTrue(terms.locator(f".{role} a[href^='/music/{kind}/']").first.is_visible(), role)
+            for selector in ("button.cue", "button.related-link", ".track-download[download]"):
+                self.assertTrue(card.locator(selector).is_visible(), selector)
 
     def test_album_cue_and_queue(self):
         p = self.open("/music/psion/")
         self.assert_no_guide_filters(p)
-        self.assert_song_descriptions(p)
+        self.assert_song_details(p)
         self.assertEqual(p.locator("article.guide-song").evaluate_all(
             "cards => cards.map(card => card.dataset.key)"
         ), ["psion:1", "psion:2", "psion:3"])
@@ -252,7 +262,7 @@ class AnalyticsBrowserTests(unittest.TestCase):
         p.wait_for_url("**/music/genres/screamo/")
         p.wait_for_selector("button.guide-play")
         self.assert_no_guide_filters(p)
-        self.assert_song_descriptions(p)
+        self.assert_song_details(p)
         self.assertEqual(p.locator(".guide-list article.guide-song").evaluate_all(
             "cards => cards.map(card => card.id)"
         ), ["spectacle", "shadow", "channel", "love", "problems", "dialect",
@@ -292,6 +302,12 @@ class AnalyticsBrowserTests(unittest.TestCase):
 
     def test_cottage_and_curve_join_the_hardcore_punk_queue(self):
         p = self.open("/music/solace/#solace-track-3")
+        self.assertIn("Shirley Jackson", p.locator("#solace-track-3 .credit").inner_text())
+        p.locator("#solace-track-3 .related-link").click()
+        dialog = p.get_by_role("dialog", name="More like Cottage")
+        self.assertTrue(dialog.locator(".related-songs .round-play").first.is_visible())
+        dialog.locator(".dismiss").click()
+        self.assertEqual(self.playback_starts(p), [])
         self.assertEqual(p.locator("#solace-track-5 .additional a[href='/music/genres/hardcore-punk/']").count(), 1)
         p.locator("#solace-track-3 .secondary a[href='/music/genres/hardcore-punk/']").click()
         p.wait_for_url("**/music/genres/hardcore-punk/")
@@ -313,7 +329,7 @@ class AnalyticsBrowserTests(unittest.TestCase):
         p.wait_for_url("**/music/moods/anxious/")
         p.wait_for_selector("button.guide-play")
         self.assert_no_guide_filters(p)
-        self.assert_song_descriptions(p)
+        self.assert_song_details(p)
         self.assertEqual(p.locator(".guide-list article.guide-song").evaluate_all(
             "cards => cards.map(card => card.id)"
         ), ["projection", "shadow", "love", "dialect", "desolate", "orwell"])
@@ -335,31 +351,34 @@ class AnalyticsBrowserTests(unittest.TestCase):
 
     def test_scene_links_reveal_songs_without_playing_them(self):
         p = self.open("/music/genres/death-metal/")
-        prose = p.locator(".scene-copy")
-        self.assertNotRegex(prose.inner_text(), r"\b\d+:\d{2}\b")
         for name in ("problems", "channel", "channel"):
             song = p.locator("#" + name)
-            self.assertFalse(song.locator(".guide-reading").is_visible())
-            prose.locator(f'p a[href="#{name}"]').click()
-            song.locator(".guide-reading").wait_for()
+            self.assertFalse(song.locator(".guide-terms").is_visible())
+            p.locator(f'.scene-songs a[href="#{name}"]').click()
+            song.locator(".guide-terms").wait_for()
             self.assertEqual(urlsplit(p.url).fragment, name)
             song.locator(".song-toggle").click()
         self.assertEqual(self.playback_starts(p), [])
 
-    def test_genre_commentary_covers_the_playlist(self):
-        p = self.open("/music/genres/emo/#history")
-        section = p.locator(".scene-copy > div").last
-        examples = section.locator("p a[href^='#']").all_text_contents()
-        self.assertGreaterEqual(len(set(examples)), 2)
-        links = section.locator(".scene-songs a")
-        self.assertEqual(links.all_text_contents(), ["Projection", "Love", "Dialect", "Desolate"])
-        self.assertTrue(set(examples).issubset(links.all_text_contents()))
-        self.assertEqual(links.evaluate_all("links => links.map(link => link.hash)"),
-                         p.locator(".guide-list article").evaluate_all("rows => rows.map(row => '#' + row.id)"))
-
-        single = self.open("/music/genres/thrash-metal/#history")
-        self.assertEqual(single.locator(".scene-songs").count(), 0)
-        self.assertTrue(single.locator(".scene-copy p a[href='#limit']").is_visible())
+    def test_genre_story_keeps_only_history_and_navigation(self):
+        scenes = json.loads((ROOT / "scripts/genre-scenes.json").read_text())
+        for genre in ("Emo", "Thrash metal"):
+            with self.subTest(genre=genre):
+                slug = genre.lower().replace(" ", "-")
+                p = self.open(f"/music/genres/{slug}/#history")
+                story = p.locator("#history")
+                self.assertNotIn("In beareab’s music", story.text_content())
+                copy = story.locator(".scene-copy p")
+                self.assertTrue(copy.first.is_visible())
+                self.assertEqual(copy.all_text_contents(), scenes[genre]["history"].split("\n\n"))
+                self.assertTrue(story.locator(".nearby a").first.is_visible())
+                story.locator("summary").click()
+                self.assertTrue(story.locator("details a").first.is_visible())
+                links = story.locator(".scene-songs a")
+                self.assertTrue(links.first.is_visible())
+                self.assertEqual(links.evaluate_all("links => links.map(link => link.hash)"),
+                                 p.locator(".guide-list article").evaluate_all(
+                                     "rows => rows.map(row => '#' + row.id)"))
 
     def test_shared_links_land_at_section_start_after_mobile_layout(self):
         for path, target in (("/music/genres/post-hardcore/", "#history"),
@@ -388,7 +407,7 @@ class AnalyticsBrowserTests(unittest.TestCase):
         toggle.click()
         self.assertEqual(play.get_attribute("aria-label"), "Pause Projection")
         for selector in (".track-download[download]", ".words-link", ".copy-link",
-                         ".guide-reading", ".guide-terms .descriptors"):
+                         ".guide-actions .cue", ".related-link", ".guide-terms .descriptors"):
             self.assertTrue(row.locator(selector).is_visible(), selector)
         play.click()
         self.assertEqual(play.get_attribute("aria-label"), "Play Projection")
@@ -436,16 +455,16 @@ class AnalyticsBrowserTests(unittest.TestCase):
         self.assertFalse(p.evaluate("document.querySelector('audio').paused"))
         self.assertTrue(p.evaluate("document.documentElement.scrollWidth <= innerWidth"))
 
-    def test_phone_deep_link_and_desktop_notes(self):
+    def test_phone_deep_link_and_desktop_tags(self):
         p = self.open("/music/solace/#solace-track-4")
-        p.locator("#solace-track-4 .guide-reading").wait_for()
-        self.assertEqual(p.locator(".guide-reading:visible").count(), 1)
+        p.locator("#solace-track-4 .guide-terms").wait_for()
+        self.assertEqual(p.locator(".guide-terms:visible").count(), 1)
         self.assertEqual(p.locator(".guide-song .round-play:visible").count(), 13)
         p.set_viewport_size({"width": 1440, "height": 900})
-        self.assertEqual(p.locator(".guide-reading:visible").count(), 13)
+        self.assertEqual(p.locator(".guide-terms:visible").count(), 13)
         self.assertEqual(p.locator(".song-toggle:visible").count(), 0)
         p.set_viewport_size({"width": 375, "height": 780})
-        self.assertEqual(p.locator(".guide-reading:visible").count(), 1)
+        self.assertEqual(p.locator(".guide-terms:visible").count(), 1)
 
     def test_search_queue_and_record_survive_return(self):
         p = self.open("/music.html")

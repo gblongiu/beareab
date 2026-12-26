@@ -12,14 +12,11 @@
               <a class="words-link" href="<%= lyric_page_path(song[:id],track) %>">Lyrics</a>
               <% end -%>
               <a href="<%= song[:path] %>" class="guide-permalink" aria-label="Link to <%= h(track['title']) %>">#</a>
+              <div class="guide-actions">
+                <a class="cue" href="<%= h(track["source"]) %>#t=<%= guide["cue"] %>">Play from <%= format_time(guide["cue"]) %></a>
+              </div>
             </div>
           </header>
-          <div class="guide-reading">
-            <p><%= listening_text(guide["note"], vocabulary) %></p>
-            <div class="guide-actions">
-              <a class="cue" href="<%= h(track["source"]) %>#t=<%= guide["cue"] %>">Listen from <%= format_time(guide["cue"]) %></a>
-            </div>
-          </div>
           <div class="guide-terms">
             <% separator = '<i aria-hidden="true"> · </i>' -%>
             <% %w[primary secondary additional].each do |role| -%>

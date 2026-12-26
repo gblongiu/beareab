@@ -210,7 +210,6 @@ def recording_schema(release_id, release, track, lyric_catalog, lyrics_mode:)
   end
   if track["guide"]
     recording["genre"] = genres(track)
-    recording["description"] = track["guide"]["note"]
     recording["keywords"] = (track["guide"]["moods"] + track["guide"]["descriptors"]).join(", ")
   end
   recording["creditText"] = track.fetch("credits") if track["credits"]
@@ -1116,7 +1115,7 @@ catalog.each do |release_id, release|
     lyrics,
     catalog,
     asset_versions,
-    song_lists[release_id] && song_cards(song_lists[release_id], vocabulary, on_album: true)
+    song_lists[release_id] && song_cards(song_lists[release_id], on_album: true)
   )
   changed << "music/#{release_id}/index.html" if write_if_changed(output_path, page)
 

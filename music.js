@@ -23,7 +23,7 @@ document.addEventListener("click", e => {
 })
 
 async function load(filename) {
-  const r = await fetch("/" + filename + ".json?v=20261226-12")
+  const r = await fetch("/" + filename + ".json?v=20261226-13")
   if (!r.ok) throw new Error("Unavailable " + filename)
   return r.json()
 }
@@ -547,7 +547,7 @@ function similarSongs(song) {
   player.sync()
 }
 
-// The static page contains every note and link. Only the compact layout
+// The static page contains all the tags and links. Only the compact layout
 // collapses them. Remember an open song when a listener follows a tag and returns.
 function expandSong(row,open) {
   row.querySelector(".song-toggle").setAttribute("aria-expanded",String(open))
@@ -567,7 +567,7 @@ function songSummary(row,song,open) {
   toggle.type="button"
   toggle.setAttribute("aria-label",song.title+" — song details")
   toggle.append(el("span",null,song.title),el("span","duration",clock(song.duration)))
-  const panels=all(".guide-foot,.guide-reading,.guide-terms,.credit",row)
+  const panels=all(".guide-foot,.guide-terms,.credit",row)
   toggle.setAttribute("aria-controls",panels.map((panel,i)=>panel.id=row.id+"-panel-"+i).join(" "))
   toggle.addEventListener("click",()=>{
     expandSong(row,!row.classList.contains("expanded"))
@@ -589,15 +589,13 @@ function songCards(main,albumOrder) {
     one(".guide-mp3",row).replaceWith(player.playButton(song,order))
     const copy=copyButton(song)
     one(".guide-permalink",row).replaceWith(copy)
-    if (albumOrder) {
-      const file=one(".track-download",row)
-      const longLabel=el("span","download-label")
-      longLabel.append(...file.childNodes)
-      file.append(longLabel,el("span","compact-label","MP3"))
-      file.insertAdjacentHTML("afterbegin",icon("download"))
-      one(".words-link",row)?.insertAdjacentHTML("afterbegin",icon("lyrics"))
-      copy.append(el("span","compact-label","Copy link"))
-    }
+    const file=one(".track-download",row)
+    const longLabel=el("span","download-label")
+    longLabel.append(...file.childNodes)
+    file.append(longLabel,el("span","compact-label","MP3"))
+    file.insertAdjacentHTML("afterbegin",icon("download"))
+    one(".words-link",row)?.insertAdjacentHTML("afterbegin",icon("lyrics"))
+    copy.append(el("span","compact-label","Copy link"))
     const jump=one(".cue",row)
     const cue=action(jump.textContent,"play","cue",()=>player.playFrom(song,order,song.guide.cue),true)
     cue.setAttribute("aria-label","Play "+song.title+" from "+clock(song.guide.cue))
