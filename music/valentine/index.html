@@ -37,7 +37,7 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/avif" href="/assets/optimized/ucygrx-valentine-700.avif" imagesrcset="/assets/optimized/ucygrx-valentine-480.avif 480w, /assets/optimized/ucygrx-valentine-700.avif 700w" imagesizes="(max-width: 760px) 48vw, 480px" fetchpriority="high">
-  <link rel="stylesheet" href="/style.css?v=20261226-7">
+  <link rel="stylesheet" href="/style.css?v=20261226-8">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -218,8 +218,7 @@
       <nav id="navigation" aria-label="Primary">
         <ul class="nav-list">
           <li><a href="/music.html" aria-current="page">Music</a></li>
-          <li><a href="/music/genres/">Listening guide</a></li>
-          <li><a href="/music/genres/#scenes">Genres &amp; scenes</a></li>
+          <li><a href="/music/genres/">Genres</a></li>
           <li><a href="/projects.html">Projects</a></li>
           <li><a href="/about.html">About</a></li>
           <li><a href="/connect.html">Connect</a></li>
@@ -231,13 +230,16 @@
   </header>
 
   <main id="main" class="release-page" data-release="valentine">
-    <section class="catalog-feature night" aria-label="Release player" data-release-hero>
+    <section class="catalog-feature night" aria-label="Release player" data-release-hero data-tone="valentine">
       <div class="shell release-layout">
-        <div class="art-slot"><picture>
+        <div class="art-slot">
+          <span class="disc" aria-hidden="true"><span class="disc-label"><b>ucygrx</b><small>2026</small></span></span>
+          <picture>
   <source type="image/avif" srcset="/assets/optimized/ucygrx-valentine-480.avif 480w, /assets/optimized/ucygrx-valentine-700.avif 700w" sizes="(max-width: 760px) 48vw, 480px">
   <source type="image/webp" srcset="/assets/optimized/ucygrx-valentine-480.webp 480w, /assets/optimized/ucygrx-valentine-700.webp 700w" sizes="(max-width: 760px) 48vw, 480px">
   <img src="/assets/downloads/ucygrx-valentine.jpg" alt="Soft pixelated checker pattern in pink, violet, and blue" width="700" height="700" fetchpriority="high" decoding="async">
-</picture></div>
+</picture>
+        </div>
         <div class="record-info">
           <div class="release-intro">
             <p class="eyebrow">ucygrx · 6 March 2026</p>
@@ -269,9 +271,9 @@
 
 
       </div>
-      <aside class="album-save">
-        <h2>Free download</h2>
-        <div class="format-options" role="group" aria-label="valentine download formats"><a class="format-option" href="https://github.com/gblongiu/beareab/releases/download/direct-downloads-2026-07-25/ucygrx-valentine-2026-flac.zip" aria-label="Download valentine as a lossless FLAC ZIP, 99 megabytes">
+      <aside class="album-save" id="download">
+  <h2>Free download</h2>
+  <div class="format-options" role="group" aria-label="valentine download formats"><a class="format-option" href="https://github.com/gblongiu/beareab/releases/download/direct-downloads-2026-07-25/ucygrx-valentine-2026-flac.zip" aria-label="Download valentine as a lossless FLAC ZIP, 99 megabytes">
   <span class="format-name">FLAC</span>
   <span class="format-detail">99 MB</span>
 </a>
@@ -283,8 +285,8 @@
   <span class="format-name">MP3 128</span>
   <span class="format-detail">22 MB</span>
 </a></div>
-        <p class="checksum-link"><a href="https://github.com/gblongiu/beareab/releases/download/direct-downloads-2026-07-25/SHA256SUMS-all.txt">Verify downloads</a></p>
-      </aside>
+  <p class="checksum-link"><a href="https://github.com/gblongiu/beareab/releases/download/direct-downloads-2026-07-25/SHA256SUMS-all.txt">Verify downloads</a></p>
+</aside>
     </div>
     <nav class="neighbors shell" aria-label="More music"><a href="/music/social-media-graveyard/">
   <strong>social media graveyard</strong>
@@ -319,6 +321,6 @@
     </div>
   </footer>
   <script src="/analytics.js?v=20261226-4" defer></script>
-  <script src="/music.js?v=20261226-7" type="module"></script>
+  <script src="/music.js?v=20261226-8" type="module"></script>
 </body>
 </html>

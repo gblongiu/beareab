@@ -1,4 +1,4 @@
-import {action, clock, createPlayer, el, icon, link, report} from "./listen.js?v=20261226-7"
+import {action, clock, createPlayer, el, icon, link, report} from "./listen.js?v=20261226-8"
 
 const one = (selector, parent=document) => parent.querySelector(selector)
 const all = (selector, parent=document) => [...parent.querySelectorAll(selector)]
@@ -23,7 +23,7 @@ document.addEventListener("click", e => {
 })
 
 async function load(filename) {
-  const r = await fetch("/" + filename + ".json?v=20261226-7")
+  const r = await fetch("/" + filename + ".json?v=20261226-8")
   if (!r.ok) throw new Error("Unavailable " + filename)
   return r.json()
 }
@@ -133,16 +133,15 @@ function copyButton(song, path=song.url) {
   })
 }
 
-const guidePath="/music/genres/"
+const tagPath=(type,value)=>"/music/"+type+"s/"+slug(value)+"/"
 const slug=word=>word.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")
 const songGenres=song=>song.guide ? [...song.guide.primary,...song.guide.secondary,...song.guide.additional] : []
 const voice=song=>song.guide?.descriptors.includes("instrumental")?"instrumental":"vocal"
 const terms=song=>song.guide ? [...songGenres(song),...song.guide.moods,...song.guide.descriptors,
   voice(song),songGenres(song).includes("Screamo")?"skramz":""] : []
 
-function songTags(song,cls,names,descriptions=[]) {
+function songTags(cls,names,descriptions=[]) {
   const tags=el("span",cls)
-  const context="?from="+song.release
   function add(a) {
     if(tags.childNodes.length) tags.append(" · ")
     tags.append(a)
@@ -150,14 +149,11 @@ function songTags(song,cls,names,descriptions=[]) {
   for(const [type,values] of [["genre",names],["mood",descriptions]]) {
     for(const name of values) {
       const value=slug(name)
-      const a=link(name,guidePath+"?"+type+"="+value+"&from="+song.release)
+      const a=link(name,tagPath(type,name))
       a.dataset[type]=value
       add(a)
     }
   }
-  const more=link("All tags",guidePath+context+"#"+slug(song.title),"all-tags")
-  more.setAttribute("aria-label","All tags and listening notes for "+song.title)
-  add(more)
   return tags
 }
 
@@ -172,7 +168,7 @@ function trackList(order, inDialog=false) {
     row.append(play)
     if (song.words) row.append(link("Lyrics",song.sheet,"words-link"))
     row.append(el("span","duration",clock(song.duration)),copyButton(song))
-    if(song.guide) row.append(songTags(song,"track-genres",[...song.guide.primary,...song.guide.secondary]))
+    if(song.guide) row.append(songTags("track-genres",[...song.guide.primary,...song.guide.secondary]))
     if (song.credits) row.append(el("p","credit",song.credits))
     if (song.lyricsCredit) row.append(el("p","credit",song.lyricsCredit))
     list.append(row)
@@ -188,13 +184,16 @@ const showQueue = song => {
   player.sync()
 }
 
-function sleeve(root, song, artLink) {
+function sleeve(song, artLink) {
   const disc = el("span","disc")
   const label = el("span","disc-label")
   label.append(el("b",null,song.album.artist),el("small",null,String(new Date(song.meta.date).getUTCFullYear())))
   disc.setAttribute("aria-hidden","true")
   disc.append(label)
   artLink.prepend(disc)
+}
+
+function releasePicker(root,song) {
   const counter = el("div","browse-releases")
   const index = releases.indexOf(song.release)
   function move(amount) {
@@ -217,12 +216,6 @@ function featured(root, song, isCatalog) {
   const id = song.release
   const {album,meta}=song
   const order = isCatalog ? tracks.filter(item => item.album.artist === album.artist) : album.tracks
-  const group = el("div","shell release-layout")
-  const artLink = isCatalog ? link("",song.page,"art-slot") : el("div","art-slot")
-  if (isCatalog) artLink.setAttribute("aria-label","Open " + album.title)
-  const existing=one(".art-slot picture",root)
-  const cover=existing && one("img",existing).getAttribute("src")===meta.artwork ? existing : artwork(song)
-  artLink.append(cover)
   const info = el("div","record-info")
   const label = el("div","byline")
   const date = new Date(meta.date + "T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})
@@ -234,7 +227,7 @@ function featured(root, song, isCatalog) {
   const intro = el("div","release-intro")
   if(isCatalog) {
     const top = el("div","feature-top")
-    top.append(label,sleeve(root,song,artLink))
+    top.append(label,releasePicker(root,song))
     title.setAttribute("aria-live","polite")
     intro.append(top,title)
   } else intro.append(label,title)
@@ -247,6 +240,7 @@ function featured(root, song, isCatalog) {
     const track = el("div","playing-title")
     track.append(el("span","track-no",String(song.number).padStart(2,"0")),el("strong",null,song.title))
     if (isCatalog) track.append(action("Track list","list","tiny-link",()=>showQueue(song),true))
+    else track.append(link("Track list ↓","#listen","tiny-link"))
     playerWrap.append(track)
   }
   playerWrap.append(player.controls(song,order))
@@ -255,10 +249,20 @@ function featured(root, song, isCatalog) {
   options.append(action("Download","download","",()=>files(song),true))
   options.append(link("Bandcamp ↗",meta.bandcamp),copyButton(song))
   info.append(intro,note)
-  if(song.guide) note.append(songTags(song,"player-genres",song.guide.primary))
+  if(album.genres) note.append(songTags("player-genres",album.genres))
   info.append(playerWrap,options)
-  group.append(artLink,info)
   root.style.setProperty("--cover", 'url("' + art(song,480) + '")')
+  // Keep the same sleeve and rotating label between songs on a record.
+  if (root.dataset.tone===id && one(".disc",root)) {
+    one(".record-info",root).replaceWith(info)
+    return
+  }
+  const group = el("div","shell release-layout")
+  const artLink = isCatalog ? link("",song.page,"art-slot") : el("div","art-slot")
+  if (isCatalog) artLink.setAttribute("aria-label","Open " + album.title)
+  artLink.append(artwork(song))
+  sleeve(song,artLink)
+  group.append(artLink,info)
   root.dataset.tone=id
   root.replaceChildren(group)
 }
@@ -272,6 +276,11 @@ function home() {
     return {song,a,slug:a.dataset.song}
   })
   const order=picks.map(p=>p.song)
+  const run=picks.filter(p=>p.a.closest("#instrumentals")).map(p=>p.song)
+  const playAll=one("[data-play-instrumentals]")
+  playAll.hidden=false
+  playAll.insertAdjacentHTML("afterbegin",icon("play"))
+  playAll.addEventListener("click",()=>player.playFrom(run[0],run,0))
   function show(song) {
     if (one("[data-scrub]", slot)?.dataset.scrub === song.key) return
     const slug = picks.find(p=>p.song===song)?.slug
@@ -287,12 +296,13 @@ function home() {
     caption.append(pic,labels,copyButton(song,"/#"+slug))
     const actions = el("div","home-actions")
     if (song.words) actions.append(action("Lyrics","lyrics","",()=>lyricPanel(song),true))
-    else if(voice(song)==="instrumental") actions.append(link("Instrumental",guidePath+"?mood=instrumental&from="+song.release))
+    else if(voice(song)==="instrumental") actions.append(link("Instrumental",tagPath("mood","instrumental")))
     actions.append(action("Free download","download","",()=>files(song),true),link("Bandcamp ↗",song.meta.bandcamp))
-    slot.replaceChildren(caption,player.controls(song,order),actions)
+    const sequence=run.includes(song) && (song!==player.active || player.queue===run) ? run : order
+    slot.replaceChildren(caption,player.controls(song,sequence),actions)
   }
   for (const pick of picks) {
-    const button=player.playButton(pick.song,order,"card-play")
+    const button=run.includes(pick.song) ? player.playButton(pick.song,run) : player.playButton(pick.song,order,"card-play")
     pick.a.replaceWith(button)
   }
   changed=()=>{ if(order.includes(player.active)) show(player.active) }
@@ -321,12 +331,17 @@ function releasePage(main) {
   const show=s=>featured(one("[data-release-hero]"),s,false)
   show(song)
   const mount = one("[data-release-player]")
-  mount.replaceChildren(trackList(album.tracks))
+  if (mount.classList.contains("guide-list")) songCards(main,album.tracks)
+  else mount.replaceChildren(trackList(album.tracks))
   downloadLabels(main,song)
   changed=()=>{if (album.tracks.includes(player.active))show(player.active)}
   fragment=()=>{
     const next=album.tracks.find(t=>"#"+t.anchor===location.hash)
-    if (next) { show(next); window.scrollTo({top:0,behavior:"instant"}) }
+    if (next) {
+      show(next)
+      if (next.guide) document.getElementById(next.anchor)?.scrollIntoView({behavior:"instant"})
+      else window.scrollTo({top:0,behavior:"instant"})
+    }
   }
   fragment()
 }
@@ -411,7 +426,7 @@ function catalog() {
         const {moods,descriptors,primary,secondary}=song.guide
         const genres=songGenres(song).filter(g=>primary.includes(g)||secondary.includes(g)||q&&clean(g).includes(q))
         const tags=q ? [...moods,...descriptors].filter(d=>clean(d).includes(q)) : moods
-        words.append(songTags(song,"match-genre",genres,tags))
+        words.append(songTags("match-genre",genres,tags))
       }
       if(q && song.words) {
         const match = song.words.split("\n").find(line=>clean(line).includes(q))
@@ -462,52 +477,6 @@ function catalog() {
   fragment()
 }
 
-// Only catalog values can become filters. Keep shared links independent of
-// navigation context, campaign parameters and any other incoming query string.
-const pluralFilters=["genre","mood","album","exclude"]
-function guideState(params,choices) {
-  const state={}
-  for(const [key,allowed] of Object.entries(choices)) {
-    let values=params.getAll(key)
-    if(key==="genre") values.push(...params.getAll("with"))
-    values=values.filter(value=>allowed.has(value))
-    state[key]=pluralFilters.includes(key) ? [...new Set(values)] : values[0]||""
-  }
-  if(state.like) state.mix=""
-  return state
-}
-
-function guideAddress(state,share=false) {
-  const url=new URL(guidePath,location.origin)
-  for(const [key,items] of Object.entries(state)) {
-    if(share && key==="from") continue
-    for(const value of [].concat(items)) if(value) url.searchParams.append(key,value)
-  }
-  return url
-}
-
-function withFilter(state,key,value) {
-  const next={...state}
-  if(pluralFilters.includes(key)) {
-    const values=state[key]
-    next[key]=values.includes(value) ? values.filter(v=>v!==value) : [...values,value]
-    if(key==="genre") next.exclude=state.exclude.filter(v=>v!==value)
-    if(key==="exclude") next.genre=state.genre.filter(v=>v!==value)
-    if(key==="album" && !next.album.length) next.from=state.album[0]
-  } else {
-    next[key]=value
-  }
-  return next
-}
-
-function accepts(fields,state) {
-  if(state.album.length && !state.album.includes(fields.album) || state.voice && state.voice!==fields.voice) return false
-  if(state.exclude.some(g=>fields.genre.includes(g))) return false
-  const test=(want,have)=>!want.length || (state.match==="any" ?
-    want.some(k=>have.includes(k)) : want.every(k=>have.includes(k)))
-  return test(state.genre,fields[state.tier||"genre"]) && test(state.mood,fields.mood)
-}
-
 // A shared primary genre counts more than a passing resemblance. A weighted
 // intersection over union keeps densely tagged songs from winning by default.
 function affinityTags(guide) {
@@ -528,399 +497,89 @@ function similarity(a,b) {
   return shared/total
 }
 
-const searchKey=word=>slug(word.normalize("NFD").replace(/[\u0300-\u036f]/g,"")).replace(/-/g,"")
-
-// A short row of common choices opens into the full alphabetical list.
-// Keep every checkbox in the document so focus and checked state survive filtering.
-function tagPicker(filters,rows) {
-  const buttons=all("button[data-group]",filters)
-  const search=one("#tag-search",filters)
-  const more=one(".show-tags",filters)
-  const clear=one(".clear-group",filters)
-  const noResults=one(".filter-empty",filters)
-  const names={genre:"genres",mood:"moods & sounds",album:"releases",exclude:"exclusions"}
-  const prompts={genre:"Find a genre",mood:"Find a mood or sound",album:"Find a release",exclude:"Find a genre to leave out"}
-  const groups={}
-  for(const button of buttons) {
-    const key=button.dataset.group
-    const panel=one("#choices-"+key,filters)
-    const items=all("input",panel).map(input=>{
-      const label=input.parentElement
-      const name=one("span",label).textContent
-      // A common passing influence shouldn't crowd a defining sound out of the short list.
-      const tag=(key==="exclude"?"genre":key)+":"+input.value
-      const weight=rows.reduce((sum,row)=>sum+(row.weights.get(tag)||0),0)
-      const terms=[searchKey(name),searchKey(input.value)]
-      return {input,label,number:one("small",label),terms,weight}
-    })
-    groups[key]={items,button,panel}
-    button.addEventListener("click",()=>open(key))
+// Keep the album and playlist running orders separate. Following a link
+// never changes what is playing. Only a play or cue action changes the queue.
+function similarSongs(song) {
+  const seed=affinityTags(song.guide)
+  const order=tracks.filter(t=>t.guide && t!==song)
+    .map(t=>[t,similarity(seed,affinityTags(t.guide))])
+    .filter(([,score])=>score>0).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([t])=>t)
+  const list=el("div","dialog-content related-songs")
+  for(const track of order) {
+    const row=el("div")
+    const title=link("",track.url)
+    title.append(el("strong",null,track.title),el("span","micro",track.album.title))
+    row.append(player.playButton(track,order),title,el("span","duration",clock(track.duration)))
+    list.append(row)
   }
-  let active="genre", expanded=false, order=[]
-  function open(key) {
-    active=key
-    expanded=false
-    search.value=""
-    search.placeholder=prompts[key]
-    search.setAttribute("aria-label",prompts[key])
-    for(const [id,{panel,button}] of Object.entries(groups)) {
-      panel.hidden=id!==key
-      button.setAttribute("aria-pressed",id===key)
-    }
-    more.setAttribute("aria-controls","choices-"+key)
-    refresh(true)
-  }
-  function refresh(reorder=false) {
-    const {items,panel}=groups[active]
-    const query=searchKey(search.value)
-    const whole=expanded||Boolean(query)
-    if(reorder) {
-      // Show the most useful options first, without moving a checkbox under a click.
-      order=whole||active==="album" ? items : [...items].sort((a,b)=>
-        b.input.checked-a.input.checked || a.input.disabled-b.input.disabled ||
-        Boolean(b.count)-Boolean(a.count) || b.weight-a.weight)
-      panel.replaceChildren(...order.map(i=>i.label))
-      panel.scrollTop=0
-    }
-    let found=0
-    for(const [position,item] of order.entries()) {
-      const {label}=item
-      label.hidden=query ? !item.terms.some(term=>term.includes(query)) : !expanded && position>=8 && !item.input.checked
-      if(!label.hidden) found++
-    }
-    noResults.hidden=found>0
-    more.hidden=items.length<=8 || Boolean(query)
-    more.setAttribute("aria-expanded",expanded)
-    more.textContent=expanded?"Show fewer ↑":"Show all "+items.length+" "+(active==="exclude"?"genres":names[active])+" ↓"
-    panel.classList.toggle("full",whole)
-    clear.hidden=!items.some(i=>i.input.checked)
-    clear.textContent="Clear "+names[active]
-  }
-  search.addEventListener("input",()=>refresh(true))
-  one("button",noResults).addEventListener("click",()=>{
-    search.value=""
-    refresh(true)
-    search.focus()
-  })
-  more.addEventListener("click",()=>{
-    expanded=!expanded
-    refresh(true)
-    if(!expanded) filters.scrollIntoView({block:"nearest"})
-  })
-  return {
-    open,
-    clearWith(fn){clear.addEventListener("click",()=>{
-      fn(active)
-      open(active)
-      groups[active].button.focus({preventScroll:true})
-    })},
-    update(state,pool) {
-      for(const [key,{items,button}] of Object.entries(groups)) {
-        const size=state[key].length
-        one("span",button).textContent=size||""
-        for(const item of items) {
-          const {input,number}=item
-          const value=input.value
-          input.checked=state[key].includes(value)
-          // The number beside a tag counts matching tracks, or tracks to remove.
-          const candidate=withFilter(state,key,value)
-          const countState=key==="exclude" ? {...state,exclude:state.exclude.filter(v=>v!==value)} :
-            (key==="album"||state.match==="any") ? {...candidate,[key]:[value]} : input.checked?state:candidate
-          const count=pool.filter(row=>accepts(row.fields,countState) &&
-            (key!=="exclude" || row.fields.genre.includes(value))).length
-          item.count=count
-          // Keep exclusions in place as listeners add other releases to their mix.
-          input.disabled=!input.checked && (key==="exclude" ? !pool.some(row=>accepts(row.fields,candidate)) : !count)
-          number.textContent=key==="exclude" && count ? "−"+count : count
-          number.setAttribute("aria-label",count+(count===1?" song":" songs")+(key==="exclude"?" to remove":""))
-        }
-      }
-      refresh()
-    }
-  }
+  const dialog=openPanel("More like "+song.title,list)
+  list.addEventListener("click",e=>{if(e.target.closest("button,a")) dialog.close()})
+  player.sync()
 }
 
-function sceneSearch(main) {
-  const index=one(".scene-index",main)
-  const search=one("input",index)
-  const entries=all("nav>div",index).map(row=>[row,searchKey(row.textContent)])
-  const status=one("[role=status]",index)
-  search.parentElement.hidden=false
-  function filterScenes() {
-    const query=searchKey(search.value)
-    let count=0
-    for(const [row,terms] of entries) {
-      row.hidden=!terms.includes(query)
-      if(!row.hidden) count++
-    }
-    status.textContent=!query?"":count ? count+(count===1?" scene":" scenes") : "No scenes found. Try a genre, place or decade."
-  }
-  search.addEventListener("input",()=>{
-    filterScenes()
-    history.replaceState({...history.state,sceneQuery:search.value},"")
-  })
-  if(history.state?.sceneQuery) {
-    search.value=history.state.sceneQuery
-    filterScenes()
-  }
-}
-
-
-let restoreGuide
-// Remember which guide started playback across visits to lyrics and histories.
-const guideQueues=new WeakMap()
-function listeningGuide(main) {
-  sceneSearch(main)
-  const filters=one(".guide-filters",main)
-  const list=one(".guide-list",main)
-  const play=one(".guide-play",main)
-  const status=one(".guide-toolbar [role=status]",main)
-  let order=[]
-  const rows=all(".guide-song",main).map(row=>{
-    const song=tracks.find(t=>t.key===row.dataset.key)
-    const g=song.guide
-    const fields={genre:songGenres(song).map(slug),mood:[...g.moods,...g.descriptors].map(slug),
-      album:song.release,voice:voice(song)}
-    for(const role of ["primary","secondary","additional"]) fields[role]=g[role].map(slug)
+function songCards(main,albumOrder) {
+  const rows=all(".guide-song",main)
+  const order=albumOrder || rows.map(row=>tracks.find(t=>t.key===row.dataset.key))
+  const byTitle=new Map(order.map(song=>[slug(song.title),song]))
+  for(const [i,row] of rows.entries()) {
+    const song=order[i]
+    one(".guide-mp3",row).replaceWith(player.playButton(song,order))
+    one(".guide-permalink",row).replaceWith(copyButton(song))
     const jump=one(".cue",row)
-    const cue=action(jump.textContent,"play","cue",()=>player.playFrom(song,order,g.cue),true)
-    cue.setAttribute("aria-label","Play "+song.title+" from "+clock(g.cue))
+    const cue=action(jump.textContent,"play","cue",()=>player.playFrom(song,order,song.guide.cue),true)
+    cue.setAttribute("aria-label","Play "+song.title+" from "+clock(song.guide.cue))
     jump.replaceWith(cue)
-    one(".guide-permalink",row).replaceWith(copyButton(song,guidePath+"#"+row.id))
-    return {row,song,fields,weights:affinityTags(g)}
-  })
-
-  for(const mark of all("a.timecode",main)) {
-    const song=rows.find(item=>item.row.id===mark.dataset.track).song
-    const button=action(mark.textContent,null,"timecode",()=>player.playFrom(song,order,Number(mark.dataset.position)),true)
+    const related=action("More like this",null,"related-link",()=>similarSongs(song),true)
+    related.setAttribute("aria-label","More like "+song.title)
+    cue.after(related)
+  }
+  for(const mark of all(".scene-copy a.timecode",main)) {
+    const song=byTitle.get(mark.dataset.track)
+    const seek=()=>player.playFrom(song,order,Number(mark.dataset.position))
+    const button=action(mark.textContent,null,"timecode",seek,true)
     button.setAttribute("aria-label",mark.getAttribute("aria-label"))
     button.title=button.getAttribute("aria-label")
     mark.replaceWith(button)
   }
-  const view=one(".guide-view",main)
-  const expand=all(".expand-song",list)
-  view.hidden=false
-  function compact(on) {
-    list.classList.toggle("compact",on)
-    view.textContent=on?"Full guide":"Track list"
-    view.insertAdjacentHTML("afterbegin",icon(on?"grid":"list"))
-    for(const btn of expand) btn.hidden=!on
+  const play=one(".guide-play",main)
+  if(play) {
+    play.hidden=false
+    play.insertAdjacentHTML("afterbegin",icon("play"))
+    play.addEventListener("click",()=>player.playFrom(order[0],order,0))
   }
-  compact(false)
-  view.addEventListener("click",()=>compact(!list.classList.contains("compact")))
-  for(const btn of expand) {
-    btn.addEventListener("click",()=>{
-      const row=btn.closest("article")
-      compact(false)
-      row.scrollIntoView({behavior:"instant"})
-      one("h2 a",row).focus({preventScroll:true})
-    })
+}
+
+function genreDirectory(main) {
+  // Follow links shared before the albums had their own song cards.
+  const params=new URLSearchParams(location.search)
+  const album=record(params.get("album"))
+  const song=tracks.find(t=>t.guide && slug(t.title)===(location.hash.slice(1)||params.get("like")))
+  if(song) return location.replace(song.url)
+  for(const kind of ["genre","mood"]) {
+    const value=params.get(kind)
+    if(!value) continue
+    const known=tracks.some(t=>t.guide && (kind==="genre" ? songGenres(t) :
+      [...t.guide.moods,...t.guide.descriptors]).some(name=>slug(name)===value))
+    if(known) return location.replace(tagPath(kind,value))
   }
-
-  function show(matches) {
-    order=matches.map(item=>item.song)
-    if(guideQueues.get(player.queue)===location.pathname) player.replaceQueue(player.queue,order)
-    guideQueues.set(order,location.pathname)
-    for(const item of rows) item.row.hidden=!matches.includes(item)
-    matches.forEach(({row,song},index)=>{
-      // DOM order, keyboard traversal and player order must always agree.
-      if(list.children[index]!==row) list.insertBefore(row,list.children[index])
-      one(".guide-mp3,[data-toggle]",row).replaceWith(player.playButton(song,order,"round-play"))
-    })
-    play.disabled=!order.length
-    status.textContent=order.length ? order.length+(order.length===1?" song":" songs")+" · "+
-      clock(order.reduce((n,s)=>n+s.duration,0)) : "No matches. Remove a tag or choose All songs."
-    player.sync()
+  if(album) return location.replace(album.tracks[0].page+"#listen")
+  const search=one(".scene-index input",main)
+  const searchKey=word=>slug(word.normalize("NFD").replace(/[\u0300-\u036f]/g,"")).replace(/-/g,"")
+  const entries=all(".scene-index nav a",main).map(link=>[link,searchKey(link.textContent)])
+  const status=one(".scene-index [role=status]",main)
+  function filter() {
+    const query=searchKey(search.value)
+    let count=0
+    for(const [link,terms] of entries) {
+      link.hidden=!terms.includes(query)
+      if(!link.hidden) count++
+    }
+    status.textContent=!query?"":count ? count+(count===1?" genre":" genres") : "No matches. Try a genre, place or decade."
   }
-  play.hidden=false
-  play.insertAdjacentHTML("afterbegin",icon("play"))
-  play.addEventListener("click",()=>{if(order.length) player.playFrom(order[0],order,0)})
-
-  if(filters) {
-    const picker=tagPicker(filters,rows)
-    const choices={}
-    for(const field of all("input[name]",filters)) {
-      if(!choices[field.name]) choices[field.name]=new Map()
-      if(field.value) choices[field.name].set(field.value,field.nextElementSibling.textContent)
-    }
-    const keys=Object.keys(choices)
-    const radios=all("input[type=radio]",filters)
-    const mixes=all(".guide-sets [data-mix]",main)
-    choices.from=choices.album
-    choices.mix=new Map(mixes.map(a=>[a.dataset.mix,a.textContent]))
-    choices.like=new Map(rows.map(item=>[item.row.id,item.song.title]))
-    const empty=guideState(new URLSearchParams(),choices)
-    const chips=one(".guide-chips",main)
-    const context=one(".guide-context",main)
-    const copy=one(".mix-copy",main)
-    const reset=one(".guide-reset",main)
-    const back=one(".guide-back",main)
-    const share=one(".guide-share",main)
-    const options=one(".guide-options",filters)
-    const tagLinks=all("a[data-genre],a[data-mood]",list)
-    let state
-    const read=()=>guideState(new URLSearchParams(location.search),choices)
-    function pathFor(key) {
-      const ids=mixes.find(a=>a.dataset.mix===key)?.dataset.songs.split(" ")
-      return ids?.map(id=>rows.find(item=>item.row.id===id))
-    }
-    function ranking(seed) {
-      return rows.map(item=>[item,similarity(seed.weights,item.weights)])
-        .filter(([,score])=>score>0).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([item])=>item)
-    }
-    function chip(key,value,caption) {
-      const wrap=el("span","guide-chip")
-      const remove=action("Remove "+caption,null,"",()=>{
-        const next=withFilter(state,key,pluralFilters.includes(key)?value:"")
-        change(next,true)
-      })
-      remove.append(caption,el("span",null,"×"))
-      wrap.append(remove)
-      chips.append(wrap)
-    }
-
-    function render(next) {
-      state=next
-      const seed=rows.find(item=>item.row.id===state.like)
-      const mix=mixes.find(a=>a.dataset.mix===state.mix)
-      const pool=seed ? ranking(seed) : pathFor(state.mix)||rows
-      const matches=pool.filter(item=>accepts(item.fields,state))
-      const from=state.album.length===1?state.album[0]:state.from
-      chips.replaceChildren()
-      context.replaceChildren()
-      for(const a of all(".guide-sets a",main)) {
-        const selected=a===mix || !a.dataset.mix && state.voice==="instrumental"
-        if(selected) a.setAttribute("aria-current","true")
-        else a.removeAttribute("aria-current")
-      }
-      if(mix) chip("mix",state.mix,mix.textContent)
-      if(seed) chip("like",state.like,"Like "+seed.song.title)
-      copy.hidden=!mix && !seed
-      copy.textContent=mix?.dataset.copy || (seed ? "The closest matches to "+seed.song.title+" by genre and feel. A red underline marks a shared tag." : "")
-
-      for(const key of keys) {
-        for(const value of [].concat(state[key])) {
-          if(!value) continue
-          const caption=choices[key].get(value)
-          chip(key,value,(key==="exclude"?"Without ":"")+caption)
-        }
-      }
-      for(const radio of radios) {
-        radio.checked=radio.value===state[radio.name]
-        const candidate=withFilter(state,radio.name,radio.value)
-        radio.disabled=!radio.checked && !!radio.value && !pool.some(row=>accepts(row.fields,candidate))
-      }
-      picker.update(state,pool)
-      for(const genre of state.genre) {
-        const name=choices.genre.get(genre).split(" (")[0]
-        context.append(link(name+" history ↗",guidePath+genre+"/","history"))
-      }
-      for(const tag of tagLinks) {
-        const key=tag.dataset.genre?"genre":"mood"
-        const value=tag.dataset[key]
-        const selected=state[key].includes(value)
-        const target=withFilter(state,key,value)
-        if(!target.from && target.album.length<2) target.from=tag.closest(".guide-song").dataset.key.split(":")[0]
-        // A different role on a visible song should still lead somewhere.
-        if(!selected && key==="genre" && target.tier && !pool.some(i=>accepts(i.fields,target))) target.tier=""
-        // A note can mention a sound outside this selection. In that case,
-        // take listeners to the catalog matches and preserve the album link.
-        const outside=!selected && tag.closest(".guide-reading") && !pool.some(i=>accepts(i.fields,target))
-        tag.href=guideAddress(outside ? {...empty,from:target.from,[key]:[value]} : target)
-        if(selected) tag.setAttribute("aria-current","true")
-        else tag.removeAttribute("aria-current")
-        tag.classList.toggle("shared",Boolean(seed?.weights.has(key+":"+value)))
-        tag.title=(selected?"Remove ":outside?"See all songs tagged ":"Filter by ")+tag.textContent
-      }
-      back.hidden=!from
-      if(from) {
-        back.textContent="All on "+albums[from].title
-        back.href=guideAddress({...empty,album:[from]})
-      }
-      share.disabled=!matches.length
-      show(matches)
-    }
-    function change(next,move=false) {
-      const url=guideAddress(next)
-      navigation?.abort()
-      if(url.href!==location.href) {
-        history.replaceState({...history.state,guideY:scrollY},"")
-        history.pushState(null,"",url)
-        loadedPath=url.pathname+url.search
-      }
-      render(next)
-      if(move) {
-        filters.focus({preventScroll:true})
-        filters.scrollIntoView({block:"start",behavior:"instant"})
-      }
-    }
-    restoreGuide=()=>{
-      const next=read()
-      render(next)
-      if(location.hash) fragment()
-      loadedPath=location.pathname+location.search
-      if(Number.isFinite(history.state?.guideY)) window.scrollTo({top:history.state.guideY,behavior:"instant"})
-    }
-    for(const node of [filters,reset,share,one(".guide-sets",main)]) node.hidden=false
-    filters.addEventListener("change",event=>{
-      const {name,value}=event.target
-      if(keys.includes(name)) change(withFilter(state,name,value))
-    })
-    picker.clearWith(key=>change({...state,[key]:[]}))
-    reset.addEventListener("click",()=>{
-      change({...empty,from:state.album.length===1?state.album[0]:state.from},true)
-      picker.open("genre")
-    })
-    main.addEventListener("click",event=>{
-      const a=event.target.closest("a")
-      if(!a || event.defaultPrevented || event.button!==0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
-      if(a.pathname!==guidePath || !a.search || a.hash) return
-      event.preventDefault()
-      const next=guideState(new URL(a.href).searchParams,choices)
-      if(!next.album.length && (state.from || state.album.length===1)) next.from=state.from || state.album[0]
-      change(next,true)
-      picker.open(a.dataset.mood?"mood":"genre")
-    })
-    share.insertAdjacentHTML("afterbegin",icon("link"))
-    share.addEventListener("click",async()=>{
-      const url=guideAddress(state,true).href
-      try {
-        await navigator.clipboard.writeText(url)
-        player.announce("Mix link copied")
-      } catch {
-        const box=el("div","dialog-content")
-        const input=el("input")
-        input.setAttribute("aria-label","Selection link")
-        input.readOnly=true
-        input.value=url
-        box.append(input)
-        openPanel("Copy mix link",box)
-        input.select()
-      }
-    })
-    render(read())
-    picker.open(state.mood.length && !state.genre.length?"mood":"genre")
-    options.open=Boolean(state.match||state.voice||state.tier)
-    if(!location.hash && (state.genre.length||state.mood.length||state.album.length||state.mix||state.like||state.voice||state.exclude.length)) {
-      filters.scrollIntoView({behavior:"instant"})
-    }
-  } else show(rows)
-
-  fragment=()=>{
-    if(filters) {
-      const current=guidePath+(location.hash==="#scenes"?"#scenes":"")
-      for(const a of all(".nav-list a")) {
-        if(a.getAttribute("href")===current) a.setAttribute("aria-current","page")
-        else a.removeAttribute("aria-current")
-      }
-    }
-    const target=document.getElementById(location.hash.slice(1))
-    if(target && main.contains(target)) {
-      if(target.matches(".guide-song")) compact(false)
-      target.scrollIntoView({behavior:"instant"})
-    }
-  }
-  fragment()
+  search.parentElement.hidden=false
+  search.value=history.state?.genreQuery||""
+  search.addEventListener("input",filter)
+  filter()
 }
 
 function radio() {
@@ -931,7 +590,6 @@ function radio() {
 }
 
 function mount() {
-  restoreGuide=null
   const main=one("main")
   changed=()=>{}
   fragment=()=>{}
@@ -939,7 +597,8 @@ function mount() {
   else if (one("[data-catalog-player]")) catalog()
   else if (main.classList.contains("release-page")) releasePage(main)
   else if (main.classList.contains("lyric-page")) sheet(main)
-  else if (main.classList.contains("listening-guide")) listeningGuide(main)
+  else if (main.classList.contains("playlist")) songCards(main)
+  else if (main.classList.contains("genres")) genreDirectory(main)
   else if (main.classList.contains("press")) radio()
   player.sync()
   window.beareabAnalytics?.refresh?.()
@@ -972,10 +631,7 @@ async function visit(url, push) {
     if (!next || !one(".site-header",doc) || !one("script[type=module]",doc)) throw new Error("Not a site page")
     if (request.signal.aborted) return
     if(push) {
-      if(one("main.listening-guide")) {
-        const notes=all(".guide-song:has(details[open])").map(row=>row.id)
-        history.replaceState({...history.state,guideY:scrollY,notes},"")
-      }
+      history.replaceState({...history.state,scrollY,genreQuery:one(".scene-index input")?.value},"")
       history.pushState(null,"",url)
     }
     loadedPath=location.pathname + location.search
@@ -994,12 +650,8 @@ async function visit(url, push) {
     next.tabIndex=-1
     next.focus({preventScroll:true})
     mount()
-    if (!push && next.classList.contains("listening-guide") && Number.isFinite(history.state?.guideY)) {
-      for(const id of history.state.notes||[]) {
-        const details=document.getElementById(id)?.querySelector("details")
-        if(details) details.open=true
-      }
-      window.scrollTo({top:history.state.guideY,behavior:"instant"})
+    if (!push && Number.isFinite(history.state?.scrollY)) {
+      window.scrollTo({top:history.state.scrollY,behavior:"instant"})
     } else if (url.hash && !url.hash.includes("-track-") && !one("[data-catalog-player]")) {
       document.getElementById(url.hash.slice(1))?.scrollIntoView({behavior:"instant"})
     }
@@ -1013,14 +665,6 @@ document.addEventListener("click",event=>{
   const a=event.target.closest("a[href]")
   if (event.defaultPrevented || event.button!==0 || !a || a.target || a.hasAttribute("download") ||
     event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
-  // Jump between the directory and controls without discarding a mix.
-  if(location.pathname===guidePath && location.search && a.closest(".nav-list") && a.pathname===guidePath) {
-    event.preventDefault()
-    const target=a.hash||"#filters"
-    if(location.hash===target) fragment()
-    else location.hash=target
-    return
-  }
   if(!player.active) return
   const url=new URL(a.href)
   if(url.origin!==location.origin || !/^\/(?:[\w-]+\.html|music\/[\w/-]+\/)?$/.test(url.pathname)) return
@@ -1038,6 +682,5 @@ document.addEventListener("click",event=>{
 window.addEventListener("popstate",()=>{
   navigation?.abort()
   if(location.pathname+location.search===loadedPath) return
-  if(restoreGuide && location.pathname===guidePath) restoreGuide()
-  else visit(new URL(location.href),false)
+  visit(new URL(location.href),false)
 })

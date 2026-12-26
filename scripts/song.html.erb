@@ -1,0 +1,32 @@
+        <article class="guide-song" id="<%= anchor %>" data-key="<%= song[:key] %>" aria-labelledby="<%= anchor %>-name">
+          <div class="guide-cover">
+            <img src="<%= song[:cover] %>" alt="" width="480" height="480" loading="<%= !on_album && song == songs.first ? 'eager' : 'lazy' %>">
+            <a class="guide-mp3" href="<%= h(track["source"]) %>">Play MP3</a>
+          </div>
+          <header>
+            <p class="micro"><a class="guide-album" href="<%= release_path(song[:id]) %>"><%= h(song[:album]["title"]) %></a> · <%= format_time(track["duration"]) %></p>
+            <h2 id="<%= anchor %>-name"><a href="<%= song[:path] %>"><%= h(track["title"]) %></a></h2>
+            <div class="guide-foot">
+              <a class="track-download" href="<%= h(track["source"].delete_prefix(SITE_URL)) %>" download aria-label="Download <%= h(track["title"]) %> as an MP3">Download MP3 <span aria-hidden="true">↓</span></a>
+              <% if song[:words] -%>
+              <a class="words-link" href="<%= lyric_page_path(song[:id],track) %>">Lyrics</a>
+              <% end -%>
+              <a href="<%= song[:path] %>" class="guide-permalink" aria-label="Link to <%= h(track['title']) %>">#</a>
+            </div>
+          </header>
+          <div class="guide-reading">
+            <p><%= listening_text(guide["note"], vocabulary, song: track) %></p>
+            <div class="guide-actions">
+              <a class="cue" href="<%= h(track["source"]) %>#t=<%= guide["cue"] %>">Listen from <%= format_time(guide["cue"]) %></a>
+            </div>
+          </div>
+          <div class="guide-terms">
+            <% %w[primary secondary additional].each do |role| -%>
+            <p class="<%= role %>"><span><%= role.capitalize %>:</span> <%= genre_links(guide[role]) %></p>
+            <% end -%>
+            <p class="descriptors"><span>Descriptors:</span> <%= descriptors(guide).map { |d| tag_link(d, "mood") }.join(" · ") %></p>
+          </div>
+          <% [track["credits"], track["lyricsCredit"]].compact.each do |credit| -%>
+          <p class="credit"><%= h(credit) %></p>
+          <% end -%>
+        </article>

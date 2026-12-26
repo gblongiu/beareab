@@ -45,7 +45,7 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/avif" href="/assets/optimized/beareab-psion-700.avif" imagesrcset="/assets/optimized/beareab-psion-480.avif 480w, /assets/optimized/beareab-psion-700.avif 700w" imagesizes="(max-width: 760px) 48vw, 480px" fetchpriority="high">
-  <link rel="stylesheet" href="/style.css?v=20261226-7">
+  <link rel="stylesheet" href="/style.css?v=20261226-8">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -144,7 +144,11 @@
         },
         "genre": [
           "Post-hardcore",
-          "Screamo"
+          "Screamo",
+          "Emo",
+          "Noise rock",
+          "Math rock",
+          "Black metal"
         ],
         "isAccessibleForFree": true,
         "track": [
@@ -184,7 +188,7 @@
               "Experimental rock",
               "Emocore"
             ],
-            "description": "At 0:36 a heavier pulse slips under the guitar. The volume barely moves, yet the same nervous phrasing suddenly feels like it has something to push against.",
+            "description": "There’s a little catch in the guitar phrase that makes it sound like someone reconsidering what they just said. The voice starts out so sure of itself. By the time it gets around to grinding teeth in the middle of the night, you wonder who the argument was with in the first place.",
             "keywords": "Anxious, Reflective, angular, intimate, restless, self-critical, melodic, emotionally vulnerable, contemplative, rhythmically intricate"
           },
           {
@@ -223,7 +227,7 @@
               "Metalcore",
               "Drone"
             ],
-            "description": "For most of the song the pressure comes from one layer rubbing against another. At 3:28 the top suddenly disappears. A low sound stays planted in the center, almost as loud as the commotion it replaces.",
+            "description": "Imagine reaching down to pull a thorn out of somebody’s foot and having them recoil from you. That’s the distance between the voice and the person it’s trying to reach. For all the friction between the layers of noise, the loneliest sound is the low note left humming when the rest falls away.",
             "keywords": "Anxious, Ominous, volatile, layered, confrontational, dissonant, atmospheric, oppressive, expansive, cathartic, increasingly abstract"
           },
           {
@@ -261,8 +265,8 @@
               "Death metal",
               "Experimental metal"
             ],
-            "description": "The bright, scouring sound barely lets up. Underneath it the low end keeps surging in roughly sixteen-second waves. Catch the first two around 0:08 and 0:24.",
-            "keywords": "Frantic, Ominous, abrasive, ritualistic, repetitive, relentless, densely layered, hypnotic, chaotic, esoteric, mechanical, apocalyptic"
+            "description": "That continuous, high, almost blinding texture is the black metal connection. The short, urgent phrases pull the song toward screamo. The words move from computer commands to an invocation. Once the ear finds the cycle under the racket, the commands start to sound like a chant.",
+            "keywords": "Frantic, Ominous, urgent, abrasive, ritualistic, repetitive, relentless, densely layered, hypnotic, chaotic, esoteric, mechanical, apocalyptic"
           }
         ],
         "albumRelease": {
@@ -321,8 +325,7 @@
       <nav id="navigation" aria-label="Primary">
         <ul class="nav-list">
           <li><a href="/music.html" aria-current="page">Music</a></li>
-          <li><a href="/music/genres/">Listening guide</a></li>
-          <li><a href="/music/genres/#scenes">Genres &amp; scenes</a></li>
+          <li><a href="/music/genres/">Genres</a></li>
           <li><a href="/projects.html">Projects</a></li>
           <li><a href="/about.html">About</a></li>
           <li><a href="/connect.html">Connect</a></li>
@@ -334,19 +337,22 @@
   </header>
 
   <main id="main" class="release-page" data-release="psion">
-    <section class="catalog-feature night" aria-label="Release player" data-release-hero>
+    <section class="catalog-feature night" aria-label="Release player" data-release-hero data-tone="psion">
       <div class="shell release-layout">
-        <div class="art-slot"><picture>
+        <div class="art-slot">
+          <span class="disc" aria-hidden="true"><span class="disc-label"><b>beareab</b><small>2025</small></span></span>
+          <picture>
   <source type="image/avif" srcset="/assets/optimized/beareab-psion-480.avif 480w, /assets/optimized/beareab-psion-700.avif 700w" sizes="(max-width: 760px) 48vw, 480px">
   <source type="image/webp" srcset="/assets/optimized/beareab-psion-480.webp 480w, /assets/optimized/beareab-psion-700.webp 700w" sizes="(max-width: 760px) 48vw, 480px">
   <img src="/assets/downloads/beareab-psion.jpg" alt="Thick abstract paint in red, green, blue, black, white, and yellow" width="700" height="700" fetchpriority="high" decoding="async">
-</picture></div>
+</picture>
+        </div>
         <div class="record-info">
           <div class="release-intro">
             <p class="eyebrow">beareab · 23 July 2025</p>
             <h1>Psion</h1>
           </div>
-          <p class="record-text">I wrote these songs between 2020 and 2025. I finished the vocals and drums the week before I put the record out.</p>
+          <p class="record-text">I wrote these songs between 2020 and 2025. I finished the vocals and drums the week before I put the record out.<span class="player-genres"><a data-genre="post-hardcore" href="/music/genres/post-hardcore/">Post-hardcore</a> · <a data-genre="screamo" href="/music/genres/screamo/">Screamo</a> · <a data-genre="emo" href="/music/genres/emo/">Emo</a> · <a data-genre="noise-rock" href="/music/genres/noise-rock/">Noise rock</a> · <a data-genre="math-rock" href="/music/genres/math-rock/">Math rock</a> · <a data-genre="black-metal" href="/music/genres/black-metal/">Black metal</a></span></p>
           <div class="record-links">
             <a href="#listen">Tracks and downloads ↓</a>
             <a href="https://beareab.bandcamp.com/album/psion">Bandcamp ↗</a>
@@ -354,52 +360,12 @@
         </div>
       </div>
     </section>
-    <div class="shell album-body" id="listen">
+    <div class="shell album-body album-tracks" id="listen">
       <div class="album-main" id="psion-download">
         <div class="section-row"><h2>Tracks</h2><span class="meta">3 tracks · 7:50</span></div>
-        <a class="more release-guide" href="/music/genres/?album=psion">Explore this release by genre &amp; mood ↗</a>
-        <div class="music-card-player" data-release-player="psion">
-          <ol class="player-fallback-tracklist" aria-label="Psion track list">
-<li id="psion-track-1">
-  <span class="fallback-track-number">01</span>
-  <strong><a href="#psion-track-1">Projection</a></strong>
-  <a class="fallback-lyrics" href="/music/psion/lyrics/projection/">Lyrics</a>
-  <a class="audio-file" href="https://beareab.com/assets/audio/beareab-psion-01-projection.mp3">MP3</a>
-  <span class="fallback-track-duration">1:38</span>
-  <small class="track-genres"><a data-genre="post-hardcore" href="/music/genres/?genre=post-hardcore&amp;from=psion">Post-hardcore</a> · <a data-genre="emo" href="/music/genres/?genre=emo&amp;from=psion">Emo</a> · <a data-genre="math-rock" href="/music/genres/?genre=math-rock&amp;from=psion">Math rock</a> · <a class="all-tags" href="/music/genres/?from=psion#projection">All tags</a></small>
-</li>
-<li id="psion-track-2">
-  <span class="fallback-track-number">02</span>
-  <strong><a href="#psion-track-2">Shadow</a></strong>
-  <a class="fallback-lyrics" href="/music/psion/lyrics/shadow/">Lyrics</a>
-  <a class="audio-file" href="https://beareab.com/assets/audio/beareab-psion-02-shadow.mp3">MP3</a>
-  <span class="fallback-track-duration">4:12</span>
-  <small class="track-genres"><a data-genre="post-hardcore" href="/music/genres/?genre=post-hardcore&amp;from=psion">Post-hardcore</a> · <a data-genre="screamo" href="/music/genres/?genre=screamo&amp;from=psion">Screamo</a> · <a data-genre="noise-rock" href="/music/genres/?genre=noise-rock&amp;from=psion">Noise rock</a> · <a data-genre="post-rock" href="/music/genres/?genre=post-rock&amp;from=psion">Post-rock</a> · <a class="all-tags" href="/music/genres/?from=psion#shadow">All tags</a></small>
-</li>
-<li id="psion-track-3">
-  <span class="fallback-track-number">03</span>
-  <strong><a href="#psion-track-3">Channel</a></strong>
-  <a class="fallback-lyrics" href="/music/psion/lyrics/channel/">Lyrics</a>
-  <a class="audio-file" href="https://beareab.com/assets/audio/beareab-psion-03-channel.mp3">MP3</a>
-  <span class="fallback-track-duration">2:00</span>
-  <small class="track-genres"><a data-genre="screamo" href="/music/genres/?genre=screamo&amp;from=psion">Screamo</a> · <a data-genre="black-metal" href="/music/genres/?genre=black-metal&amp;from=psion">Black metal</a> · <a data-genre="emoviolence" href="/music/genres/?genre=emoviolence&amp;from=psion">Emoviolence</a> · <a class="all-tags" href="/music/genres/?from=psion#channel">All tags</a></small>
-</li>
-</ol>
-<p class="player-fallback-note">You can listen to individual MP3s or download the whole release.</p>
-        </div>
-
-
-<details class="inline-release-notes">
-  <summary>Release notes</summary>
-  <div class="prose">
-    <p>I wrote one of these songs in 2020 during the pandemic. The other two started out as riffs I wrote in the spring of 2023.</p>
-    <p>I was starting to recognize some of my own behavior in the people I was upset with. It took me a while to realize how much I was contributing to the problems I thought other people were causing me.</p>
-  </div>
-</details>
-      </div>
-      <aside class="album-save">
-        <h2>Free download</h2>
-        <div class="format-options" role="group" aria-label="Psion download formats"><a class="format-option" href="https://github.com/gblongiu/beareab/releases/download/direct-downloads-2026-07-25/beareab-psion-2025-flac.zip" aria-label="Download Psion as a lossless FLAC ZIP, 68 megabytes">
+        <aside class="album-save" id="download">
+  <h2>Free download</h2>
+  <div class="format-options" role="group" aria-label="Psion download formats"><a class="format-option" href="https://github.com/gblongiu/beareab/releases/download/direct-downloads-2026-07-25/beareab-psion-2025-flac.zip" aria-label="Download Psion as a lossless FLAC ZIP, 68 megabytes">
   <span class="format-name">FLAC</span>
   <span class="format-detail">68 MB</span>
 </a>
@@ -411,8 +377,103 @@
   <span class="format-name">MP3 128</span>
   <span class="format-detail">7.7 MB</span>
 </a></div>
-        <p class="checksum-link"><a href="https://github.com/gblongiu/beareab/releases/download/direct-downloads-2026-07-25/SHA256SUMS-all.txt">Verify downloads</a></p>
-      </aside>
+  <p class="checksum-link"><a href="https://github.com/gblongiu/beareab/releases/download/direct-downloads-2026-07-25/SHA256SUMS-all.txt">Verify downloads</a></p>
+</aside>
+        <div class="music-card-player guide-list" data-release-player="psion">
+                  <article class="guide-song" id="psion-track-1" data-key="psion:1" aria-labelledby="psion-track-1-name">
+          <div class="guide-cover">
+            <img src="/assets/optimized/beareab-psion-480.webp" alt="" width="480" height="480" loading="lazy">
+            <a class="guide-mp3" href="https://beareab.com/assets/audio/beareab-psion-01-projection.mp3">Play MP3</a>
+          </div>
+          <header>
+            <p class="micro"><a class="guide-album" href="/music/psion/">Psion</a> · 1:38</p>
+            <h2 id="psion-track-1-name"><a href="/music/psion/#psion-track-1">Projection</a></h2>
+            <div class="guide-foot">
+              <a class="track-download" href="/assets/audio/beareab-psion-01-projection.mp3" download aria-label="Download Projection as an MP3">Download MP3 <span aria-hidden="true">↓</span></a>
+                            <a class="words-link" href="/music/psion/lyrics/projection/">Lyrics</a>
+                            <a href="/music/psion/#psion-track-1" class="guide-permalink" aria-label="Link to Projection">#</a>
+            </div>
+          </header>
+          <div class="guide-reading">
+            <p>There’s a little catch in the guitar phrase that makes it sound like someone reconsidering what they just said. The voice starts out so sure of itself. By the time it gets around to grinding teeth in the middle of the night, you wonder who the argument was with in the first place.</p>
+            <div class="guide-actions">
+              <a class="cue" href="https://beareab.com/assets/audio/beareab-psion-01-projection.mp3#t=32">Listen from 0:32</a>
+            </div>
+          </div>
+          <div class="guide-terms">
+                        <p class="primary"><span>Primary:</span> <a data-genre="post-hardcore" href="/music/genres/post-hardcore/">Post-hardcore</a></p>
+                        <p class="secondary"><span>Secondary:</span> <a data-genre="emo" href="/music/genres/emo/">Emo</a> · <a data-genre="math-rock" href="/music/genres/math-rock/">Math rock</a></p>
+                        <p class="additional"><span>Additional:</span> <a data-genre="melodic-hardcore" href="/music/genres/melodic-hardcore/">Melodic hardcore</a> · <a data-genre="midwest-emo" href="/music/genres/midwest-emo/">Midwest emo</a> · <a data-genre="experimental-rock" href="/music/genres/experimental-rock/">Experimental rock</a> · <a data-genre="emocore" href="/music/genres/emocore/">Emocore</a></p>
+                        <p class="descriptors"><span>Descriptors:</span> <a data-mood="anxious" href="/music/moods/anxious/">anxious</a> · <a data-mood="reflective" href="/music/moods/reflective/">reflective</a> · <a data-mood="angular" href="/music/moods/angular/">angular</a> · <a data-mood="intimate" href="/music/moods/intimate/">intimate</a> · <a data-mood="restless" href="/music/moods/restless/">restless</a> · <a data-mood="self-critical" href="/music/moods/self-critical/">self-critical</a> · <a data-mood="melodic" href="/music/moods/melodic/">melodic</a> · <a data-mood="emotionally-vulnerable" href="/music/moods/emotionally-vulnerable/">emotionally vulnerable</a> · <a data-mood="contemplative" href="/music/moods/contemplative/">contemplative</a> · <a data-mood="rhythmically-intricate" href="/music/moods/rhythmically-intricate/">rhythmically intricate</a></p>
+          </div>
+                  </article>
+        <article class="guide-song" id="psion-track-2" data-key="psion:2" aria-labelledby="psion-track-2-name">
+          <div class="guide-cover">
+            <img src="/assets/optimized/beareab-psion-480.webp" alt="" width="480" height="480" loading="lazy">
+            <a class="guide-mp3" href="https://beareab.com/assets/audio/beareab-psion-02-shadow.mp3">Play MP3</a>
+          </div>
+          <header>
+            <p class="micro"><a class="guide-album" href="/music/psion/">Psion</a> · 4:12</p>
+            <h2 id="psion-track-2-name"><a href="/music/psion/#psion-track-2">Shadow</a></h2>
+            <div class="guide-foot">
+              <a class="track-download" href="/assets/audio/beareab-psion-02-shadow.mp3" download aria-label="Download Shadow as an MP3">Download MP3 <span aria-hidden="true">↓</span></a>
+                            <a class="words-link" href="/music/psion/lyrics/shadow/">Lyrics</a>
+                            <a href="/music/psion/#psion-track-2" class="guide-permalink" aria-label="Link to Shadow">#</a>
+            </div>
+          </header>
+          <div class="guide-reading">
+            <p>Imagine reaching down to pull a thorn out of somebody’s foot and having them recoil from you. That’s the distance between the voice and the person it’s trying to reach. For all the friction between the layers of noise, the loneliest sound is the low note left humming when the rest falls away.</p>
+            <div class="guide-actions">
+              <a class="cue" href="https://beareab.com/assets/audio/beareab-psion-02-shadow.mp3#t=205">Listen from 3:25</a>
+            </div>
+          </div>
+          <div class="guide-terms">
+                        <p class="primary"><span>Primary:</span> <a data-genre="post-hardcore" href="/music/genres/post-hardcore/">Post-hardcore</a> · <a data-genre="screamo" href="/music/genres/screamo/">Screamo</a></p>
+                        <p class="secondary"><span>Secondary:</span> <a data-genre="noise-rock" href="/music/genres/noise-rock/">Noise rock</a> · <a data-genre="post-rock" href="/music/genres/post-rock/">Post-rock</a></p>
+                        <p class="additional"><span>Additional:</span> <a data-genre="post-metal" href="/music/genres/post-metal/">Post-metal</a> · <a data-genre="metalcore" href="/music/genres/metalcore/">Metalcore</a> · <a data-genre="drone" href="/music/genres/drone/">Drone</a></p>
+                        <p class="descriptors"><span>Descriptors:</span> <a data-mood="anxious" href="/music/moods/anxious/">anxious</a> · <a data-mood="ominous" href="/music/moods/ominous/">ominous</a> · <a data-mood="volatile" href="/music/moods/volatile/">volatile</a> · <a data-mood="layered" href="/music/moods/layered/">layered</a> · <a data-mood="confrontational" href="/music/moods/confrontational/">confrontational</a> · <a data-mood="dissonant" href="/music/moods/dissonant/">dissonant</a> · <a data-mood="atmospheric" href="/music/moods/atmospheric/">atmospheric</a> · <a data-mood="oppressive" href="/music/moods/oppressive/">oppressive</a> · <a data-mood="expansive" href="/music/moods/expansive/">expansive</a> · <a data-mood="cathartic" href="/music/moods/cathartic/">cathartic</a> · <a data-mood="increasingly-abstract" href="/music/moods/increasingly-abstract/">increasingly abstract</a></p>
+          </div>
+                  </article>
+        <article class="guide-song" id="psion-track-3" data-key="psion:3" aria-labelledby="psion-track-3-name">
+          <div class="guide-cover">
+            <img src="/assets/optimized/beareab-psion-480.webp" alt="" width="480" height="480" loading="lazy">
+            <a class="guide-mp3" href="https://beareab.com/assets/audio/beareab-psion-03-channel.mp3">Play MP3</a>
+          </div>
+          <header>
+            <p class="micro"><a class="guide-album" href="/music/psion/">Psion</a> · 2:00</p>
+            <h2 id="psion-track-3-name"><a href="/music/psion/#psion-track-3">Channel</a></h2>
+            <div class="guide-foot">
+              <a class="track-download" href="/assets/audio/beareab-psion-03-channel.mp3" download aria-label="Download Channel as an MP3">Download MP3 <span aria-hidden="true">↓</span></a>
+                            <a class="words-link" href="/music/psion/lyrics/channel/">Lyrics</a>
+                            <a href="/music/psion/#psion-track-3" class="guide-permalink" aria-label="Link to Channel">#</a>
+            </div>
+          </header>
+          <div class="guide-reading">
+            <p>That continuous, high, almost blinding texture is the <a data-genre="black-metal" href="/music/genres/black-metal/">black metal</a> connection. The short, <a data-mood="urgent" href="/music/moods/urgent/">urgent</a> phrases pull the song toward <a data-genre="screamo" href="/music/genres/screamo/">screamo</a>. The words move from computer commands to an invocation. Once the ear finds the cycle under the racket, the commands start to sound like a chant.</p>
+            <div class="guide-actions">
+              <a class="cue" href="https://beareab.com/assets/audio/beareab-psion-03-channel.mp3#t=6">Listen from 0:06</a>
+            </div>
+          </div>
+          <div class="guide-terms">
+                        <p class="primary"><span>Primary:</span> <a data-genre="screamo" href="/music/genres/screamo/">Screamo</a></p>
+                        <p class="secondary"><span>Secondary:</span> <a data-genre="black-metal" href="/music/genres/black-metal/">Black metal</a> · <a data-genre="emoviolence" href="/music/genres/emoviolence/">Emoviolence</a></p>
+                        <p class="additional"><span>Additional:</span> <a data-genre="blackened-screamo" href="/music/genres/blackened-screamo/">Blackened screamo</a> · <a data-genre="death-metal" href="/music/genres/death-metal/">Death metal</a> · <a data-genre="experimental-metal" href="/music/genres/experimental-metal/">Experimental metal</a></p>
+                        <p class="descriptors"><span>Descriptors:</span> <a data-mood="frantic" href="/music/moods/frantic/">frantic</a> · <a data-mood="ominous" href="/music/moods/ominous/">ominous</a> · <a data-mood="urgent" href="/music/moods/urgent/">urgent</a> · <a data-mood="abrasive" href="/music/moods/abrasive/">abrasive</a> · <a data-mood="ritualistic" href="/music/moods/ritualistic/">ritualistic</a> · <a data-mood="repetitive" href="/music/moods/repetitive/">repetitive</a> · <a data-mood="relentless" href="/music/moods/relentless/">relentless</a> · <a data-mood="densely-layered" href="/music/moods/densely-layered/">densely layered</a> · <a data-mood="hypnotic" href="/music/moods/hypnotic/">hypnotic</a> · <a data-mood="chaotic" href="/music/moods/chaotic/">chaotic</a> · <a data-mood="esoteric" href="/music/moods/esoteric/">esoteric</a> · <a data-mood="mechanical" href="/music/moods/mechanical/">mechanical</a> · <a data-mood="apocalyptic" href="/music/moods/apocalyptic/">apocalyptic</a></p>
+          </div>
+                  </article>
+
+        </div>
+
+
+<details class="inline-release-notes">
+  <summary>Release notes</summary>
+  <div class="prose">
+    <p>I wrote one of these songs in 2020 during the pandemic. The other two started out as riffs I wrote in the spring of 2023.</p>
+    <p>I was starting to recognize some of my own behavior in the people I was upset with. It took me a while to realize how much I was contributing to the problems I thought other people were causing me.</p>
+  </div>
+</details>
+      </div>
+
     </div>
     <nav class="neighbors shell" aria-label="More music"><a href="/music/spectacle/">
   <strong>Spectacle</strong>
@@ -447,6 +508,6 @@
     </div>
   </footer>
   <script src="/analytics.js?v=20261226-4" defer></script>
-  <script src="/music.js?v=20261226-7" type="module"></script>
+  <script src="/music.js?v=20261226-8" type="module"></script>
 </body>
 </html>

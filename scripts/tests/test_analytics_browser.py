@@ -140,156 +140,176 @@ class AnalyticsBrowserTests(unittest.TestCase):
         ])
 
     def test_same_song_timecodes_share_one_listen(self):
-        p = self.open("/music/genres/mathcore/")
-        first, second = p.locator("#temptation .guide-reading > p .timecode").all()
+        p = self.open("/music/genres/electronic/")
+        first, second = p.locator(".scene-copy .timecode").all()
         first.click()
         t = p.evaluate("document.querySelector('audio').currentTime")
         second.click()
         self.assertGreater(p.evaluate("document.querySelector('audio').currentTime"), t)
         self.assertEqual(p.evaluate("commands('event').map(e=>e[0])"), ["audio_start"])
+        self.assertEqual(self.playback_starts(p), [["Temptation", "manual"]])
         self.assertFalse(p.evaluate("document.querySelector('audio').paused"))
 
-    def test_guide_cues_filter_queue_and_back(self):
-        p = self.open("/music/genres/")
-        p.locator("#spectacle button.cue").click()
-        self.assertGreater(p.evaluate("document.querySelector('audio').currentTime"), 0)
-        p.locator("#tag-search").fill("mathcore")
-        p.locator("input[name=genre][value=mathcore]").check()
-        self.assertEqual(p.locator(".guide-song:visible").count(), 3)
-        p.evaluate("hear([85,100]); end()")
-        p.locator(".guide-chip button").click()
-        p.locator("#tag-search").fill("trip hop")
-        p.locator("input[name=genre][value=trip-hop]").check()
-        p.evaluate("hear([0,100]); end()")
-        starts = p.evaluate("""commands('event').filter(([n]) => n==='audio_start')
-            .map(([,p]) => [p.track_title,p.playback_origin])""")
-        self.assertEqual(starts, [
-            ["Spectacle", "manual"], ["Limit", "autoplay"], ["Prudent", "autoplay"]
-        ])
-        p.locator(".guide-reset").click()
-        p.locator("#cope summary").click()
-        p.locator("#cope .primary a").first.click()
-        self.assertIn("genre=hardcore-punk", p.url)
-        p.go_back()
-        p.wait_for_selector("#cope details[open]")
-        p.locator(".scene-index a[href='/music/genres/hardcore-punk/']").click()
-        p.wait_for_selector(".scene-heading")
-        p.go_back()
-        p.wait_for_selector("#cope details[open]")
-        self.assertGreater(p.evaluate("scrollY"), 1000)
-        self.assertFalse(p.evaluate("document.querySelector('audio').paused"))
+    def assert_no_guide_filters(self, page):
+        self.assertEqual(page.locator(
+            "main .guide-filters, main .guide-options, main #tag-search, "
+            "main input[type=checkbox], main .guide-reset, main .guide-like, "
+            "main a[href*='/music/genres/?']"
+        ).count(), 0)
 
-    def test_guide_exclusion_tier_album_and_history(self):
-        p = self.open("/music/genres/?genre=screamo&exclude=post-rock&from=solace")
-        ids = lambda: p.locator(".guide-song:visible").evaluate_all("rows => rows.map(row => row.id)")
-        self.assertEqual(ids(), ["spectacle", "channel", "problems", "dialect", "cottage", "desolate", "orwell"])
-        p.locator(".guide-options summary").click()
-        p.locator("input[name=tier][value=primary]").check()
-        self.assertEqual(ids(), ["channel", "dialect", "cottage"])
-        p.locator("#cottage .guide-terms [data-mood=ominous]").click()
-        self.assertEqual(ids(), ["channel", "cottage"])
-        p.go_back()
-        self.assertEqual(ids(), ["channel", "dialect", "cottage"])
-        p.locator(".guide-back").click()
-        self.assertEqual(len(ids()), 13)
-        self.assertEqual(ids()[0], "limit")
-        p.locator(".guide-reset").click()
-        self.assertEqual(len(ids()), 19)
-        self.assertEqual(p.locator(".guide-chip").count(), 0)
+    def playback_starts(self, page):
+        return page.evaluate("""commands('event').filter(([name]) => name === 'audio_start')
+            .map(([,p]) => [p.track_title, p.playback_origin])""")
 
-    def test_guide_search_multi_release_and_exclusions(self):
-        p = self.open("/music/genres/")
-        p.locator("button[data-group=album]").click()
-        p.locator("input[name=album][value=solace]").check()
-        p.locator("input[name=album][value=psion]").check()
-        self.assertEqual(p.locator(".guide-song:visible").count(), 16)
-        self.assertFalse(p.locator(".guide-back").is_visible())
-        p.reload()
-        p.wait_for_selector(".guide-filters")
-        self.assertEqual(p.locator("input[name=album]:checked").count(), 2)
-        p.locator("#tag-search").fill("skramz")
-        p.locator("input[name=genre][value=screamo]").check()
-        p.locator("button[data-group=exclude]").click()
-        p.locator("#tag-search").fill("postrock")
-        p.locator("input[name=exclude][value=post-rock]").check()
-        p.locator("button[data-group=album]").click()
-        p.locator(".clear-group").click()
-        self.assertEqual(p.locator(".guide-song:visible").count(), 7)
-        self.assertEqual(p.locator("input[name=album]:checked").count(), 0)
-        p.go_back()
-        self.assertEqual(p.locator("input[name=album]:checked").count(), 2)
-        self.assertTrue(p.locator("input[name=exclude][value=post-rock]").is_checked())
+    def test_psion_release_genres_and_disc_survive_track_change(self):
+        p = self.open("/music/psion/")
+        p.emulate_media(reduced_motion="reduce")
+        hero = p.locator("[data-release-hero]")
+        genres = ["Post-hardcore", "Screamo", "Emo", "Noise rock", "Math rock", "Black metal"]
+        for title in ("Projection", "Channel"):
+            if title == "Channel":
+                p.locator("article.guide-song button[data-toggle='psion:3']").click()
+            self.assertEqual(hero.locator(".playing-title strong").inner_text(), title)
+            self.assertEqual(hero.locator(".disc").is_visible(), title == "Channel")
+            links = hero.locator(".player-genres a")
+            self.assertEqual(links.all_text_contents(), genres)
+            self.assertEqual(links.evaluate_all("links => links.map(a => a.pathname)"), [
+                f"/music/genres/{genre.lower().replace(' ', '-')}/" for genre in genres
+            ])
+        p.evaluate("tap('main [data-toggle=\"psion:3\"]')")
+        self.assertTrue(hero.locator(".disc").is_visible())
+        p.evaluate("tap('main [data-toggle=\"psion:3\"]'); end()")
+        self.assertFalse(hero.locator(".disc").is_visible())
 
-    def test_guide_directory_keeps_playing_mix_and_search(self):
+    def test_home_instrumental_buttons_and_five_song_queue(self):
         p = self.open("/")
-        p.locator(".discover-links a[href='/music/genres/']").click()
-        p.wait_for_selector(".guide-filters")
-        p.locator("input[name=genre][value=screamo]").check()
+        section = p.locator("section#instrumentals")
+        p.evaluate("document.fonts.ready")
+        for width in (1440, 1101, 761, 390, 320):
+            with self.subTest(width=width):
+                p.set_viewport_size({"width": width, "height": 800})
+                self.assertTrue(section.evaluate("""section => {
+                    const title = section.querySelector("h3 a")
+                    const bounds = title.getBoundingClientRect()
+                    const list = section.querySelector("ol").getBoundingClientRect()
+                    const end = bounds.bottom < list.top ? list.right : list.left
+                    return title.getClientRects().length === 1 && bounds.right <= end
+                }"""))
+        buttons = section.locator("button[data-toggle]")
+        self.assertEqual(buttons.evaluate_all("items => items.map(b => b.dataset.toggle)"),
+                         [f"solace:{i}" for i in range(6, 11)])
+        titles = ["Figment", "Obstruct", "Prudent", "Mistake", "Hubris"]
+        for button in buttons.all():
+            button.click()
+        manual = [[title, "manual"] for title in titles]
+        self.assertEqual(self.playback_starts(p), manual)
+        section.locator("button[data-play-instrumentals]").click()
+        # End the final track too, so an accidental advance to Desolate fails.
+        p.evaluate("for (let i = 0; i < 5; i++) { hear([0,100]); end() }")
+        self.assertEqual(self.playback_starts(p), manual + [
+            [title, "manual" if i == 0 else "autoplay"] for i, title in enumerate(titles)
+        ])
+
+    def assert_song_descriptions(self, page):
+        cards = page.locator("article.guide-song")
+        self.assertGreater(cards.count(), 0)
+        self.assertEqual(cards.locator(".timecode, .guide-reading details").count(), 0)
+        for card in cards.all():
+            copy = card.locator(".guide-reading > p")
+            self.assertEqual(copy.count(), 1)
+            description = copy.inner_text().strip()
+            self.assertTrue(description)
+            self.assertNotRegex(description, r"\b\d+:\d{2}\b")
+            self.assertTrue(card.locator("button.cue").is_visible())
+
+    def test_album_cue_and_queue(self):
+        p = self.open("/music/psion/")
+        self.assert_no_guide_filters(p)
+        self.assert_song_descriptions(p)
+        self.assertEqual(p.locator("article.guide-song").evaluate_all(
+            "cards => cards.map(card => card.dataset.key)"
+        ), ["psion:1", "psion:2", "psion:3"])
+        projection = p.locator("article.guide-song[data-key='psion:1']")
+        self.assertEqual(projection.get_attribute("id"), "psion-track-1")
+        self.assertTrue(projection.locator(".track-download").is_visible())
+        projection.locator("button.cue").click()
+        self.assertGreater(p.evaluate("document.querySelector('audio').currentTime"), 0)
+        p.evaluate("hear([32,100]); end(); hear([0,100]); end(); hear([0,100]); end()")
+        self.assertEqual(self.playback_starts(p), [
+            ["Projection", "manual"], ["Shadow", "autoplay"], ["Channel", "autoplay"]
+        ])
+
+    def test_album_to_genre_playlist_and_back(self):
+        p = self.open("/music/psion/")
+        channel = p.locator("article.guide-song[data-key='psion:3']")
+        channel.locator(".guide-terms .primary a[href='/music/genres/screamo/']").click()
+        p.wait_for_url("**/music/genres/screamo/")
+        p.wait_for_selector("button.guide-play")
+        self.assert_no_guide_filters(p)
+        self.assert_song_descriptions(p)
+        self.assertEqual(p.locator(".guide-list article.guide-song").evaluate_all(
+            "cards => cards.map(card => card.id)"
+        ), ["spectacle", "shadow", "channel", "love", "problems", "dialect",
+            "cottage", "desolate", "orwell"])
         p.locator(".guide-play").click()
-        p.locator(".menu-toggle").click()
-        p.locator(".nav-list a[href$='#scenes']").click()
-        p.wait_for_url("**/?genre=screamo#scenes")
-        p.locator(".scene-index input").fill("postrock")
-        p.locator(".scene-index .history[href$='/post-rock/']").click()
-        p.wait_for_selector(".scene-heading")
+        p.locator("#channel a[href^='/music/psion/']").first.click()
+        p.wait_for_selector("main.release-page article.guide-song[data-key='psion:3']")
+        self.assertEqual(urlsplit(p.url).path, "/music/psion/")
+        self.assertFalse(p.evaluate("document.querySelector('audio').paused"))
+        # Opening an album cannot replace the playlist that started playback.
+        p.evaluate("hear([0,100]); end()")
+        self.assertEqual(self.playback_starts(p), [
+            ["Spectacle", "manual"], ["Shadow", "autoplay"]
+        ])
         p.go_back()
-        p.wait_for_selector(".guide-filters")
-        self.assertEqual(p.locator(".scene-index input").input_value(), "postrock")
-        self.assertTrue(p.locator("input[name=genre][value=screamo]").is_checked())
+        p.wait_for_selector(".guide-list #shadow")
+        p.go_forward()
+        channel.locator("button.cue").wait_for()
         self.assertFalse(p.evaluate("document.querySelector('audio').paused"))
 
-    def test_guide_acoustic_tags_on_prudent(self):
-        p = self.open("/music/genres/")
+    def test_solace_genre_roles_and_descriptor_links(self):
+        p = self.open("/music/solace/")
+        prudent = p.locator("article.guide-song[data-key='solace:8'] .guide-terms")
+        desolate = p.locator("article.guide-song[data-key='solace:11'] .guide-terms")
+        for card, role, genre in [
+            (prudent, "primary", "post-rock"), (prudent, "secondary", "trip-hop"),
+            (desolate, "primary", "emo"), (desolate, "secondary", "screamo"),
+            (desolate, "additional", "lo-fi-indie")
+        ]:
+            self.assertEqual(card.locator(f".{role} a[href='/music/genres/{genre}/']").count(), 1)
         for tag in ("acoustic-rock", "folk-rock", "folk-punk"):
-            self.assertEqual(p.locator(f"#prudent .additional [data-genre={tag}]").count(), 1)
-            self.assertEqual(p.locator(f"#desolate [data-genre={tag}]").count(), 0)
-        self.assertEqual(p.locator("#prudent .descriptors [data-mood=acoustic]").count(), 1)
-        self.assertEqual(p.locator("#desolate [data-mood=acoustic]").count(), 0)
+            link = f"a[href='/music/genres/{tag}/']"
+            self.assertEqual(prudent.locator(".additional " + link).count(), 1)
+            self.assertEqual(desolate.locator(link).count(), 0)
+        self.assertEqual(prudent.locator(".descriptors a[href='/music/moods/acoustic/']").count(), 1)
+        self.assertEqual(desolate.locator("a[href='/music/moods/acoustic/']").count(), 0)
 
-    def test_guide_mix_order_and_recommendations(self):
-        p = self.open("/music/genres/?mix=switchbacks")
-        ids = lambda: p.locator(".guide-song:visible").evaluate_all("rows => rows.map(row => row.id)")
-        self.assertEqual(ids(), ["projection", "problems", "figment", "spectacle", "prudent", "love"])
-        p.locator(".guide-view").click()
-        self.assertTrue(p.locator("#figment .expand-song").is_visible())
+    def test_descriptor_link_opens_playable_playlist(self):
+        p = self.open("/music/solace/")
+        desolate = p.locator("article.guide-song[data-key='solace:11']")
+        desolate.locator(".guide-terms .descriptors a[href='/music/moods/anxious/']").click()
+        p.wait_for_url("**/music/moods/anxious/")
+        p.wait_for_selector("button.guide-play")
+        self.assert_no_guide_filters(p)
+        self.assert_song_descriptions(p)
+        self.assertEqual(p.locator(".guide-list article.guide-song").evaluate_all(
+            "cards => cards.map(card => card.id)"
+        ), ["projection", "shadow", "love", "dialect", "desolate", "orwell"])
         p.locator(".guide-play").click()
-        p.evaluate("hear([0,100]); end()")
-        titles = p.evaluate("commands('event').filter(([n])=>n==='audio_start').map(([,p])=>p.track_title)")
-        self.assertEqual(titles, ["Projection", "Problems"])
-        p.locator("#figment .expand-song").click()
-        p.locator("#figment .guide-like").click()
-        self.assertEqual(ids()[0], "figment")
-        self.assertEqual(len(ids()), 6)
-        self.assertGreater(p.locator(".guide-song:visible .shared").count(), 1)
-        mix = ids()
-        p.reload()
-        p.wait_for_selector(".guide-filters")
-        self.assertEqual(ids(), mix)
-        self.assertTrue(p.evaluate("document.querySelector('audio').paused"))
+        p.evaluate("hear([0,100]); end(); hear([0,100]); end()")
+        self.assertEqual(self.playback_starts(p), [
+            ["Projection", "manual"], ["Shadow", "autoplay"], ["Love", "autoplay"]
+        ])
 
-    def test_guide_queue_still_follows_filters_after_visiting_history(self):
-        p = self.open("/music/genres/?genre=screamo")
-        p.locator(".guide-play").click()
-        p.locator(".guide-context .history").click()
+    def test_genre_directory_links_directly_to_playlists(self):
+        p = self.open("/music/genres/")
+        self.assert_no_guide_filters(p)
+        self.assertEqual(p.locator("main .guide-song").count(), 0)
+        p.locator(".scene-index a[href='/music/genres/screamo/']").click()
+        p.wait_for_url("**/music/genres/screamo/")
         p.wait_for_selector(".scene-heading")
-        p.go_back()
-        p.wait_for_selector(".guide-filters")
-        p.locator("button[data-group=album]").click()
-        p.locator("input[name=album][value=solace]").check()
-        expected = p.locator(".guide-song:visible h2 a").first.inner_text()
-        p.evaluate("hear([0,100]); end()")
-        titles = p.evaluate("commands('event').filter(([n])=>n==='audio_start').map(([,p])=>p.track_title)")
-        self.assertEqual(titles, ["Spectacle", expected])
-
-    def test_inline_genre_keeps_the_mix_and_album_context(self):
-        p = self.open("/music/genres/?mix=switchbacks")
-        p.locator("#spectacle summary").click()
-        p.locator("#spectacle .guide-reading [data-genre=mathcore]").first.click()
-        self.assertIn("mix=switchbacks", p.url)
-        self.assertIn("genre=mathcore", p.url)
-        self.assertEqual(p.locator(".guide-song:visible").count(), 1)
-        self.assertTrue(p.locator("#spectacle").is_visible())
-        self.assertEqual(p.locator(".guide-back").inner_text(), "All on Spectacle")
+        p.wait_for_selector(".guide-play")
+        self.assertTrue(p.locator(".guide-list #desolate").is_visible())
 
     def test_scene_cues_follow_the_song_named_in_the_history(self):
         p = self.open("/music/genres/death-metal/")

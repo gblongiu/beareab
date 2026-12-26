@@ -1376,6 +1376,26 @@ class SiteValidator:
                     )
                     if target and tag in {"a", "area"}:
                         self.inbound_links[target[0]].add(page_path)
+                        if target[0] == "music/genres/index.html" and urlsplit(value).query:
+                            self.error(
+                                "MUSIC_RETIRED_FILTER",
+                                page_path,
+                                f"replace the old filter URL with a direct playlist link: {value}",
+                                element.line,
+                            )
+                    if tag == "a":
+                        for kind in ("genre", "mood"):
+                            slug = element.attrs.get(f"data-{kind}")
+                            if slug is None:
+                                continue
+                            expected = f"/music/{kind}s/{slug}/"
+                            if value != expected:
+                                self.error(
+                                    "MUSIC_TAG_LINK",
+                                    page_path,
+                                    f"data-{kind}={slug!r} must link directly to {expected}",
+                                    element.line,
+                                )
 
                 if "srcset" in element.attrs:
                     # Candidate existence and dimensions are checked with images.

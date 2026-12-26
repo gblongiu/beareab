@@ -239,7 +239,7 @@ def release_schema(release_id, release, release_meta, lyric_catalog, lyrics_mode
       "height" => 700
     },
     "byArtist" => album_artist_schema(release_id, release.fetch("artist")),
-    "genre" => tracks.first["guide"] ? tracks.flat_map { |track| track["guide"]["primary"] }.uniq : artist_genres(release.fetch("artist")),
+    "genre" => release["genres"] || artist_genres(release.fetch("artist")),
     "isAccessibleForFree" => true,
     "track" => tracks.map do |track|
       recording_schema(release_id, release, track, lyric_catalog, lyrics_mode: lyrics_mode)
@@ -317,7 +317,7 @@ def render_fallback(release_id, release, lyric_catalog, on_release_page:)
     lines << %(  <a class="audio-file" href="#{h(track.fetch("source"))}">MP3</a>)
     lines << %(  <span class="fallback-track-duration">#{format_time(track.fetch("duration"))}</span>)
     if track["guide"]
-      lines << %(  <small class="track-genres">#{short_tags(track, release_id)}</small>)
+      lines << %(  <small class="track-genres">#{short_tags(track)}</small>)
     end
     lines << %(  <small>#{h(track.fetch("credits"))}</small>) if track["credits"]
     lines << "</li>"
@@ -636,8 +636,7 @@ def render_lyric_page(release_id, release, release_meta, track, lyric_catalog, c
           <nav id="navigation" aria-label="Primary">
             <ul class="nav-list">
               <li><a href="/music.html" aria-current="page">Music</a></li>
-              <li><a href="/music/genres/">Listening guide</a></li>
-              <li><a href="/music/genres/#scenes">Genres &amp; scenes</a></li>
+              <li><a href="/music/genres/">Genres</a></li>
               <li><a href="/projects.html">Projects</a></li>
               <li><a href="/about.html">About</a></li>
               <li><a href="/connect.html">Connect</a></li>
@@ -662,7 +661,7 @@ def render_lyric_page(release_id, release, release_meta, track, lyric_catalog, c
             <article id="lyrics" class="song-lyrics">
               <p class="eyebrow">#{h(artist)} · #{h(release_title)} · #{format_time(track.fetch("duration"))}</p>
               <h1>#{h(track_title)}</h1>
-              #{track["guide"] ? %(<div class="song-guide-link">#{short_tags(track, release_id)}</div>) : ""}
+              #{track["guide"] ? %(<div class="song-guide-link">#{short_tags(track)}</div>) : ""}
               #{render_full_lyrics(lyric_text)}
               #{credit_lines.join("\n")}
             </article>
@@ -802,7 +801,7 @@ def render_related_links(release_id, release, catalog)
   links.join("\n")
 end
 
-def render_release_page(release_id, release, release_meta, lyric_catalog, catalog, asset_versions)
+def render_release_page(release_id, release, release_meta, lyric_catalog, catalog, asset_versions, cards)
   artist = release.fetch("artist")
   title = release.fetch("title")
   tracks = release.fetch("tracks")
@@ -839,6 +838,13 @@ def render_release_page(release_id, release, release_meta, lyric_catalog, catalo
   else
     ""
   end
+  save = <<~HTML.rstrip
+          <aside class="album-save" id="download">
+            <h2>Free download</h2>
+            <div class="format-options" role="group" aria-label="#{h(title)} download formats">#{format_options(release, release_meta)}</div>
+            <p class="checksum-link"><a href="https://github.com/gblongiu/beareab/releases/download/direct-downloads-2026-07-25/SHA256SUMS-all.txt">Verify downloads</a></p>
+          </aside>
+  HTML
   notes = release_notes(release_meta)
   notes = "\n#{notes}" unless notes.empty?
   artwork_sizes = "(max-width: 760px) 48vw, 480px"
@@ -899,8 +905,7 @@ def render_release_page(release_id, release, release_meta, lyric_catalog, catalo
           <nav id="navigation" aria-label="Primary">
             <ul class="nav-list">
               <li><a href="/music.html" aria-current="page">Music</a></li>
-              <li><a href="/music/genres/">Listening guide</a></li>
-              <li><a href="/music/genres/#scenes">Genres &amp; scenes</a></li>
+              <li><a href="/music/genres/">Genres</a></li>
               <li><a href="/projects.html">Projects</a></li>
               <li><a href="/about.html">About</a></li>
               <li><a href="/connect.html">Connect</a></li>
@@ -912,15 +917,18 @@ def render_release_page(release_id, release, release_meta, lyric_catalog, catalo
       </header>
 
       <main id="main" class="release-page" data-release="#{release_id}">
-        <section class="catalog-feature night" aria-label="Release player" data-release-hero>
+        <section class="catalog-feature night" aria-label="Release player" data-release-hero data-tone="#{release_id}">
           <div class="shell release-layout">
-            <div class="art-slot">#{render_artwork_picture(release_meta, loading: nil, fetchpriority: "high", sizes: artwork_sizes)}</div>
+            <div class="art-slot">
+              <span class="disc" aria-hidden="true"><span class="disc-label"><b>#{h(artist)}</b><small>#{h(release_meta["date"][0,4])}</small></span></span>
+              #{render_artwork_picture(release_meta, loading: nil, fetchpriority: "high", sizes: artwork_sizes)}
+            </div>
             <div class="record-info">
               <div class="release-intro">
                 <p class="eyebrow">#{h(artist)} · #{format_date(release_meta.fetch("date"))}</p>
                 <h1#{title.size > 9 ? ' class="long-title"' : ''}>#{h(title)}</h1>
               </div>
-              <p class="record-text">#{project_description(release_meta.fetch("description"))}</p>
+              <p class="record-text">#{project_description(release_meta.fetch("description"))}#{release_tags(release)}</p>
               <div class="record-links">
                 <a href="#listen">Tracks and downloads ↓</a>
                 <a href="#{h(release_meta.fetch("bandcamp"))}">Bandcamp ↗</a>
@@ -928,21 +936,17 @@ def render_release_page(release_id, release, release_meta, lyric_catalog, catalo
             </div>
           </div>
         </section>
-        <div class="shell album-body" id="listen">
+        <div class="shell album-body#{cards ? " album-tracks" : ""}" id="listen">
           <div class="album-main" id="#{release_id}-download">
             <div class="section-row"><h2>Tracks</h2><span class="meta">#{track_label} · #{format_time(total_duration)}</span></div>
-            #{artist == "beareab" ? %(<a class="more release-guide" href="#{GUIDE_PATH}?album=#{release_id}">Explore this release by genre &amp; mood ↗</a>) : ""}
-            <div class="music-card-player" data-release-player="#{release_id}">
-              #{render_fallback(release_id, release, lyric_catalog, on_release_page: true)}
+            #{cards ? save : ""}
+            <div class="music-card-player#{cards ? " guide-list" : ""}" data-release-player="#{release_id}">
+              #{cards || render_fallback(release_id, release, lyric_catalog, on_release_page: true)}
             </div>
             #{rights_note}
             #{notes}
           </div>
-          <aside class="album-save">
-            <h2>Free download</h2>
-            <div class="format-options" role="group" aria-label="#{h(title)} download formats">#{format_options(release, release_meta)}</div>
-            <p class="checksum-link"><a href="https://github.com/gblongiu/beareab/releases/download/direct-downloads-2026-07-25/SHA256SUMS-all.txt">Verify downloads</a></p>
-          </aside>
+          #{cards ? "" : save}
         </div>
         <nav class="neighbors shell" aria-label="More music">#{render_related_links(release_id, release, catalog)}</nav>
       </main>
@@ -985,6 +989,12 @@ catalog.each do |release_id, release|
 end
 
 check_guide(catalog)
+song_lists = catalog.select { |_, album| album["artist"] == "beareab" }.to_h do |id, album|
+  [id, album_songs(id, album, metadata.fetch(id), lyrics)]
+end
+all_songs = song_lists.values.flatten
+moods = all_songs.flat_map { |s| descriptors(s[:track]["guide"]) }.uniq.sort
+vocabulary = editorial_terms(moods)
 music_html = File.read(MUSIC_PATH)
 asset_versions = {
   style: music_html[/<link rel="stylesheet" href="([^"]+)"/, 1] || "/style.css",
@@ -1022,7 +1032,7 @@ first_date = Date.iso8601(first_meta.fetch("date"))
 first_type = first_id == "eyesplice-split" ? "Split" : first_meta.fetch("releaseType").delete_suffix("Release")
 first_page = release_path(first_id)
 hero = <<~HTML.rstrip
-  <section class="catalog-feature night" aria-label="Selected recording" data-catalog-player>
+  <section class="catalog-feature night" aria-label="Selected recording" data-catalog-player data-tone="#{first_id}">
     <div class="shell release-layout">
       <a class="art-slot" href="#{first_page}" aria-label="Open #{first_title}">
         <span class="disc" aria-hidden="true"><span class="disc-label"><b>#{first_artist}</b><small>#{first_date.year}</small></span></span>
@@ -1035,7 +1045,7 @@ hero = <<~HTML.rstrip
           </div>
           <h2><a href="#{first_page}">#{first_title}</a></h2>
         </div>
-        <p class="record-text">#{h(first_meta.fetch("description"))}</p>
+        <p class="record-text">#{h(first_meta.fetch("description"))}#{release_tags(first_album)}</p>
         <div class="console basic-player">
           <audio preload="none" controls aria-label="Listen to #{h(first_song.fetch("title"))}" src="#{h(first_song.fetch("source"))}"></audio>
         </div>
@@ -1048,7 +1058,7 @@ hero = <<~HTML.rstrip
     </div>
   </section>
 HTML
-music_html.sub!(/^    <section [^>]*data-catalog-player>.*?<\/section>/m) do
+music_html.sub!(/^    <section [^>]*data-catalog-player\b[^>]*>.*?<\/section>/m) do
   hero.lines.map { |line| "    #{line}" }.join.rstrip
 end || abort("Could not find the catalog player.")
 
@@ -1105,7 +1115,8 @@ catalog.each do |release_id, release|
     metadata.fetch(release_id),
     lyrics,
     catalog,
-    asset_versions
+    asset_versions,
+    song_lists[release_id] && song_cards(song_lists[release_id], vocabulary, on_album: true)
   )
   changed << "music/#{release_id}/index.html" if write_if_changed(output_path, page)
 
@@ -1133,8 +1144,8 @@ catalog.each do |release_id, release|
   end
 end
 
-guides = guide_pages(catalog, metadata, lyrics, music_html, asset_versions)
-guides.each do |path, page|
+playlists = playlist_pages(all_songs, moods, vocabulary, music_html, asset_versions)
+playlists.each do |path, page|
   relative = path.delete_prefix("/") + "index.html"
   changed << relative if write_if_changed(File.join(ROOT, relative), page)
 end
@@ -1174,7 +1185,7 @@ sitemap_block = <<~XML.rstrip
   <!-- RELEASE_PAGES_START: generated by scripts/build_music_pages.rb -->
 #{release_sitemap_entries.lines.map { |line| "  #{line}" }.join.rstrip}
 #{lyric_sitemap_entries.lines.map { |line| "  #{line}" }.join.rstrip}
-#{guides.keys.map { |path| "  <url><loc>#{SITE_URL}#{path}</loc></url>" }.join("\n")}
+#{playlists.keys.map { |path| "  <url><loc>#{SITE_URL}#{path}</loc></url>" }.join("\n")}
   <!-- RELEASE_PAGES_END -->
 XML
 

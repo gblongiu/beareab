@@ -2,6 +2,12 @@
   "spectacle": {
     "artist": "beareab",
     "title": "Spectacle",
+    "genres": [
+      "Post-hardcore",
+      "Mathcore",
+      "Screamo",
+      "Noise rock"
+    ],
     "tracks": [
       {
         "number": 1,
@@ -41,8 +47,7 @@
             "dynamically contrasting"
           ],
           "cue": 13,
-          "note": "On headphones, the house in the lyric seems to change size. At 0:16 nearly everything pulls into the left ear. Ten seconds later the low end rushes back across both sides.",
-          "detail": "The riffs keep interrupting the sense of a steady floor. That rhythmic misdirection is the mathcore part. The post-hardcore part is the argument between a voice trying to tell a story and a band sound that keeps making the room too small for it. By the repeated shrine passage, remembering the house feels like a ritual."
+          "note": "The house gets bigger every time it turns up in a dream. You can hear the walls moving on headphones. The guitar crowds into one ear, the bottom falls out, and suddenly there’s a whole roomful of sound again. The strangest part is how lovingly the nightmare remembers the color of the shingles."
         }
       }
     ]
@@ -50,6 +55,14 @@
   "psion": {
     "artist": "beareab",
     "title": "Psion",
+    "genres": [
+      "Post-hardcore",
+      "Screamo",
+      "Emo",
+      "Noise rock",
+      "Math rock",
+      "Black metal"
+    ],
     "tracks": [
       {
         "number": 1,
@@ -86,8 +99,7 @@
             "rhythmically intricate"
           ],
           "cue": 32,
-          "note": "At 0:36 a heavier pulse slips under the guitar. The volume barely moves, yet the same nervous phrasing suddenly feels like it has something to push against.",
-          "detail": "The accusation in the opening turns back on the speaker. The guitar has a similar double function, outlining a melody and constantly nudging it off balance. There’s a little of math rock’s pleasure in the placement of a note here. The last few seconds let the edges of the sound drain away, as if the speaker has run out of defenses."
+          "note": "There’s a little catch in the guitar phrase that makes it sound like someone reconsidering what they just said. The voice starts out so sure of itself. By the time it gets around to grinding teeth in the middle of the night, you wonder who the argument was with in the first place."
         }
       },
       {
@@ -126,8 +138,7 @@
             "increasingly abstract"
           ],
           "cue": 205,
-          "note": "For most of the song the pressure comes from one layer rubbing against another. At 3:28 the top suddenly disappears. A low sound stays planted in the center, almost as loud as the commotion it replaces.",
-          "detail": "The lyric keeps addressing somebody who sees an attack in an offer of help. The music makes a similar trap out of space. It opens up around the first minute, keeps changing the distance between the parts, then leaves that low sound with nowhere to go. The long closing stretch is where the song borrows post-rock’s patience."
+          "note": "Imagine reaching down to pull a thorn out of somebody’s foot and having them recoil from you. That’s the distance between the voice and the person it’s trying to reach. For all the friction between the layers of noise, the loneliest sound is the low note left humming when the rest falls away."
         }
       },
       {
@@ -154,6 +165,7 @@
             "Ominous"
           ],
           "descriptors": [
+            "urgent",
             "abrasive",
             "ritualistic",
             "repetitive",
@@ -166,8 +178,7 @@
             "apocalyptic"
           ],
           "cue": 6,
-          "note": "The bright, scouring sound barely lets up. Underneath it the low end keeps surging in roughly sixteen-second waves. Catch the first two around 0:08 and 0:24.",
-          "detail": "That continuous, high, almost blinding texture is the black metal connection. The short, urgent phrases pull the song toward screamo. The words move from computer commands to an invocation. Once the ear finds the cycle under the racket, the commands start to sound like a chant."
+          "note": "That continuous, high, almost blinding texture is the black metal connection. The short, urgent phrases pull the song toward screamo. The words move from computer commands to an invocation. Once the ear finds the cycle under the racket, the commands start to sound like a chant."
         }
       }
     ]
@@ -175,6 +186,14 @@
   "eyesplice-split": {
     "artist": "beareab",
     "title": "beareab / eyesplice",
+    "genres": [
+      "Emo",
+      "Screamo",
+      "Noise rock",
+      "Emoviolence",
+      "Post-rock",
+      "Grindcore"
+    ],
     "tracks": [
       {
         "number": 1,
@@ -218,8 +237,7 @@
             "emotionally raw"
           ],
           "cue": 44,
-          "note": "The outburst comes early. A sharp edge cuts through at 0:46, the sound caves in, and a low pulse starts to show through around 0:59. The song spends its second half learning to live at that quieter level.",
-          "detail": "The starkest line puts ordinary affection next to the possibility of getting shot. The music makes a comparable turn by putting the fragile stretch after the violence. The little returns in the last minute are the post-rock thread. Each repetition makes that new, precarious calm feel more precious."
+          "note": "How much time do we have left together? It sounds like a question about getting older until the line about getting shot. The shouting gives way to a small, repeating pulse. There’s something terribly tender about how long the song stays there."
         }
       },
       {
@@ -260,8 +278,7 @@
             "abrasive electronic textures"
           ],
           "cue": 5,
-          "note": "For eight seconds the opening is practically all sharp edges. Then the bass hits. Around 1:18 the sound turns much darker with surprisingly little change in overall volume.",
-          "detail": "The first stretch has grindcore’s crowded, splintering impact. The second lets the ugliness of the sound itself take over. The lyric swaps “you” and “we” while the accusation stays intact. By the end it’s hard to stand outside the complaint. Try it next to “Love” for two ways to make a song change direction halfway through."
+          "note": "It’s easy enough to get behind a good, furious denunciation of somebody else. Then “you” and “we” trade places. The song pulls a similar trick with the rush of grindcore at the opening. What felt exhilarating at that speed gets pretty ugly once you have to sit with it."
         }
       }
     ]
@@ -269,6 +286,16 @@
   "solace": {
     "artist": "beareab",
     "title": "Solace",
+    "genres": [
+      "Post-hardcore",
+      "Screamo",
+      "Noise rock",
+      "Math rock",
+      "Post-rock",
+      "Emo",
+      "Hardcore punk",
+      "Mathcore"
+    ],
     "tracks": [
       {
         "number": 1,
@@ -306,8 +333,7 @@
             "philosophical"
           ],
           "cue": 22,
-          "note": "An emphatic pulse lands about every four tenths of a second. Around 0:28 it starts slipping out of that pattern. The sound stays so dense that the change feels like a stumble inside a machine.",
-          "detail": "The words try to reach past linear time. The music gives you just enough regularity to feel the grid buckle, then finds another spacing near the last third. The hard stop around 1:19 leaves the pressure unresolved. Compare “Figment,” which occupies the same amount of time and seems to have all the room in the world."
+          "note": "The rhythm is almost comically strict for a song about slipping the constraints of time. Just when you could march to it, the accents start landing under the wrong foot. That little thrill of losing your balance in the middle of a perfectly executed riff is pure mathcore."
         }
       },
       {
@@ -347,8 +373,7 @@
             "emotionally intense"
           ],
           "cue": 36,
-          "note": "Follow the quick pulse through 0:40. The sound jumps about eight decibels and the high end opens up, but the pulse carries on underneath. It feels like a thought that suddenly has to be shouted.",
-          "detail": "The words circle back to a letter, a discarded book and the fear of being erased. When the earlier images return, the force behind them has changed. That combination of a small, private image and a very public eruption is the hinge between emo and screamo here. Just past 1:02 the weight falls away."
+          "note": "A letter goes unanswered. Somebody sells off the books. By the time the voice breaks into a scream, those small losses have added up to the fear that you could disappear from somebody’s life without a trace. The same quick pulse runs under both the telling and the shouting."
         }
       },
       {
@@ -390,8 +415,7 @@
             "psychologically unsettling"
           ],
           "cue": 8,
-          "note": "The opening sits low and dead center. Around 0:12 the sound spreads out and grows teeth. A remarkably steady half-second thud keeps going under the exchange between the two sisters.",
-          "detail": "Shirley Jackson’s We Have Always Lived in the Castle supplies the sisters and the poisoned hospitality. The voice gives the scene its screamo urgency. The weight under it moves with a much slower, sludgier insistence. The steadiness is what makes the threat feel domestic, as if everyone already knows how this conversation goes."
+          "note": "One sister offers tea. The other wants to know if it’s poisoned. There’s a wicked sense of humor in giving this little exchange from Shirley Jackson’s world the weight of sludge metal. Under all that screaming, the beat is as unhurried as someone setting the table."
         }
       },
       {
@@ -432,8 +456,7 @@
             "rhythmically complex"
           ],
           "cue": 75,
-          "note": "Try tapping a steady beat through 1:17. The accents pull across it in groups of three short subdivisions, then snap back into place. The same knot of hits returns at 1:49.",
-          "detail": "Paul Isham’s electronics leave a hole at 0:30. When Gabriel Long’s guitar and Matt Nichols’s drums come crashing in around 1:01, they give you a pulse to hold on to. The mathcore comes through in how precisely they disturb it. Compare the stuttering hits at 1:29 and 2:01. Both times the phrase seems about to trip over itself. Around 3:24 the hits stretch farther apart without losing much force."
+          "note": "The more often Paul Isham warns against giving in to the urge, the more it sounds like he’s trying to talk himself out of it. His electronics leave great gaps for the guitar and drums to crash into. The mathcore comes out in those stuttering unison hits that keep tripping up the groove."
         }
       },
       {
@@ -475,8 +498,7 @@
             "contemplative"
           ],
           "cue": 109,
-          "note": "At 1:52 the bright layer drops away. Four seconds later it snaps back. In the stretch that follows, listen for the figure near 3:02 returning around 4:41.",
-          "detail": "The lyric turns division, tangents and limits into an argument about how people end up on opposite sides. The arrangement keeps testing how far a phrase can travel before it bends back on itself. Across nearly six minutes, the precision of math rock gradually gives way to the longer memory of post-rock."
+          "note": "A whole vocabulary of calculus goes into explaining how people grow apart. The guitar makes a pretty good case on its own. A phrase wanders so far from where it started that when it finally comes back, there’s a little shock of recognition."
         }
       },
       {
@@ -520,8 +542,7 @@
             "atmospheric"
           ],
           "cue": 14,
-          "note": "At 0:18 the upper notes come into focus over a low figure that barely budges. They recede again around 1:14. The effect is like watching a familiar shape appear through fog.",
-          "detail": "Follow the bright notes in headphones. They lean left at 0:08, right at 0:15 and left again around 0:19. That movement over a stubborn five-second figure is where I hear space rock. The melody has a slacker rock ease, but the way the whole piece turns on a change of color draws it toward art rock. The art punk connection is more fleeting, in how little material the song needs."
+          "note": "The low figure seems perfectly happy to stay where it is. Up above it, a few bright notes drift from ear to ear, almost coming into focus before they disappear again. There’s a lovely tension between the shrug of slacker rock and the sheer distance you can hear in space rock."
         }
       },
       {
@@ -561,8 +582,7 @@
             "off-kilter"
           ],
           "cue": 10,
-          "note": "The guitar leaves little pockets of air between the notes. Around 0:14 the sound gains weight, while the quick accents underneath keep landing a quarter second apart.",
-          "detail": "There’s a spring to the plucked line that recalls the interlocking guitars of Midwest emo. Math rock comes through in the way the accents hold their positions as the surrounding sound fills in. By 0:56 the pattern has all but dissolved. It’s the shortest piece here, and one of the most spacious."
+          "note": "There’s a little bounce in the spaces the guitar leaves between notes. It’s tempting to fill them in yourself. By the time the other parts have crowded into those gaps, the tune is already pulling apart. The shortest piece on Solace has an oddly generous sense of space."
         }
       },
       {
@@ -606,8 +626,7 @@
             "soothing"
           ],
           "cue": 117,
-          "note": "Follow the drum pattern while the bass steps forward around 2:02. The balance changes, then turns again near 2:13. The beat hardly seems to notice.",
-          "detail": "Follow the acoustic guitar for a while, then switch your attention to the drums. The guitar gives the tune a folk rock lilt. The dry, neatly spaced hits make a pocket deep enough to suggest trip hop. I hear the post-rock side in how gradually the balance between those parts changes."
+          "note": "The acoustic guitar could carry a folk song all by itself. Listen a little longer and the dry snap of the drums starts to suggest trip hop. The bass gets the last word, slipping so far forward that the same easy guitar figure sounds like an accompaniment now."
         }
       },
       {
@@ -647,8 +666,7 @@
             "off-kilter"
           ],
           "cue": 28,
-          "note": "The top edge brightens at 0:31. Ten seconds later the sound starts opening out from the center. Listen to the space between the guitar and the drum accents as that happens.",
-          "detail": "What first sounds like a rough interruption turns into a pattern you can anticipate. The passage around 1:05 has a close counterpart about thirty seconds later. That return brings out the pleasure in the rhythmic puzzle. The noise rock bite is still there even when the parts start locking together."
+          "note": "The first time the guitar cuts across the drums it sounds like somebody came in early. The next time, you’re waiting for it. Half the fun of this instrumental is hearing that apparent clumsiness repeated so precisely."
         }
       },
       {
@@ -689,8 +707,7 @@
             "hypnotic"
           ],
           "cue": 101,
-          "note": "At 1:46 the sound falls back sharply and spreads across the headphones. A fast, even pulse keeps running through the fade. The last of the five instrumentals lets go in stages.",
-          "detail": "The motorik pulse is the krautrock connection. Around 1:46 the layers begin to thin at different rates. For a few seconds, what had been pushing the song forward seems to be receding into the distance."
+          "note": "There’s a bit of krautrock in the way the beat keeps its eyes on the road while the guitars kick up a racket around it. Even as the layers start to fall away, that motorik rhythm is still going full tilt. It sounds like the song is getting farther away from you."
         }
       },
       {
@@ -728,8 +745,7 @@
             "introspective"
           ],
           "cue": 54,
-          "note": "At 0:58 the bright edge drops away, but the music barely gets quieter. Compare the guitar line at 0:06 with its return at 1:47. The same figure feels a little lonelier the second time.",
-          "detail": "After five instrumentals, the voice returns to sing about people kept apart at work. I hear the pull between emo and screamo most clearly in the retreat from the harsher passage. Wanting company and wanting to be left alone get to occupy the same song."
+          "note": "After five instrumentals, the first thing the voice wants to talk about is the distance between two cubicles. There’s a real ache in the guitar line when it comes back out of the screaming. Wanting to be close to somebody and wanting to be left alone both sound perfectly reasonable here."
         }
       },
       {
@@ -769,8 +785,7 @@
             "relentless"
           ],
           "cue": 34,
-          "note": "By 0:35 the attacks are falling into a tight repeating pattern. The low end steps forward at 0:47, and the pattern keeps going as if nothing could switch it off.",
-          "detail": "The lyric watches a person voluntarily return to the very screen that records them. The relentless figure turns that idea into something physical. The rasp and speed brush against emoviolence, but the song’s force comes from how directly the hardcore pulse drives the accusation home."
+          "note": "There’s a nasty joke at the heart of this one. Who needs a prison when everybody’s so eager to sit in front of the thing that watches them? The hardcore punk riff keeps coming back with the same blunt force, as compulsive as checking the screen again."
         }
       },
       {
@@ -809,8 +824,7 @@
             "emotionally exhausted"
           ],
           "cue": 3,
-          "note": "The first few seconds are all treble and friction. Around 0:06 the bottom hits hard. The phrase at 0:26 comes around again at 0:47, with almost the same physical jolt.",
-          "detail": "The words keep trying to throw something out of the body. Each time the rhythm resets, there’s more to get rid of. The almost mechanical insistence of the closing stretch gives the song an industrial edge. It’s a pointed way to end Solace, with relief still taking effort."
+          "note": "The voice keeps insisting on how good it feels to let everything out. The bass hits, the rhythm starts up again, and there’s still plenty left to get off his chest. It’s a fitting way to close a record called Solace. Even the relief sounds exhausting."
         }
       }
     ]

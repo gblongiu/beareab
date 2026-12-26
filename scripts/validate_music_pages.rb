@@ -37,16 +37,29 @@ def local_target(root, raw_url)
 end
 
 scenes = JSON.parse(File.read(File.join(__dir__, "genre-scenes.json")))
-guide_root = File.join(ROOT, "music", "genres")
-expected_pages = {"/music/genres/" => File.join(guide_root, "index.html")}
-scenes.each_key do |name|
-  slug = slugify(name)
-  expected_pages["/music/genres/#{slug}/"] = File.join(guide_root, slug, "index.html")
+histories = scenes.to_h do |name, scene|
+  ["/music/genres/#{slugify(name)}/", scene.fetch("history")]
 end
+expected_pages = {"/music/genres/" => File.join(ROOT, "music", "genres", "index.html")}
+album_tracks = {}
+playlists = Hash.new { |hash, path| hash[path] = [] }
+track_tags = {}
 catalog.each do |release_id, release|
-  expected_pages[release_path(release_id)] = File.join(ROOT, "music", release_id, "index.html")
+  album = release_path(release_id)
+  expected_pages[album] = File.join(ROOT, "music", release_id, "index.html")
+  album_tracks[album] = [] if release["artist"] == "beareab"
   release.fetch("tracks").each do |track|
-    next unless lyrics.key?("#{release_id}:#{track.fetch("number")}")
+    key = "#{release_id}:#{track.fetch("number")}"
+    if album_tracks.key?(album)
+      album_tracks[album] << key
+      guide = track.fetch("guide")
+      genres = guide.values_at("primary", "secondary", "additional").flatten
+      moods = (guide.fetch("moods") + guide.fetch("descriptors")).map(&:downcase).uniq
+      track_tags[key] = genres.map { |name| "/music/genres/#{slugify(name)}/" } +
+                        moods.map { |name| "/music/moods/#{slugify(name)}/" }
+      track_tags[key].each { |path| playlists[path] << key }
+    end
+    next unless lyrics.key?(key)
 
     expected_pages[lyric_path(release_id, track)] = File.join(
       ROOT,
@@ -59,18 +72,11 @@ catalog.each do |release_id, release|
   end
 end
 
-guide = File.read(expected_pages.fetch("/music/genres/"))
-catalog.each do |id, release|
-  next unless release["artist"] == "beareab"
-  release["tracks"].each do |song|
-    key = "#{id}:#{song["number"]}"
-    tag = %(data-key="#{key}")
-    errors << "Missing or duplicated guide entry for #{key}" unless guide.scan(tag).length == 1
-    song.fetch("guide").values_at("primary", "secondary", "additional").flatten.each do |name|
-      page = expected_pages.fetch("/music/genres/#{slugify(name)}/")
-      errors << "Missing #{name} connection for #{key}" unless File.read(page).include?(tag)
-    end
-  end
+unless playlists.keys.grep(%r{\A/music/genres/}).sort == histories.keys.sort
+  errors << "Genre histories must match the genres assigned to songs"
+end
+playlists.each_key do |path|
+  expected_pages[path] = File.join(ROOT, path, "index.html")
 end
 
 actual_pages = Dir[File.join(ROOT, "music", "**", "index.html")].to_set
@@ -83,6 +89,45 @@ expected_pages.each do |web_path, file_path|
   next unless File.file?(file_path)
 
   html = File.read(file_path)
+  if web_path == "/music/genres/"
+    links = html.scan(/<a\b[^>]*\shref=["']([^"']+)["']/).flatten
+    (histories.keys - links).each { |path| errors << "#{web_path}: missing genre link #{path}" }
+  elsif histories.key?(web_path)
+    main = html[%r{<main\b[^>]*>(.*?)</main>}m, 1].to_s
+    text = CGI.unescapeHTML(main.gsub(/<[^>]+>/, "")).split.join(" ")
+    errors << "#{web_path}: missing scene history" unless text.include?(histories[web_path].split.join(" "))
+  end
+
+  # Read only song cards. Matching a data-key in a player button or a link
+  # in the surrounding prose should never satisfy a missing song or tag.
+  keys = []
+  html.scan(%r{<article\b([^>]*)>(.*?)</article>}m) do |attrs, body|
+    next unless attrs[/\bclass=["']([^"']*)["']/, 1].to_s.split.include?("guide-song")
+
+    key = attrs[/\bdata-key=["']([^"']+)["']/, 1]
+    keys << key
+    unless track_tags.key?(key)
+      errors << "#{web_path}: unknown or missing song key #{key.inspect}"
+      next
+    end
+    terms = body[%r{<div\b[^>]*\bclass=["']guide-terms["'][^>]*>(.*?)</div>}m, 1].to_s
+    links = terms.scan(/<a\b[^>]*\shref=["']([^"']+)["']/).flatten
+    (links | track_tags[key]).each do |link|
+      expected = track_tags[key].include?(link) ? 1 : 0
+      next if links.count(link) == expected
+      errors << "#{web_path}: #{key} expected #{expected} tag link(s) to #{link}, found #{links.count(link)}"
+    end
+  end
+  if album_tracks.key?(web_path)
+    errors << "#{web_path}: song cards must follow the album track list" unless keys == album_tracks[web_path]
+  elsif playlists.key?(web_path)
+    unless keys.tally == playlists[web_path].tally
+      errors << "#{web_path}: expected songs #{playlists[web_path].inspect}, found #{keys.inspect}"
+    end
+  elsif keys.any?
+    errors << "#{web_path}: unexpected song cards outside an album or playlist"
+  end
+
   canonical = "#{SITE_URL}#{web_path}"
   title = CGI.unescapeHTML(html[/<title>(.*?)<\/title>/m, 1].to_s)
   description = CGI.unescapeHTML(html[/<meta name="description" content="([^"]*)">/, 1].to_s)
@@ -164,9 +209,11 @@ catalog.each do |release_id, release|
     next unless lyrics.key?(track_key)
 
     target_path = lyric_path(release_id, track)
-    lyric_html = File.read(expected_pages.fetch(target_path))
     errors << "#{release_path(release_id)}: missing link to #{target_path}" unless release_html.include?(%{href="#{target_path}"})
     errors << "#{release_path(release_id)}: duplicates full lyrics for #{track.fetch("title")}" if release_html.include?(CGI.escapeHTML(lyrics.fetch(track_key)))
+    next unless File.file?(expected_pages.fetch(target_path))
+
+    lyric_html = File.read(expected_pages.fetch(target_path))
     errors << "#{target_path}: og:type must be music.song" unless lyric_html.include?(%{<meta property="og:type" content="music.song">})
     errors << "#{target_path}: music:musician must identify the About profile" unless lyric_html.include?(%{<meta property="music:musician" content="#{SITE_URL}/about.html">})
   end

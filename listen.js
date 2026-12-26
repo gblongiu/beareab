@@ -238,6 +238,9 @@ export function createPlayer(waves) {
       btn.closest(".track-row, .record, .download-card")?.classList.toggle("is-active", selected)
     })
     document.body.classList.toggle("playing", !audio.paused && !audio.error)
+    // Selecting a track or scrubbing without playing leaves the record inside.
+    const hero = document.querySelector(".catalog-feature")
+    if (hero) hero.classList.toggle("has-playback", Boolean(listen && active?.release === hero.dataset.tone))
     progress()
   }
 
@@ -385,6 +388,7 @@ export function createPlayer(waves) {
     finish(true)
     replay = true
     step(1, "autoplay")
+    sync()
   })
   window.addEventListener("pagehide", event => {
     if (!event.persisted) finish()
@@ -408,9 +412,6 @@ export function createPlayer(waves) {
   })
   return {
     get active(){return active}, get queue(){return queue},
-    // Filtering a guide should only update a queue started on that guide.
-    // An excluded song finishes normally, then step(1) starts at index zero.
-    replaceQueue(previous, next) { if (queue === previous) queue = next },
     adoptInitial(song, order) { if (alreadyPlaying) adopt(song, order) },
     toggle, controls, playButton, playFrom, sync, announce,
     onChange(fn){ notify.addEventListener("change", fn) }

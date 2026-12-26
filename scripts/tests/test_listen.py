@@ -15,7 +15,7 @@ class Sampler(HTMLParser):
     def __init__(self):
         super().__init__()
         self.cuts = []
-        self.covers = []
+        self.picks = []
         self.radio = []
         self.files = {}
 
@@ -23,8 +23,8 @@ class Sampler(HTMLParser):
         values = dict(attrs)
         if tag == "a" and "data-song" in values:
             self.cuts.append(values)
-        if tag == "a" and "data-cover" in values:
-            self.covers.append(values["data-cover"])
+        if tag == "a" and "data-pick" in values:
+            self.picks.append(values["data-pick"])
         if "data-radio" in values:
             self.radio.append(values["data-radio"])
         if tag == "a" and "data-press-asset" in values and "download" in values:
@@ -64,14 +64,14 @@ class ListeningTests(unittest.TestCase):
                     self.assertAlmostEqual(audio.getnframes() / audio.getframerate(),
                                            track["duration"], delta=1)
 
-    def test_sampler_links_quotes_and_covers(self):
+    def test_sampler_links_quotes_and_picks(self):
         catalog = json.loads((ROOT / "music-catalog.json").read_text())
         lyrics = json.loads((ROOT / "music-lyrics.json").read_text())
         home = Sampler()
         home.feed((ROOT / "index.html").read_text())
         self.assertTrue(home.cuts)
-        self.assertEqual([cut["data-song"] for cut in home.cuts], home.covers)
-        self.assertEqual(len(home.covers), len(set(home.covers)))
+        self.assertEqual([cut["data-song"] for cut in home.cuts], home.picks)
+        self.assertEqual(len(home.picks), len(set(home.picks)))
         for cut in home.cuts:
             release = cut["data-release"]
             number = int(cut["data-number"])
