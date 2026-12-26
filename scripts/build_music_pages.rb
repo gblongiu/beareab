@@ -107,6 +107,10 @@ def slugify(value)
     .gsub(/\A-+|-+\z/, "")
 end
 
+def song_path(release_id, track)
+  "#{release_path(release_id)}#{slugify(track.fetch("title"))}/"
+end
+
 def lyric_page_path(release_id, track)
   "/music/#{release_id}/lyrics/#{slugify(track.fetch("title"))}/"
 end
@@ -177,12 +181,10 @@ def recording_schema(release_id, release, track, lyric_catalog, lyrics_mode:)
   page_url = release_url(release_id)
   track_key = "#{release_id}:#{track.fetch("number")}"
   has_lyrics = lyric_catalog.key?(track_key)
-  track_url = has_lyrics ? lyric_page_url(release_id, track) : "#{page_url}##{track_anchor(release_id, track.fetch("number"))}"
-  recording_id = has_lyrics ? "#{track_url}#recording" : "#{page_url}#recording-track-#{track.fetch("number")}"
-  audio_id = has_lyrics ? "#{track_url}#audio" : "#{page_url}#audio-track-#{track.fetch("number")}"
+  track_url = SITE_URL + song_path(release_id, track)
   recording = {
     "@type" => "MusicRecording",
-    "@id" => recording_id,
+    "@id" => "#{track_url}#recording",
     "url" => track_url,
     "name" => track.fetch("title"),
     "position" => track.fetch("number"),
@@ -191,7 +193,7 @@ def recording_schema(release_id, release, track, lyric_catalog, lyrics_mode:)
     "inAlbum" => {"@id" => "#{page_url}#release"},
     "audio" => {
       "@type" => "AudioObject",
-      "@id" => audio_id,
+      "@id" => "#{track_url}#audio",
       "contentUrl" => track.fetch("source"),
       "encodingFormat" => "audio/mpeg",
       "duration" => iso_duration(track.fetch("duration"))
@@ -301,11 +303,11 @@ def artist_schema(artist)
   end
 end
 
-def render_fallback(release_id, release, lyric_catalog, on_release_page:)
+def render_fallback(release_id, release, lyric_catalog)
   items = release.fetch("tracks").map do |track|
     number = track.fetch("number")
     track_key = "#{release_id}:#{number}"
-    destination = on_release_page ? "##{track_anchor(release_id, number)}" : "#{release_path(release_id)}##{track_anchor(release_id, number)}"
+    destination = song_path(release_id, track)
     lyric_destination = lyric_page_path(release_id, track)
     lines = [
       %(<li id="#{track_anchor(release_id, number)}">),
@@ -822,16 +824,13 @@ def render_release_page(release_id, release, release_meta, lyric_catalog, catalo
   pagination_links << %(<link rel="prev" href="#{release_url(newer[0])}">) if newer
   pagination_links << %(<link rel="next" href="#{release_url(older[0])}">) if older
   music_song_meta = tracks.map do |track|
-    track_key = "#{release_id}:#{track.fetch("number")}"
-    next unless lyric_catalog.key?(track_key)
-
-    track_url = lyric_page_url(release_id, track)
+    track_url = SITE_URL + song_path(release_id, track)
     [
       %(<meta property="music:song" content="#{h(track_url)}">),
       %(<meta property="music:song:disc" content="1">),
       %(<meta property="music:song:track" content="#{track.fetch("number")}">)
     ].join("\n")
-  end.compact.join("\n")
+  end.join("\n")
   rights_note = if release_meta["rightsNote"]
     %(                <p class="rights-note">#{h(release_meta.fetch("rightsNote"))}</p>)
   else
@@ -940,7 +939,7 @@ def render_release_page(release_id, release, release_meta, lyric_catalog, catalo
             <div class="section-row"><h2>Tracks</h2><span class="meta">#{track_label} · #{format_time(total_duration)}</span></div>
             #{cards ? save : ""}
             <div class="music-card-player#{cards ? " guide-list" : ""}" data-release-player="#{release_id}">
-              #{cards || render_fallback(release_id, release, lyric_catalog, on_release_page: true)}
+              #{cards || render_fallback(release_id, release, lyric_catalog)}
             </div>
             #{rights_note}
             #{notes}
@@ -976,15 +975,13 @@ def render_release_page(release_id, release, release_meta, lyric_catalog, catalo
 end
 
 catalog.each do |release_id, release|
-  lyric_slugs = release.fetch("tracks").map do |track|
-    next unless lyrics.key?("#{release_id}:#{track.fetch("number")}")
-
+  slugs = release.fetch("tracks").map do |track|
     slug = slugify(track.fetch("title"))
-    abort "#{release_id} track #{track.fetch("number")} has an empty lyric-page slug." if slug.empty?
+    abort "#{release_id} track #{track.fetch("number")} has an invalid song slug." if slug.empty? || slug == "lyrics"
     slug
-  end.compact
-  duplicates = lyric_slugs.group_by { |slug| slug }.select { |_slug, values| values.length > 1 }.keys
-  abort "#{release_id} has duplicate lyric-page slugs: #{duplicates.join(", ")}" unless duplicates.empty?
+  end
+  duplicates = slugs.group_by { |slug| slug }.select { |_slug, values| values.length > 1 }.keys
+  abort "#{release_id} has duplicate song slugs: #{duplicates.join(", ")}" unless duplicates.empty?
 end
 
 check_guide(catalog)
@@ -1077,7 +1074,7 @@ catalog.each do |release_id, release|
   media_pattern = /(?:<picture>.*?<\/picture>|<img\b[^>]*>)/m
   article_html.sub!(media_pattern, artwork_markup) || abort("Could not update artwork for #{release_id}.")
 
-  fallback = render_fallback(release_id, release, lyrics, on_release_page: false)
+  fallback = render_fallback(release_id, release, lyrics)
   player_pattern = /(<div class="music-card-player" data-release-player="#{Regexp.escape(release_id)}">).*?(<\/div>)/m
   article_html.sub!(player_pattern) do
     "#{Regexp.last_match(1)}\n#{fallback.lines.map { |line| "                #{line}" }.join.rstrip}\n              #{Regexp.last_match(2)}"
@@ -1143,8 +1140,9 @@ catalog.each do |release_id, release|
   end
 end
 
+song_pages = track_pages(catalog, metadata, lyrics, music_html, asset_versions)
 playlists = playlist_pages(all_songs, moods, vocabulary, music_html, asset_versions)
-playlists.each do |path, page|
+song_pages.merge(playlists).each do |path, page|
   relative = path.delete_prefix("/") + "index.html"
   changed << relative if write_if_changed(File.join(ROOT, relative), page)
 end
@@ -1184,7 +1182,7 @@ sitemap_block = <<~XML.rstrip
   <!-- RELEASE_PAGES_START: generated by scripts/build_music_pages.rb -->
 #{release_sitemap_entries.lines.map { |line| "  #{line}" }.join.rstrip}
 #{lyric_sitemap_entries.lines.map { |line| "  #{line}" }.join.rstrip}
-#{playlists.keys.map { |path| "  <url><loc>#{SITE_URL}#{path}</loc></url>" }.join("\n")}
+#{(song_pages.keys + playlists.keys).map { |path| "  <url><loc>#{SITE_URL}#{path}</loc></url>" }.join("\n")}
   <!-- RELEASE_PAGES_END -->
 XML
 

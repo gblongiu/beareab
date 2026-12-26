@@ -83,7 +83,7 @@ class ListeningTests(unittest.TestCase):
                 self.assertIn(cut["data-quote"], " ".join(lyrics[key].split()))
             else:
                 self.assertNotIn("data-quote", cut)
-                self.assertEqual(cut["href"], f"/music/{release}/#{release}-track-{number}")
+                self.assertEqual(cut["href"], f"/music/{release}/{cut['data-song']}/")
             self.assertTrue(track["source"].startswith("https://"))
 
     def test_waveforms_match_the_catalog(self):

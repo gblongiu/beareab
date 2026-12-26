@@ -255,6 +255,40 @@ class AnalyticsBrowserTests(unittest.TestCase):
             ["Projection", "manual"], ["Shadow", "autoplay"], ["Channel", "autoplay"]
         ])
 
+    def test_shared_song_has_its_own_preview_and_player(self):
+        p = self.open("/music/solace/#solace-track-8")
+        p.evaluate("""() => {
+          Object.defineProperty(navigator, 'clipboard', {
+            value: {writeText: url => window.copiedSong = url}
+          })
+        }""")
+        p.locator("#solace-track-8 .copy-link").click()
+        self.assertEqual(p.evaluate("window.copiedSong"), "https://beareab.test/music/solace/prudent/")
+        p.goto(p.evaluate("window.copiedSong"))
+        play = p.locator("main .transport [data-toggle='solace:8']")
+        play.wait_for()
+        self.assertEqual(p.locator("h1").inner_text(), "Prudent")
+        self.assertEqual(p.locator("meta[property='og:title']").get_attribute("content"),
+                         "Prudent by beareab — Post-rock · Trip hop · Indie rock")
+        self.assertEqual(p.locator("main .words-link").count(), 0)
+        self.assertEqual(self.playback_starts(p), [])
+        play.click()
+        self.assertEqual(self.playback_starts(p), [["Prudent", "manual"]])
+        p.locator("main .byline a").click()
+        p.wait_for_selector("main.release-page .transport [data-toggle='solace:8']")
+        self.assertEqual(p.locator("meta[property='og:type']").get_attribute("content"), "music.album")
+        p.go_back()
+        play.wait_for()
+        self.assertEqual(p.locator("meta[property='og:type']").get_attribute("content"), "music.song")
+        self.assertEqual(play.get_attribute("aria-label"), "Pause Prudent")
+        self.assertEqual(p.locator(".catalog-feature.spinning").count(), 1)
+        p.locator(".related-link").click()
+        p.locator(".related-songs a[href^='/music/solace/']").first.click()
+        p.wait_for_selector("main.track-page:not([data-track='8']) .transport")
+        self.assertEqual(p.locator(".catalog-feature.has-playback").count(), 0)
+        self.assertTrue(p.locator(".now-bar [data-toggle='solace:8']").is_visible())
+        self.assertEqual(self.playback_starts(p), [["Prudent", "manual"]])
+
     def test_album_to_genre_playlist_and_back(self):
         p = self.open("/music/psion/")
         channel = p.locator("article.guide-song[data-key='psion:3']")

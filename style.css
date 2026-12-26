@@ -1306,3 +1306,38 @@ main:not(.ready) .catalog-return {margin-top:2rem}
   .guide-terms span:first-child {font-size:.6rem}
   .release-page .track-row {gap:.36rem}
 }
+
+/* Direct song links keep the record player in focus, with the complete
+   set of linked genres and descriptors on the paper below. */
+body:has(.track-page .catalog-feature:only-child) {background:var(--dark)}
+.track-page .catalog-feature:only-child {min-height:inherit;display:flex;align-items:center}
+.track-page .byline a {text-decoration-color:var(--line);text-underline-offset:.32em}
+.track-page .byline a:hover {color:var(--red)}
+.track-page .audio-file {display:inline-flex;align-items:center;min-height:4rem}
+.track-page .record-links {flex-wrap:wrap;row-gap:0}
+.track-page .copy-link span {display:none}
+@media (min-width:1150px) {
+  .track-page .copy-link {width:auto}
+  .track-page .copy-link span {display:inline}
+}
+.track-details {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);
+  gap:var(--gap);padding-block:clamp(2.75rem,5vw,5.5rem)
+}
+.track-details h2 {font-size:clamp(2.25rem,3.4vw,3.5rem)}
+.track-details .related-link {color:var(--red);margin-top:.55rem}
+.track-details .credit {color:var(--quiet);font-size:.875rem;margin-top:1.25rem}
+@media (max-width:960px) {
+  .track-details {grid-template-columns:minmax(0,1fr)}
+  .track-details>div:first-child {display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:0 .75rem}
+  .track-details .related-link {margin:0;font-size:.8rem;min-height:44px}
+}
+@media (max-width:760px) {
+  .track-page .release-layout {row-gap:1.25rem}
+  .track-page .record-links {gap:0 min(3.5vw,1.25rem)}
+  .track-details {padding-block:2rem 2.75rem}
+  .track-details h2 {font-size:clamp(1.6rem,7.3vw,2.25rem)}
+}
+@media (max-width:400px) {
+  .track-page .record-links a svg {display:none}
+}

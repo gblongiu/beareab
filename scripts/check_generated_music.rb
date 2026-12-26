@@ -15,6 +15,8 @@ INPUTS = %w[
   scripts/guide.rb
   scripts/guide.html.erb
   scripts/song.html.erb
+  scripts/terms.html.erb
+  scripts/track.html.erb
   music-catalog.json
   music-lyrics.json
   music-release-metadata.json

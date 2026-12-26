@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns# music: https://ogp.me/ns/music#">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151513">
+  <title><%= h(page_title) %></title>
+  <meta name="description" content="<%= h(description) %>">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="<%= url %>">
+  <meta property="og:site_name" content="beareab">
+  <meta property="og:title" content="<%= h(title) %>">
+  <meta property="og:description" content="<%= h(description) %>">
+  <meta property="og:url" content="<%= url %>">
+  <meta property="og:type" content="music.song">
+  <meta property="og:image" content="<%= card %>">
+  <meta property="og:image:secure_url" content="<%= card %>">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="<%= h(title) %> · <%= h(release) %> · <%= duration %>">
+  <meta property="music:musician" content="<%= musician_profile_url %>">
+  <meta property="music:album" content="<%= release_url(id) %>">
+  <meta property="music:album:track" content="<%= number %>">
+  <meta property="music:duration" content="<%= track["duration"].round %>">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<%= h(title) %>">
+  <meta name="twitter:description" content="<%= h(description) %>">
+  <meta name="twitter:image" content="<%= card %>">
+  <meta name="twitter:image:alt" content="<%= h(title) %> · <%= h(release) %> · <%= duration %>">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="<%= h(asset_versions.fetch(:style)) %>">
+  <script type="application/ld+json">
+<%= render_json_script(schema) %>
+  </script>
+</head>
+<%= menu %>
+
+  <main id="main" class="track-page" data-release="<%= id %>" data-track="<%= number %>">
+    <section class="catalog-feature night" data-tone="<%= id %>" data-recording="<%= id %>:<%= number %>" aria-label="Song player">
+      <div class="shell release-layout">
+        <div class="art-slot">
+          <span class="disc" aria-hidden="true"><span class="disc-label"><b><%= h(artist) %></b><small><%= meta["date"][0,4] %></small></span></span>
+          <%= render_artwork_picture(meta, loading: nil, fetchpriority: "high", sizes: "(max-width: 760px) 50vw, 32vw") %>
+        </div>
+        <div class="record-info">
+          <div class="release-intro">
+            <div class="byline">
+              <span class="eyebrow"><%= h(artist) %></span>
+              <span><a href="<%= release_path(id) %>"><%= single ? 'Single' : h(release_label) %> ↗</a></span>
+<% unless single -%>
+              <span>Track <%= format("%02d", number) %></span>
+<% end -%>
+            </div>
+            <h1<%= name.size > 9 ? ' class="long-title"' : '' %>><%= h(name).gsub("_", "_<wbr>") %></h1>
+          </div>
+          <div class="console" data-track-player>
+            <a class="audio-file" href="<%= h(track["source"]) %>">Play <%= h(name) %> · <%= duration %></a>
+          </div>
+          <div class="record-links">
+            <a class="track-download" href="<%= h(track["source"].delete_prefix(SITE_URL)) %>" download aria-label="Download <%= h(name) %> as an MP3">Download MP3</a>
+<% if words -%>
+            <a class="words-link" href="<%= lyric_page_path(id, track) %>">Lyrics</a>
+<% end -%>
+            <a href="<%= release_path(id) %>#listen">Full release ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+<% if guide -%>
+    <section class="shell track-details" aria-labelledby="details">
+      <div>
+        <h2 id="details">Genres &amp; sound</h2>
+        <button type="button" class="related-link more" hidden>More like this ↗</button>
+      </div>
+      <div>
+<%= song_terms(guide) -%>
+<% [track["credits"], track["lyricsCredit"]].compact.each do |credit| -%>
+        <p class="credit"><%= h(credit) %></p>
+<% end -%>
+      </div>
+    </section>
+<% end -%>
+  </main>
+
+  <%= footer %>

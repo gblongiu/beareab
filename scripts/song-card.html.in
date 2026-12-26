@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Song preview</title>
+<style>
+@font-face{font-family:Newsreader;src:url('/assets/fonts/newsreader-latin.woff2');font-weight:300 700}
+@font-face{font-family:Inter;src:url('/assets/fonts/inter-latin.woff2');font-weight:100 900}
+*{box-sizing:border-box}
+body{margin:0;background:#151513;color:#f9f5eb;display:grid;grid-template-columns:500px 1fr;gap:60px;padding:65px 60px;font-family:Inter,sans-serif}
+main{display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:12px 0}
+header, footer{display:flex;align-items:center}
+header{gap:14px}
+svg,.wave{color:#f75837}
+.artist{font:600 55px/1 Newsreader;letter-spacing:-.06em;padding-top:.13em}
+.release{font:480 27px/1.2 Inter;white-space:nowrap;letter-spacing:-1px;color:#c9c4ba}
+.release:not(:empty)::before{content:"/";margin-inline:7px 20px;color:#7e7c75}
+h1{margin:0;font:500 136px/1 Newsreader;letter-spacing:-.055em;white-space:nowrap}
+.genres{font:430 35px/1.4 Inter;letter-spacing:-1px;display:flex;flex-wrap:wrap;column-gap:27px;overflow:hidden}
+.genres:not(:empty){margin-top:16px}
+.genres span{position:relative;white-space:nowrap}
+.genres span+span::before{content:"·";position:absolute;left:-17px;color:#f75837}
+footer{gap:26px}
+.wave{display:flex;flex:1;align-items:center;justify-content:space-between;height:68px}
+.wave i{width:4px;background:currentColor}
+time{font:500 28px/1 Inter;font-variant-numeric:tabular-nums}
+</style>
+<img width="500" height="500" alt="">
+<main>
+  <header>
+    <svg viewBox="0 0 40 40" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="12"/><circle cx="20" cy="20" r="7"/><path d="M20 1v18L34 6" stroke-width="4"/></svg>
+    <div class="artist"></div><div class="release"></div>
+  </header>
+  <section><h1></h1><div class="genres"></div></section>
+  <footer><div class="wave"></div><time></time></footer>
+</main>
+<script>
+async function renderCard({title, artist, release, artwork, duration, genres, bars}) {
+  const cover = document.querySelector('img')
+  const name = document.querySelector('h1')
+  cover.src = artwork
+  name.textContent = title
+  name.style.removeProperty('font-size')
+  document.querySelector('.artist').textContent = artist
+  document.querySelector('.release').textContent = release
+  document.querySelector('time').textContent = duration
+  document.querySelector('.genres').replaceChildren(...genres.map(g => {
+    const tag = document.createElement('span')
+    tag.textContent = g
+    return tag
+  }))
+  document.querySelector('.wave').replaceChildren(...bars.map(peak => {
+    const bar = document.createElement('i')
+    bar.style.height = Math.max(4, peak) + '%'
+    return bar
+  }))
+
+  await Promise.all([cover.decode(), document.fonts.load("500 55px Newsreader"), document.fonts.load("430 35px Inter")])
+  await document.fonts.ready
+  let size = parseInt(getComputedStyle(name).fontSize)
+  while (name.scrollWidth > name.clientWidth && size > 48) name.style.fontSize = --size + 'px'
+  for (const row of document.querySelectorAll('header, h1, .genres, footer')) {
+    if (row.scrollWidth > row.clientWidth || row.getBoundingClientRect().bottom > innerHeight - 60) {
+      throw new Error('Overflow on ' + title + ' in ' + row.tagName)
+    }
+  }
+}
+</script>
+</html>

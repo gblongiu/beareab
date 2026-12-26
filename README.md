@@ -11,12 +11,13 @@ The production site is deliberately framework-free. HTML, CSS, JavaScript, JSON,
 ├── index.html                         Hand-authored primary pages
 ├── music.html                         Generated catalog markup inside a hand-authored shell
 ├── music/
-│   └── <release>/                     Generated release and lyric pages
+│   └── <release>/                     Generated release, song and lyric pages
 ├── press.html                         Radio player, press kit, photos and WAVs
 ├── assets/
 │   ├── audio/                         Streaming MP3s served by beareab.com
 │   ├── press/                         Stereo WAVs and downloadable press kit
 │   ├── downloads/                     Canonical 700×700 release artwork
+│   ├── song-cards/                    Social previews for individual songs
 │   ├── optimized/                     Responsive derivatives + integrity manifest
 │   └── fonts/                         Self-hosted fonts and their licenses
 ├── music-catalog.json                 Artists, tracks, durations, and audio sources
@@ -26,7 +27,8 @@ The production site is deliberately framework-free. HTML, CSS, JavaScript, JSON,
 ├── music.js                           Song search, release views, lyrics, and navigation
 ├── listen.js                          Shared HTML audio player and playback controls
 ├── scripts/
-│   ├── build_music_pages.rb           Unified release, lyric, schema, and sitemap generator
+│   ├── build_music_pages.rb           Release, song, lyric, schema and sitemap generator
+│   ├── build_song_cards.py            Offline social card renderer
 │   ├── build_responsive_images.sh     Reproducible responsive-image source command
 │   ├── responsive_images.py           Encoder orchestration and hash-integrity check
 │   ├── check_site.sh                  Complete local/CI quality gate
@@ -68,7 +70,7 @@ Then open `http://localhost:8080/`. Opening HTML directly from disk is not a rep
 
 Put playback MP3s in `assets/audio/` and use absolute `https://beareab.com/assets/audio/` URLs in the catalog. Run `python3 scripts/waveforms.py assets/audio` with FFmpeg installed to check durations and update `waveforms.json`. Commit the MP3s, catalog, generated pages and waveforms together. After deployment, run `python3 scripts/check_streams.py`. It checks that each live file returns an MP3 audio type and serves the right bytes for an initial request and a seek. Also test playback, pause and resume in a mobile browser. The full album ZIPs remain on GitHub Releases.
 
-The featured home page selections use stable links such as `/#cottage`. Each release also has permanent track links such as `/music/solace/#solace-track-3`. Keep these identifiers when editing titles. Lyrics are searched in the browser. When a track is loaded, internal navigation keeps the same audio element playing. Direct MP3 links and full downloads work without scripts.
+Copy song link uses a permanent page such as `/music/solace/prudent/`. Each page includes its own preview title and a 1200×630 card with cover art, waveform, duration and up to three genres from the song’s primary and secondary tags. The URL uses the release ID and the slug of the song title. Preserve published slugs, home links such as `/#cottage` and album anchors such as `/music/solace/#solace-track-3` when editing the catalog. Lyrics are searched in the browser. When a track is loaded, internal navigation keeps the same audio element playing. Direct MP3 links and full downloads work without scripts.
 
 ## Quality gate
 
@@ -149,9 +151,10 @@ The release ID is a stable lowercase kebab-case identifier. It becomes part of p
 3. Add publishable lyrics to `music-lyrics.json` with keys such as `psion:2`. Omit lyrics that are not cleared for publication.
 4. Place canonical square artwork in `assets/downloads/` and provide concise, visual `artworkAlt`.
 5. Confirm every audio and download URL is HTTPS and publicly available.
-6. Regenerate all derived pages and discovery data:
+6. Regenerate song cards, pages and discovery data. The card renderer needs Python Playwright and Chromium. It reads the local fonts, covers, catalog and `waveforms.json`, so rerun it after updating any of those files.
 
    ```sh
+   python3 scripts/build_song_cards.py
    ruby scripts/build_music_pages.rb
    ```
 
@@ -163,13 +166,13 @@ The release ID is a stable lowercase kebab-case identifier. It becomes part of p
    bash scripts/build_responsive_images.sh
    ```
 
-8. Review generated release and lyric pages, then run:
+8. Review the generated release, song and lyric pages and the images in `assets/song-cards/`, then run
 
    ```sh
    bash scripts/check_site.sh
    ```
 
-The generator writes only changed output, so a second run should report that music pages are already current. CI performs the same generation in a temporary directory and fails on missing, obsolete, or stale artifacts without modifying the checkout.
+The generator writes only changed output, so a second run should report that music pages are already current. CI rebuilds the HTML and sitemap in a temporary directory. It checks the committed card paths and dimensions without running Chromium.
 
 ## Responsive images
 

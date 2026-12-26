@@ -17,13 +17,7 @@
               </div>
             </div>
           </header>
-          <div class="guide-terms">
-            <% separator = '<i aria-hidden="true"> · </i>' -%>
-            <% %w[primary secondary additional].each do |role| -%>
-            <p class="<%= role %>"><span><%= role.capitalize %>:</span> <bdi class="tag-values" dir="ltr"><%= guide[role].map { |g| tag_link(g) }.join(separator) %></bdi></p>
-            <% end -%>
-            <p class="descriptors"><span>Descriptors:</span> <bdi class="tag-values" dir="ltr"><%= descriptors(guide).map { |d| tag_link(d, "mood") }.join(separator) %></bdi></p>
-          </div>
+<%= song_terms(guide) -%>
           <% [track["credits"], track["lyricsCredit"]].compact.each do |credit| -%>
           <p class="credit"><%= h(credit) %></p>
           <% end -%>

@@ -1,4 +1,4 @@
-import {action, clock, createPlayer, el, icon, link, report} from "./listen.js?v=20261226-10"
+import {action, clock, createPlayer, el, icon, link, report} from "./listen.js?v=20261226-14"
 
 const one = (selector, parent=document) => parent.querySelector(selector)
 const all = (selector, parent=document) => [...parent.querySelectorAll(selector)]
@@ -34,6 +34,7 @@ const [albums, data, lyrics, waves] = await Promise.all([
 ])
 const player = createPlayer(waves)
 const releases = Object.keys(albums)
+const slug=word=>word.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")
 const tracks = releases.flatMap(id => {
   const album = albums[id]
   return album.tracks.map(song => {
@@ -42,8 +43,8 @@ const tracks = releases.flatMap(id => {
     const page = "/music/" + id + "/"
     const words = lyrics[key]
     return Object.assign(song, { album, key, release:id, meta:data[id], anchor, page, words,
-      url: page + "#" + anchor,
-      sheet: words ? page + "lyrics/" + song.title.toLowerCase() + "/" : null
+      url: page + slug(song.title) + "/",
+      sheet: words ? page + "lyrics/" + slug(song.title) + "/" : null
     })
   })
 })
@@ -114,9 +115,9 @@ function downloadLabels(parent,song) {
     a.dataset.title = song.album.title
   })
 }
-function copyButton(song, path=song.url) {
+function copyButton(song) {
   return action("Copy song link","link","copy-link",async () => {
-    const url = new URL(path,location.origin).href
+    const url = new URL(song.url,location.origin).href
     try {
       await navigator.clipboard.writeText(url)
       player.announce("Link copied for " + song.title)
@@ -134,7 +135,6 @@ function copyButton(song, path=song.url) {
 }
 
 const tagPath=(type,value)=>"/music/"+type+"s/"+slug(value)+"/"
-const slug=word=>word.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")
 const songGenres=song=>song.guide ? [...song.guide.primary,...song.guide.secondary,...song.guide.additional] : []
 const voice=song=>song.guide?.descriptors.includes("instrumental")?"instrumental":"vocal"
 const terms=song=>song.guide ? [...songGenres(song),...song.guide.moods,...song.guide.descriptors,
@@ -305,8 +305,7 @@ function home() {
   playAll.addEventListener("click",()=>player.playFrom(run[0],run,0))
   function show(song) {
     if (one("[data-scrub]", slot)?.dataset.scrub === song.key) return
-    const slug = picks.find(p=>p.song===song)?.slug
-    if (!slug) return
+    if (!order.includes(song)) return
     const caption = el("div","home-caption")
     const name = link(song.title,song.url,"home-title")
     const labels=el("div")
@@ -315,7 +314,7 @@ function home() {
     const pic=link("",song.page,"mini-cover")
     pic.append(artwork(song,true))
     pic.setAttribute("aria-label","Open " + song.album.title)
-    caption.append(pic,labels,copyButton(song,"/#"+slug))
+    caption.append(pic,labels,copyButton(song))
     const actions = el("div","home-actions")
     if (song.words) actions.append(action("Lyrics","lyrics","",()=>lyricPanel(song),true))
     else if(voice(song)==="instrumental") actions.append(link("Instrumental",tagPath("mood","instrumental")))
@@ -368,12 +367,28 @@ function releasePage(main) {
   fragment()
 }
 
+function trackPage(main) {
+  const song=record(main.dataset.release).tracks.find(t=>t.number===Number(main.dataset.track))
+  one(".catalog-feature",main).style.setProperty("--cover", 'url("' + art(song,480) + '")')
+  one("[data-track-player]",main).replaceChildren(player.controls(song,[song]))
+  one(".track-download",main).insertAdjacentHTML("afterbegin",icon("download"))
+  one(".words-link",main)?.insertAdjacentHTML("afterbegin",icon("lyrics"))
+  const copy=copyButton(song)
+  copy.append(el("span",null,"Copy link"))
+  one(".record-links",main).append(copy)
+  const related=one(".related-link",main)
+  if (related) {
+    related.hidden=false
+    related.addEventListener("click",()=>similarSongs(song))
+  }
+}
+
 function sheet(main) {
   const album = record(main.dataset.release)
   const song = album.tracks.find(t=>t.number===Number(main.dataset.track))
   const mount=one("[data-lyric-player]")
   mount.id=song.anchor
-  mount.replaceChildren(player.controls(song,[song]),copyButton(song,song.sheet))
+  mount.replaceChildren(player.controls(song,[song]),copyButton(song))
   downloadLabels(main,song)
   report("lyrics_view",song)
 }
@@ -667,6 +682,7 @@ function mount() {
   if (one("[data-home-player]")) home()
   else if (one("[data-catalog-player]")) catalog()
   else if (main.classList.contains("release-page")) releasePage(main)
+  else if (main.classList.contains("track-page")) trackPage(main)
   else if (main.classList.contains("lyric-page")) sheet(main)
   else if (main.classList.contains("playlist")) songCards(main)
   else if (main.classList.contains("genres")) genreDirectory(main)

@@ -90,6 +90,12 @@ def project_description(text)
 end
 
 
+TERMS_TEMPLATE = ERB.new(File.read(File.join(__dir__, "terms.html.erb")), trim_mode: "-")
+
+def song_terms(guide)
+  TERMS_TEMPLATE.result(binding)
+end
+
 SONG_TEMPLATE = ERB.new(File.read(File.join(__dir__, "song.html.erb")), trim_mode: "-")
 
 def album_songs(id, album, meta, lyrics)
@@ -97,7 +103,7 @@ def album_songs(id, album, meta, lyrics)
     key = "#{id}:#{track.fetch('number')}"
     anchor = track_anchor(id, track["number"])
     {id: id, key: key, album: album, track: track, words: lyrics.key?(key), anchor: anchor,
-     cover: "#{optimized_artwork_base(meta)}-480.webp", path: "#{release_path(id)}##{anchor}"}
+     cover: "#{optimized_artwork_base(meta)}-480.webp", path: song_path(id, track)}
   end
 end
 
@@ -150,4 +156,55 @@ def playlist_pages(all_songs, moods, vocabulary, music_html, asset_versions)
     }
     [path, template.result(binding)]
   end
+end
+
+# A fragment never reaches a link preview service. Publish each recording as a
+# real document, with its own metadata available before the player loads.
+def track_pages(catalog, metadata, lyrics, music_html, asset_versions)
+  menu = music_html.match(%r{<body>.*?</header>}m)[0]
+  footer = music_html.match(%r{<footer class="site-footer">.*</html>}m)[0]
+  template = ERB.new(File.read(File.join(__dir__, "track.html.erb")), trim_mode: "-")
+  pages = {}
+  catalog.each do |id, album|
+    meta = metadata.fetch(id)
+    artist = album.fetch("artist")
+    release = album.fetch("title")
+    single = album.fetch("tracks").size == 1
+    release_label = id == "eyesplice-split" ? "eyesplice split" : release
+    album.fetch("tracks").each do |track|
+      name = track.fetch("title")
+      number = track.fetch("number")
+      duration = format_time(track.fetch("duration"))
+      guide = track["guide"]
+      tags = guide ? (guide["primary"] + guide["secondary"]).first(3) : []
+      path = song_path(id, track)
+      url = SITE_URL + path
+      card = "#{SITE_URL}/assets/song-cards/#{id}-#{slugify(name)}.jpg"
+      words = lyrics.key?("#{id}:#{number}")
+      # Many messaging apps omit the description. Keep the track and artist
+      # first, followed by a few of this recording's own genres.
+      byline = "#{name} by #{artist}"
+      detail = single ? "Listen & download" : release
+      detail = tags.join(" · ") unless tags.empty?
+      title = "#{byline} — #{detail}"
+      page_title = title.size > 65 ? "#{byline} — #{tags.first(2).join(' · ')}" : title
+      origin = single && release == name ? "Single" : "From #{release}"
+      description = "#{origin} · #{duration}. Listen to “#{name}” by #{artist} and download the MP3 free."
+      description += " #{tags.join(' · ')}." unless tags.empty?
+      recording = recording_schema(id, album, track, lyrics, lyrics_mode: :link)
+      schema = {
+        "@context" => "https://schema.org",
+        "@graph" => [
+          {"@type" => "ItemPage", "@id" => "#{url}#webpage", "url" => url,
+           "name" => title, "description" => description, "image" => card,
+           "mainEntity" => {"@id" => recording.fetch("@id")}},
+          recording, artist_schema(artist),
+          {"@type" => "MusicAlbum", "@id" => "#{release_url(id)}#release",
+           "url" => release_url(id), "name" => release, "image" => SITE_URL + meta.fetch("artwork")}
+        ]
+      }
+      pages[path] = template.result(binding)
+    end
+  end
+  pages
 end

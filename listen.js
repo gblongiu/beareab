@@ -243,7 +243,8 @@ export function createPlayer(waves) {
     const sameSleeve = sleeve === lastSleeve
     lastSleeve = sleeve
     if (!sleeve) return
-    const open = currentRecord === hero.dataset.tone
+    const open = currentRecord === hero.dataset.tone &&
+      (!hero.dataset.recording || hero.dataset.recording === active?.key)
     // Navigation paints the correct position immediately. Only a change in
     // playback on an existing sleeve should animate it sliding in or out.
     const wasOpen = hero.classList.contains("has-playback")
