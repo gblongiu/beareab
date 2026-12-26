@@ -36,7 +36,7 @@
   <main id="main" class="listening-guide">
     <div class="shell">
 <% if scene -%>
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/music.html">Music</a> / <a href="/music/genres/">Listening guide</a></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/music.html">Music</a> / <a href="/music/genres/">Listening guide</a> / <a href="/music/genres/#scenes">Genres &amp; scenes</a></nav>
       <header class="scene-heading">
         <p class="eyebrow"><%= h(scene['where']) %></p>
         <h1><%= tag_link(name) %></h1>
@@ -62,8 +62,8 @@
         <div>
           <p class="eyebrow">beareab &nbsp; / &nbsp; <%= songs.size %> songs &nbsp; / &nbsp; <%= format_time(songs.sum { |s| s[:track]["duration"] }) %></p>
           <h1>Listening guide</h1>
-          <p>Pick a mix or build your own. Tap any genre or descriptor to narrow the songs. Tap a time to hear that moment.</p>
-          <a href="#scenes" class="more">Explore all <%= SCENES.size %> scenes ↓</a>
+          <p>Choose a mix or build your own. Pick the sounds you like, leave out the ones you don’t, then play the whole selection.</p>
+          <a href="#scenes" class="more">Genres &amp; scenes ↓</a>
         </div>
         <div class="guide-sleeves" aria-hidden="true">
           <% projects.keys.reverse.each_with_index do |id,i| -%>
@@ -79,32 +79,56 @@
         <a href="?voice=instrumental">Instrumentals</a>
       </nav>
       <div class="guide-filters" id="filters" tabindex="-1" role="group" aria-label="Find songs" hidden>
-        <div class="guide-selects">
-          <% [['genre','Genre','Add genre', SCENES.keys],['mood','Mood or sound','Add descriptor',moods],['album','Release','All releases',projects.map { |id,a| [id,a["title"]] }],['exclude','Leave out','Exclude a genre',SCENES.keys]].each do |key, label, any, choices| -%>
-          <label><span class="micro"><%= label %></span>
-            <select name="<%= key %>"><option value=""><%= any %></option>
-              <% choices.each do |choice|
-                val,caption = choice.is_a?(Array) ? choice : [slugify(choice),choice] -%>
-              <option value="<%= val %>"><%= h(caption == "Screamo" ? "Screamo (skramz)" : caption) %></option>
-              <% end -%>
-            </select>
+        <% groups = [
+          ["genre", "Genres", SCENES.keys],
+          ["mood", "Moods & sounds", moods],
+          ["album", "Releases", projects.map { |id,a| [id,a["title"]] }],
+          ["exclude", "Leave out", SCENES.keys]
+        ] -%>
+        <div class="filter-heading">
+          <div class="filter-groups" role="group" aria-label="Filter songs by">
+            <% groups.each do |key, label, _| -%>
+            <button type="button" data-group="<%= key %>" aria-pressed="<%= key == 'genre' %>" aria-controls="choices-<%= key %>"><%= h(label) %><span></span></button>
+            <% end -%>
+          </div>
+          <label class="tag-find">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input id="tag-search" type="search" placeholder="Find a genre" aria-label="Find a genre" autocomplete="off">
           </label>
+        </div>
+        <% groups.each do |key, label, choices| -%>
+        <div id="choices-<%= key %>" class="filter-choices" role="group" aria-label="<%= h(label) %>"<%= key == "genre" ? "" : " hidden" %>>
+          <% choices.each do |choice|
+            value, caption = choice.is_a?(Array) ? choice : [slugify(choice),choice]
+            caption = "Screamo (skramz)" if caption == "Screamo"
+          -%>
+          <label><input type="checkbox" name="<%= key %>" value="<%= value %>"><span><%= h(caption) %></span><small></small></label>
           <% end -%>
+        </div>
+        <% end -%>
+        <p class="filter-empty" hidden>No matches. <button type="button">Clear search</button></p>
+        <div class="filter-tools">
+          <button class="show-tags" type="button" aria-expanded="false"></button>
+          <button class="clear-group" type="button" hidden></button>
         </div>
         <details class="guide-options">
           <summary>Match options</summary>
-          <div class="guide-selects">
-            <label><span class="micro">Genre role</span>
-              <select name="tier"><option value="">All roles</option><option value="primary">Primary only</option><option value="secondary">Secondary only</option><option value="additional">Additional only</option></select>
-            </label>
-            <label><span class="micro">Combine tags</span>
-              <select name="match"><option value="">Match all</option><option value="any">Any in each group</option></select>
-            </label>
-            <label><span class="micro">Vocals</span>
-              <select name="voice"><option value="">Either</option><option value="vocal">With vocals</option><option value="instrumental">Instrumental</option></select>
-            </label>
-            <p>“Any” accepts any selected genre and any selected descriptor. Exclusions cover all roles.</p>
+          <div class="match-groups">
+            <% [
+              ["match", "Combine tags", [["", "Match all"], ["any", "Any in each group"]]],
+              ["tier", "Genre role", [["", "All roles"], ["primary", "Primary"], ["secondary", "Secondary"], ["additional", "Additional"]]],
+              ["voice", "Vocals", [["", "Either"], ["vocal", "With vocals"], ["instrumental", "Instrumental"]]]
+            ].each do |key, label, values| -%>
+            <fieldset>
+              <legend class="micro"><%= label %></legend>
+              <% values.each do |value, caption| -%>
+              <label><input type="radio" name="<%= key %>" value="<%= value %>"<%= value.empty? ? " checked" : "" %>><span><%= caption %></span></label>
+              <% end -%>
+            </fieldset>
+            <% end -%>
           </div>
+          <p>Primary genres shape the whole song. Secondary genres run through it. Additional genres point to brief passages or looser connections.</p>
+          <p>“Match all” keeps songs with every selected tag. “Any” needs one match per group. Choose as many releases as you like. Leaving out a genre removes it in every role.</p>
         </details>
         <div class="guide-chips"></div>
         <p class="mix-copy" hidden></p>
@@ -170,8 +194,15 @@
 <% end -%>
       </div>
       <section class="scene-index" id="scenes" aria-labelledby="scenes-title">
-        <h2 id="scenes-title">Genres &amp; scenes</h2>
-        <p>Primary genres shape the whole song. Secondary genres are sounds you’ll hear woven through it. Additional tags point to brief passages or looser connections. Choose a genre for its songs, or open the history to see how the scene took shape.</p>
+        <div class="scene-heading-row">
+          <h2 id="scenes-title">Genres &amp; scenes</h2>
+          <label class="tag-find" hidden>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input type="search" placeholder="Find a genre, place or decade" aria-label="Find a genre, place or decade" autocomplete="off">
+          </label>
+        </div>
+        <p>Choose a genre to play its songs. Open a history to hear how a scene took shape and where its sound turns up in beareab’s music.</p>
+        <div role="status" class="micro"></div>
         <nav aria-label="Scene histories">
           <% SCENES.each do |genre, info| -%>
           <div><strong><%= tag_link(genre == "Screamo" ? "Screamo / skramz" : genre, value: genre) %></strong>

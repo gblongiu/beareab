@@ -113,11 +113,13 @@ def guide_pages(catalog, metadata, lyrics, music_html, asset_versions)
   end
   moods = all_songs.flat_map { |s| descriptors(s[:track]["guide"]) }.uniq.sort
   vocabulary = editorial_terms(moods)
-  menu = music_html.match(%r{<body>.*?</header>}m)[0]
+  header = music_html.match(%r{<body>.*?</header>}m)[0].sub(' aria-current="page"', "")
   footer = music_html.match(%r{<footer class="site-footer">.*</html>}m)[0]
   template = ERB.new(File.read(File.join(__dir__, "guide.html.erb")), trim_mode: "-")
   [nil, *SCENES.keys].map do |name|
     scene = SCENES[name]
+    current = scene ? "#{GUIDE_PATH}#scenes" : GUIDE_PATH
+    menu = header.sub(%(href="#{current}"), %(href="#{current}" aria-current="page"))
     songs = name ? all_songs.select { |s| genres(s[:track]).include?(name) } : all_songs
     by_title = songs.to_h { |s| [s[:track]["title"], s[:track]] }
     path = name ? scene_path(name) : GUIDE_PATH

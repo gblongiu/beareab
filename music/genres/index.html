@@ -26,7 +26,7 @@
   <meta name="twitter:image:alt" content="Cover art for Spectacle, Psion and Solace by beareab">
   <link rel="icon" href="/favicon.ico">
   <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=20261226-6">
+  <link rel="stylesheet" href="/style.css?v=20261226-7">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -175,7 +175,9 @@
       </a>
       <nav id="navigation" aria-label="Primary">
         <ul class="nav-list">
-          <li><a href="/music.html" aria-current="page">Music</a></li>
+          <li><a href="/music.html">Music</a></li>
+          <li><a href="/music/genres/" aria-current="page">Listening guide</a></li>
+          <li><a href="/music/genres/#scenes">Genres &amp; scenes</a></li>
           <li><a href="/projects.html">Projects</a></li>
           <li><a href="/about.html">About</a></li>
           <li><a href="/connect.html">Connect</a></li>
@@ -192,8 +194,8 @@
         <div>
           <p class="eyebrow">beareab &nbsp; / &nbsp; 19 songs &nbsp; / &nbsp; 46:39</p>
           <h1>Listening guide</h1>
-          <p>Pick a mix or build your own. Tap any genre or descriptor to narrow the songs. Tap a time to hear that moment.</p>
-          <a href="#scenes" class="more">Explore all 56 scenes ↓</a>
+          <p>Choose a mix or build your own. Pick the sounds you like, leave out the ones you don’t, then play the whole selection.</p>
+          <a href="#scenes" class="more">Genres &amp; scenes ↓</a>
         </div>
         <div class="guide-sleeves" aria-hidden="true">
                     <img src="/assets/optimized/beareab-solace-480.webp" width="480" height="480" loading="eager" alt="">
@@ -210,270 +212,287 @@
                 <a href="?voice=instrumental">Instrumentals</a>
       </nav>
       <div class="guide-filters" id="filters" tabindex="-1" role="group" aria-label="Find songs" hidden>
-        <div class="guide-selects">
-                    <label><span class="micro">Genre</span>
-            <select name="genre"><option value="">Add genre</option>
-                            <option value="acoustic-rock">Acoustic rock</option>
-                            <option value="alternative-rock">Alternative rock</option>
-                            <option value="ambient-rock">Ambient rock</option>
-                            <option value="art-punk">Art punk</option>
-                            <option value="art-rock">Art rock</option>
-                            <option value="black-metal">Black metal</option>
-                            <option value="blackened-hardcore">Blackened hardcore</option>
-                            <option value="blackened-screamo">Blackened screamo</option>
-                            <option value="crust-punk">Crust punk</option>
-                            <option value="death-metal">Death metal</option>
-                            <option value="doom-metal">Doom metal</option>
-                            <option value="downtempo">Downtempo</option>
-                            <option value="drone">Drone</option>
-                            <option value="electronic">Electronic</option>
-                            <option value="emo">Emo</option>
-                            <option value="emocore">Emocore</option>
-                            <option value="emoviolence">Emoviolence</option>
-                            <option value="experimental-metal">Experimental metal</option>
-                            <option value="experimental-rock">Experimental rock</option>
-                            <option value="folk-punk">Folk punk</option>
-                            <option value="folk-rock">Folk rock</option>
-                            <option value="garage-rock">Garage rock</option>
-                            <option value="grindcore">Grindcore</option>
-                            <option value="grunge">Grunge</option>
-                            <option value="hardcore-punk">Hardcore punk</option>
-                            <option value="indie-pop">Indie pop</option>
-                            <option value="indie-rock">Indie rock</option>
-                            <option value="industrial-metal">Industrial metal</option>
-                            <option value="industrial-rock">Industrial rock</option>
-                            <option value="instrumental-hip-hop">Instrumental hip hop</option>
-                            <option value="krautrock">Krautrock</option>
-                            <option value="lo-fi-indie">Lo-fi indie</option>
-                            <option value="math-rock">Math rock</option>
-                            <option value="mathcore">Mathcore</option>
-                            <option value="melodic-hardcore">Melodic hardcore</option>
-                            <option value="metalcore">Metalcore</option>
-                            <option value="midwest-emo">Midwest emo</option>
-                            <option value="noise-rock">Noise rock</option>
-                            <option value="noisecore">Noisecore</option>
-                            <option value="post-hardcore">Post-hardcore</option>
-                            <option value="post-metal">Post-metal</option>
-                            <option value="post-punk">Post-punk</option>
-                            <option value="post-rock">Post-rock</option>
-                            <option value="powerviolence">Powerviolence</option>
-                            <option value="progressive-rock">Progressive rock</option>
-                            <option value="psychedelic-rock">Psychedelic rock</option>
-                            <option value="sass">Sass</option>
-                            <option value="screamo">Screamo (skramz)</option>
-                            <option value="slacker-rock">Slacker rock</option>
-                            <option value="slowcore">Slowcore</option>
-                            <option value="sludge-metal">Sludge metal</option>
-                            <option value="space-rock">Space rock</option>
-                            <option value="stoner-rock">Stoner rock</option>
-                            <option value="surf-rock">Surf rock</option>
-                            <option value="thrash-metal">Thrash metal</option>
-                            <option value="trip-hop">Trip hop</option>
-                          </select>
+                <div class="filter-heading">
+          <div class="filter-groups" role="group" aria-label="Filter songs by">
+                        <button type="button" data-group="genre" aria-pressed="true" aria-controls="choices-genre">Genres<span></span></button>
+                        <button type="button" data-group="mood" aria-pressed="false" aria-controls="choices-mood">Moods &amp; sounds<span></span></button>
+                        <button type="button" data-group="album" aria-pressed="false" aria-controls="choices-album">Releases<span></span></button>
+                        <button type="button" data-group="exclude" aria-pressed="false" aria-controls="choices-exclude">Leave out<span></span></button>
+                      </div>
+          <label class="tag-find">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input id="tag-search" type="search" placeholder="Find a genre" aria-label="Find a genre" autocomplete="off">
           </label>
-                    <label><span class="micro">Mood or sound</span>
-            <select name="mood"><option value="">Add descriptor</option>
-                            <option value="abrasive">abrasive</option>
-                            <option value="abrasive-electronic-textures">abrasive electronic textures</option>
-                            <option value="abrupt">abrupt</option>
-                            <option value="abstract">abstract</option>
-                            <option value="acoustic">acoustic</option>
-                            <option value="aggressive">aggressive</option>
-                            <option value="alienated">alienated</option>
-                            <option value="angular">angular</option>
-                            <option value="anxious">anxious</option>
-                            <option value="apocalyptic">apocalyptic</option>
-                            <option value="atmospheric">atmospheric</option>
-                            <option value="bass-heavy">bass-heavy</option>
-                            <option value="beat-driven">beat-driven</option>
-                            <option value="bittersweet">bittersweet</option>
-                            <option value="bouncy">bouncy</option>
-                            <option value="bright">bright</option>
-                            <option value="cathartic">cathartic</option>
-                            <option value="chaotic">chaotic</option>
-                            <option value="claustrophobic">claustrophobic</option>
-                            <option value="confrontational">confrontational</option>
-                            <option value="contemplative">contemplative</option>
-                            <option value="cyclical">cyclical</option>
-                            <option value="cynical">cynical</option>
-                            <option value="dense">dense</option>
-                            <option value="densely-layered">densely layered</option>
-                            <option value="desperate">desperate</option>
-                            <option value="disorienting">disorienting</option>
-                            <option value="dissonant">dissonant</option>
-                            <option value="distorted">distorted</option>
-                            <option value="dreamy">dreamy</option>
-                            <option value="driving">driving</option>
-                            <option value="dynamic">dynamic</option>
-                            <option value="dynamically-contrasting">dynamically contrasting</option>
-                            <option value="dystopian">dystopian</option>
-                            <option value="eccentric">eccentric</option>
-                            <option value="electronic">electronic</option>
-                            <option value="emotionally-exhausted">emotionally exhausted</option>
-                            <option value="emotionally-intense">emotionally intense</option>
-                            <option value="emotionally-raw">emotionally raw</option>
-                            <option value="emotionally-vulnerable">emotionally vulnerable</option>
-                            <option value="energetic">energetic</option>
-                            <option value="esoteric">esoteric</option>
-                            <option value="ethereal">ethereal</option>
-                            <option value="existential">existential</option>
-                            <option value="expansive">expansive</option>
-                            <option value="explosive">explosive</option>
-                            <option value="fragile">fragile</option>
-                            <option value="frantic">frantic</option>
-                            <option value="furious">furious</option>
-                            <option value="gothic">gothic</option>
-                            <option value="hazy">hazy</option>
-                            <option value="heavy">heavy</option>
-                            <option value="hypnotic">hypnotic</option>
-                            <option value="increasingly-abstract">increasingly abstract</option>
-                            <option value="instrumental">instrumental</option>
-                            <option value="intimate">intimate</option>
-                            <option value="intricate">intricate</option>
-                            <option value="introspective">introspective</option>
-                            <option value="laid-back">laid-back</option>
-                            <option value="layered">layered</option>
-                            <option value="literary">literary</option>
-                            <option value="lonely">lonely</option>
-                            <option value="mathematical">mathematical</option>
-                            <option value="mechanical">mechanical</option>
-                            <option value="meditative">meditative</option>
-                            <option value="melancholic">melancholic</option>
-                            <option value="mellow">mellow</option>
-                            <option value="melodic">melodic</option>
-                            <option value="menacing">menacing</option>
-                            <option value="metallic">metallic</option>
-                            <option value="motorik">motorik</option>
-                            <option value="nimble">nimble</option>
-                            <option value="nostalgic">nostalgic</option>
-                            <option value="off-kilter">off-kilter</option>
-                            <option value="ominous">ominous</option>
-                            <option value="oppressive">oppressive</option>
-                            <option value="paranoid">paranoid</option>
-                            <option value="philosophical">philosophical</option>
-                            <option value="playful">playful</option>
-                            <option value="political">political</option>
-                            <option value="politically-conscious">politically conscious</option>
-                            <option value="progressive">progressive</option>
-                            <option value="psychedelic">psychedelic</option>
-                            <option value="psychologically-unsettling">psychologically unsettling</option>
-                            <option value="punchy">punchy</option>
-                            <option value="raw">raw</option>
-                            <option value="reflective">reflective</option>
-                            <option value="relentless">relentless</option>
-                            <option value="repetitive">repetitive</option>
-                            <option value="restless">restless</option>
-                            <option value="rhythmic">rhythmic</option>
-                            <option value="rhythmically-complex">rhythmically complex</option>
-                            <option value="rhythmically-intricate">rhythmically intricate</option>
-                            <option value="ritualistic">ritualistic</option>
-                            <option value="self-critical">self-critical</option>
-                            <option value="sentimental">sentimental</option>
-                            <option value="sinister">sinister</option>
-                            <option value="soothing">soothing</option>
-                            <option value="spacious">spacious</option>
-                            <option value="stripped-down">stripped down</option>
-                            <option value="suffocating">suffocating</option>
-                            <option value="surreal">surreal</option>
-                            <option value="syncopated">syncopated</option>
-                            <option value="tender">tender</option>
-                            <option value="tense">tense</option>
-                            <option value="theatrical">theatrical</option>
-                            <option value="unhurried">unhurried</option>
-                            <option value="unpredictable">unpredictable</option>
-                            <option value="unsettling">unsettling</option>
-                            <option value="urgent">urgent</option>
-                            <option value="visceral">visceral</option>
-                            <option value="volatile">volatile</option>
-                            <option value="vulnerable">vulnerable</option>
-                            <option value="warm">warm</option>
-                            <option value="whimsical">whimsical</option>
-                            <option value="wistful">wistful</option>
-                          </select>
-          </label>
-                    <label><span class="micro">Release</span>
-            <select name="album"><option value="">All releases</option>
-                            <option value="spectacle">Spectacle</option>
-                            <option value="psion">Psion</option>
-                            <option value="eyesplice-split">beareab / eyesplice</option>
-                            <option value="solace">Solace</option>
-                          </select>
-          </label>
-                    <label><span class="micro">Leave out</span>
-            <select name="exclude"><option value="">Exclude a genre</option>
-                            <option value="acoustic-rock">Acoustic rock</option>
-                            <option value="alternative-rock">Alternative rock</option>
-                            <option value="ambient-rock">Ambient rock</option>
-                            <option value="art-punk">Art punk</option>
-                            <option value="art-rock">Art rock</option>
-                            <option value="black-metal">Black metal</option>
-                            <option value="blackened-hardcore">Blackened hardcore</option>
-                            <option value="blackened-screamo">Blackened screamo</option>
-                            <option value="crust-punk">Crust punk</option>
-                            <option value="death-metal">Death metal</option>
-                            <option value="doom-metal">Doom metal</option>
-                            <option value="downtempo">Downtempo</option>
-                            <option value="drone">Drone</option>
-                            <option value="electronic">Electronic</option>
-                            <option value="emo">Emo</option>
-                            <option value="emocore">Emocore</option>
-                            <option value="emoviolence">Emoviolence</option>
-                            <option value="experimental-metal">Experimental metal</option>
-                            <option value="experimental-rock">Experimental rock</option>
-                            <option value="folk-punk">Folk punk</option>
-                            <option value="folk-rock">Folk rock</option>
-                            <option value="garage-rock">Garage rock</option>
-                            <option value="grindcore">Grindcore</option>
-                            <option value="grunge">Grunge</option>
-                            <option value="hardcore-punk">Hardcore punk</option>
-                            <option value="indie-pop">Indie pop</option>
-                            <option value="indie-rock">Indie rock</option>
-                            <option value="industrial-metal">Industrial metal</option>
-                            <option value="industrial-rock">Industrial rock</option>
-                            <option value="instrumental-hip-hop">Instrumental hip hop</option>
-                            <option value="krautrock">Krautrock</option>
-                            <option value="lo-fi-indie">Lo-fi indie</option>
-                            <option value="math-rock">Math rock</option>
-                            <option value="mathcore">Mathcore</option>
-                            <option value="melodic-hardcore">Melodic hardcore</option>
-                            <option value="metalcore">Metalcore</option>
-                            <option value="midwest-emo">Midwest emo</option>
-                            <option value="noise-rock">Noise rock</option>
-                            <option value="noisecore">Noisecore</option>
-                            <option value="post-hardcore">Post-hardcore</option>
-                            <option value="post-metal">Post-metal</option>
-                            <option value="post-punk">Post-punk</option>
-                            <option value="post-rock">Post-rock</option>
-                            <option value="powerviolence">Powerviolence</option>
-                            <option value="progressive-rock">Progressive rock</option>
-                            <option value="psychedelic-rock">Psychedelic rock</option>
-                            <option value="sass">Sass</option>
-                            <option value="screamo">Screamo (skramz)</option>
-                            <option value="slacker-rock">Slacker rock</option>
-                            <option value="slowcore">Slowcore</option>
-                            <option value="sludge-metal">Sludge metal</option>
-                            <option value="space-rock">Space rock</option>
-                            <option value="stoner-rock">Stoner rock</option>
-                            <option value="surf-rock">Surf rock</option>
-                            <option value="thrash-metal">Thrash metal</option>
-                            <option value="trip-hop">Trip hop</option>
-                          </select>
-          </label>
+        </div>
+                <div id="choices-genre" class="filter-choices" role="group" aria-label="Genres">
+                    <label><input type="checkbox" name="genre" value="acoustic-rock"><span>Acoustic rock</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="alternative-rock"><span>Alternative rock</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="ambient-rock"><span>Ambient rock</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="art-punk"><span>Art punk</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="art-rock"><span>Art rock</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="black-metal"><span>Black metal</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="blackened-hardcore"><span>Blackened hardcore</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="blackened-screamo"><span>Blackened screamo</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="crust-punk"><span>Crust punk</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="death-metal"><span>Death metal</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="doom-metal"><span>Doom metal</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="downtempo"><span>Downtempo</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="drone"><span>Drone</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="electronic"><span>Electronic</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="emo"><span>Emo</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="emocore"><span>Emocore</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="emoviolence"><span>Emoviolence</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="experimental-metal"><span>Experimental metal</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="experimental-rock"><span>Experimental rock</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="folk-punk"><span>Folk punk</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="folk-rock"><span>Folk rock</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="garage-rock"><span>Garage rock</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="grindcore"><span>Grindcore</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="grunge"><span>Grunge</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="hardcore-punk"><span>Hardcore punk</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="indie-pop"><span>Indie pop</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="indie-rock"><span>Indie rock</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="industrial-metal"><span>Industrial metal</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="industrial-rock"><span>Industrial rock</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="instrumental-hip-hop"><span>Instrumental hip hop</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="krautrock"><span>Krautrock</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="lo-fi-indie"><span>Lo-fi indie</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="math-rock"><span>Math rock</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="mathcore"><span>Mathcore</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="melodic-hardcore"><span>Melodic hardcore</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="metalcore"><span>Metalcore</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="midwest-emo"><span>Midwest emo</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="noise-rock"><span>Noise rock</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="noisecore"><span>Noisecore</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="post-hardcore"><span>Post-hardcore</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="post-metal"><span>Post-metal</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="post-punk"><span>Post-punk</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="post-rock"><span>Post-rock</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="powerviolence"><span>Powerviolence</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="progressive-rock"><span>Progressive rock</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="psychedelic-rock"><span>Psychedelic rock</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="sass"><span>Sass</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="screamo"><span>Screamo (skramz)</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="slacker-rock"><span>Slacker rock</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="slowcore"><span>Slowcore</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="sludge-metal"><span>Sludge metal</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="space-rock"><span>Space rock</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="stoner-rock"><span>Stoner rock</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="surf-rock"><span>Surf rock</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="thrash-metal"><span>Thrash metal</span><small></small></label>
+                    <label><input type="checkbox" name="genre" value="trip-hop"><span>Trip hop</span><small></small></label>
                   </div>
+                <div id="choices-mood" class="filter-choices" role="group" aria-label="Moods &amp; sounds" hidden>
+                    <label><input type="checkbox" name="mood" value="abrasive"><span>abrasive</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="abrasive-electronic-textures"><span>abrasive electronic textures</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="abrupt"><span>abrupt</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="abstract"><span>abstract</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="acoustic"><span>acoustic</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="aggressive"><span>aggressive</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="alienated"><span>alienated</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="angular"><span>angular</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="anxious"><span>anxious</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="apocalyptic"><span>apocalyptic</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="atmospheric"><span>atmospheric</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="bass-heavy"><span>bass-heavy</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="beat-driven"><span>beat-driven</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="bittersweet"><span>bittersweet</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="bouncy"><span>bouncy</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="bright"><span>bright</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="cathartic"><span>cathartic</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="chaotic"><span>chaotic</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="claustrophobic"><span>claustrophobic</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="confrontational"><span>confrontational</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="contemplative"><span>contemplative</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="cyclical"><span>cyclical</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="cynical"><span>cynical</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="dense"><span>dense</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="densely-layered"><span>densely layered</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="desperate"><span>desperate</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="disorienting"><span>disorienting</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="dissonant"><span>dissonant</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="distorted"><span>distorted</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="dreamy"><span>dreamy</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="driving"><span>driving</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="dynamic"><span>dynamic</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="dynamically-contrasting"><span>dynamically contrasting</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="dystopian"><span>dystopian</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="eccentric"><span>eccentric</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="electronic"><span>electronic</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="emotionally-exhausted"><span>emotionally exhausted</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="emotionally-intense"><span>emotionally intense</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="emotionally-raw"><span>emotionally raw</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="emotionally-vulnerable"><span>emotionally vulnerable</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="energetic"><span>energetic</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="esoteric"><span>esoteric</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="ethereal"><span>ethereal</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="existential"><span>existential</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="expansive"><span>expansive</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="explosive"><span>explosive</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="fragile"><span>fragile</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="frantic"><span>frantic</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="furious"><span>furious</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="gothic"><span>gothic</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="hazy"><span>hazy</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="heavy"><span>heavy</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="hypnotic"><span>hypnotic</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="increasingly-abstract"><span>increasingly abstract</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="instrumental"><span>instrumental</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="intimate"><span>intimate</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="intricate"><span>intricate</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="introspective"><span>introspective</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="laid-back"><span>laid-back</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="layered"><span>layered</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="literary"><span>literary</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="lonely"><span>lonely</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="mathematical"><span>mathematical</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="mechanical"><span>mechanical</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="meditative"><span>meditative</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="melancholic"><span>melancholic</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="mellow"><span>mellow</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="melodic"><span>melodic</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="menacing"><span>menacing</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="metallic"><span>metallic</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="motorik"><span>motorik</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="nimble"><span>nimble</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="nostalgic"><span>nostalgic</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="off-kilter"><span>off-kilter</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="ominous"><span>ominous</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="oppressive"><span>oppressive</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="paranoid"><span>paranoid</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="philosophical"><span>philosophical</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="playful"><span>playful</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="political"><span>political</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="politically-conscious"><span>politically conscious</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="progressive"><span>progressive</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="psychedelic"><span>psychedelic</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="psychologically-unsettling"><span>psychologically unsettling</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="punchy"><span>punchy</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="raw"><span>raw</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="reflective"><span>reflective</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="relentless"><span>relentless</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="repetitive"><span>repetitive</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="restless"><span>restless</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="rhythmic"><span>rhythmic</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="rhythmically-complex"><span>rhythmically complex</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="rhythmically-intricate"><span>rhythmically intricate</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="ritualistic"><span>ritualistic</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="self-critical"><span>self-critical</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="sentimental"><span>sentimental</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="sinister"><span>sinister</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="soothing"><span>soothing</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="spacious"><span>spacious</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="stripped-down"><span>stripped down</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="suffocating"><span>suffocating</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="surreal"><span>surreal</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="syncopated"><span>syncopated</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="tender"><span>tender</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="tense"><span>tense</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="theatrical"><span>theatrical</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="unhurried"><span>unhurried</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="unpredictable"><span>unpredictable</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="unsettling"><span>unsettling</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="urgent"><span>urgent</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="visceral"><span>visceral</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="volatile"><span>volatile</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="vulnerable"><span>vulnerable</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="warm"><span>warm</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="whimsical"><span>whimsical</span><small></small></label>
+                    <label><input type="checkbox" name="mood" value="wistful"><span>wistful</span><small></small></label>
+                  </div>
+                <div id="choices-album" class="filter-choices" role="group" aria-label="Releases" hidden>
+                    <label><input type="checkbox" name="album" value="spectacle"><span>Spectacle</span><small></small></label>
+                    <label><input type="checkbox" name="album" value="psion"><span>Psion</span><small></small></label>
+                    <label><input type="checkbox" name="album" value="eyesplice-split"><span>beareab / eyesplice</span><small></small></label>
+                    <label><input type="checkbox" name="album" value="solace"><span>Solace</span><small></small></label>
+                  </div>
+                <div id="choices-exclude" class="filter-choices" role="group" aria-label="Leave out" hidden>
+                    <label><input type="checkbox" name="exclude" value="acoustic-rock"><span>Acoustic rock</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="alternative-rock"><span>Alternative rock</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="ambient-rock"><span>Ambient rock</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="art-punk"><span>Art punk</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="art-rock"><span>Art rock</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="black-metal"><span>Black metal</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="blackened-hardcore"><span>Blackened hardcore</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="blackened-screamo"><span>Blackened screamo</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="crust-punk"><span>Crust punk</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="death-metal"><span>Death metal</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="doom-metal"><span>Doom metal</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="downtempo"><span>Downtempo</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="drone"><span>Drone</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="electronic"><span>Electronic</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="emo"><span>Emo</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="emocore"><span>Emocore</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="emoviolence"><span>Emoviolence</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="experimental-metal"><span>Experimental metal</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="experimental-rock"><span>Experimental rock</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="folk-punk"><span>Folk punk</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="folk-rock"><span>Folk rock</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="garage-rock"><span>Garage rock</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="grindcore"><span>Grindcore</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="grunge"><span>Grunge</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="hardcore-punk"><span>Hardcore punk</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="indie-pop"><span>Indie pop</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="indie-rock"><span>Indie rock</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="industrial-metal"><span>Industrial metal</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="industrial-rock"><span>Industrial rock</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="instrumental-hip-hop"><span>Instrumental hip hop</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="krautrock"><span>Krautrock</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="lo-fi-indie"><span>Lo-fi indie</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="math-rock"><span>Math rock</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="mathcore"><span>Mathcore</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="melodic-hardcore"><span>Melodic hardcore</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="metalcore"><span>Metalcore</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="midwest-emo"><span>Midwest emo</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="noise-rock"><span>Noise rock</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="noisecore"><span>Noisecore</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="post-hardcore"><span>Post-hardcore</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="post-metal"><span>Post-metal</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="post-punk"><span>Post-punk</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="post-rock"><span>Post-rock</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="powerviolence"><span>Powerviolence</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="progressive-rock"><span>Progressive rock</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="psychedelic-rock"><span>Psychedelic rock</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="sass"><span>Sass</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="screamo"><span>Screamo (skramz)</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="slacker-rock"><span>Slacker rock</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="slowcore"><span>Slowcore</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="sludge-metal"><span>Sludge metal</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="space-rock"><span>Space rock</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="stoner-rock"><span>Stoner rock</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="surf-rock"><span>Surf rock</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="thrash-metal"><span>Thrash metal</span><small></small></label>
+                    <label><input type="checkbox" name="exclude" value="trip-hop"><span>Trip hop</span><small></small></label>
+                  </div>
+                <p class="filter-empty" hidden>No matches. <button type="button">Clear search</button></p>
+        <div class="filter-tools">
+          <button class="show-tags" type="button" aria-expanded="false"></button>
+          <button class="clear-group" type="button" hidden></button>
+        </div>
         <details class="guide-options">
           <summary>Match options</summary>
-          <div class="guide-selects">
-            <label><span class="micro">Genre role</span>
-              <select name="tier"><option value="">All roles</option><option value="primary">Primary only</option><option value="secondary">Secondary only</option><option value="additional">Additional only</option></select>
-            </label>
-            <label><span class="micro">Combine tags</span>
-              <select name="match"><option value="">Match all</option><option value="any">Any in each group</option></select>
-            </label>
-            <label><span class="micro">Vocals</span>
-              <select name="voice"><option value="">Either</option><option value="vocal">With vocals</option><option value="instrumental">Instrumental</option></select>
-            </label>
-            <p>“Any” accepts any selected genre and any selected descriptor. Exclusions cover all roles.</p>
-          </div>
+          <div class="match-groups">
+                        <fieldset>
+              <legend class="micro">Combine tags</legend>
+                            <label><input type="radio" name="match" value="" checked><span>Match all</span></label>
+                            <label><input type="radio" name="match" value="any"><span>Any in each group</span></label>
+                          </fieldset>
+                        <fieldset>
+              <legend class="micro">Genre role</legend>
+                            <label><input type="radio" name="tier" value="" checked><span>All roles</span></label>
+                            <label><input type="radio" name="tier" value="primary"><span>Primary</span></label>
+                            <label><input type="radio" name="tier" value="secondary"><span>Secondary</span></label>
+                            <label><input type="radio" name="tier" value="additional"><span>Additional</span></label>
+                          </fieldset>
+                        <fieldset>
+              <legend class="micro">Vocals</legend>
+                            <label><input type="radio" name="voice" value="" checked><span>Either</span></label>
+                            <label><input type="radio" name="voice" value="vocal"><span>With vocals</span></label>
+                            <label><input type="radio" name="voice" value="instrumental"><span>Instrumental</span></label>
+                          </fieldset>
+                      </div>
+          <p>Primary genres shape the whole song. Secondary genres run through it. Additional genres point to brief passages or looser connections.</p>
+          <p>“Match all” keeps songs with every selected tag. “Any” needs one match per group. Choose as many releases as you like. Leaving out a genre removes it in every role.</p>
         </details>
         <div class="guide-chips"></div>
         <p class="mix-copy" hidden></p>
@@ -936,7 +955,7 @@
               <a class="cue" href="https://beareab.com/assets/audio/beareab-solace-08-prudent.mp3#t=117">Listen from 1:57</a>
               <details>
                 <summary>Listening notes</summary>
-                <p>The dry, neatly spaced hits make a pocket deep enough to suggest <a data-genre="trip-hop" href="/music/genres/?genre=trip-hop">trip hop</a>. The guitar and the gradual shifts in weight give the piece its <a data-genre="post-rock" href="/music/genres/?genre=post-rock">post-rock</a> shape. “Cottage” is exactly the same length. There, repetition tightens a threat. Here, staying with a pattern for long enough starts to feel reassuring.</p>
+                <p>Follow the <a data-mood="acoustic" href="/music/genres/?mood=acoustic">acoustic</a> guitar for a while, then switch your attention to the drums. The guitar gives the tune a <a data-genre="folk-rock" href="/music/genres/?genre=folk-rock">folk rock</a> lilt. The dry, neatly spaced hits make a pocket deep enough to suggest <a data-genre="trip-hop" href="/music/genres/?genre=trip-hop">trip hop</a>. I hear the <a data-genre="post-rock" href="/music/genres/?genre=post-rock">post-rock</a> side in how gradually the balance between those parts changes.</p>
               </details>
             </div>
           </div>
@@ -944,8 +963,8 @@
           <div class="guide-terms">
                         <p class="primary"><span>Primary:</span> <a data-genre="post-rock" href="/music/genres/?genre=post-rock&amp;from=solace">Post-rock</a></p>
                         <p class="secondary"><span>Secondary:</span> <a data-genre="trip-hop" href="/music/genres/?genre=trip-hop&amp;from=solace">Trip hop</a> · <a data-genre="indie-rock" href="/music/genres/?genre=indie-rock&amp;from=solace">Indie rock</a></p>
-                        <p class="additional"><span>Additional:</span> <a data-genre="downtempo" href="/music/genres/?genre=downtempo&amp;from=solace">Downtempo</a> · <a data-genre="instrumental-hip-hop" href="/music/genres/?genre=instrumental-hip-hop&amp;from=solace">Instrumental hip hop</a> · <a data-genre="art-rock" href="/music/genres/?genre=art-rock&amp;from=solace">Art rock</a> · <a data-genre="ambient-rock" href="/music/genres/?genre=ambient-rock&amp;from=solace">Ambient rock</a></p>
-                        <p class="descriptors"><span>Descriptors:</span> <a data-mood="hypnotic" href="/music/genres/?mood=hypnotic&amp;from=solace">hypnotic</a> · <a data-mood="dreamy" href="/music/genres/?mood=dreamy&amp;from=solace">dreamy</a> · <a data-mood="instrumental" href="/music/genres/?mood=instrumental&amp;from=solace">instrumental</a> · <a data-mood="beat-driven" href="/music/genres/?mood=beat-driven&amp;from=solace">beat-driven</a> · <a data-mood="unhurried" href="/music/genres/?mood=unhurried&amp;from=solace">unhurried</a> · <a data-mood="atmospheric" href="/music/genres/?mood=atmospheric&amp;from=solace">atmospheric</a> · <a data-mood="meditative" href="/music/genres/?mood=meditative&amp;from=solace">meditative</a> · <a data-mood="repetitive" href="/music/genres/?mood=repetitive&amp;from=solace">repetitive</a> · <a data-mood="mellow" href="/music/genres/?mood=mellow&amp;from=solace">mellow</a> · <a data-mood="spacious" href="/music/genres/?mood=spacious&amp;from=solace">spacious</a> · <a data-mood="contemplative" href="/music/genres/?mood=contemplative&amp;from=solace">contemplative</a> · <a data-mood="soothing" href="/music/genres/?mood=soothing&amp;from=solace">soothing</a></p>
+                        <p class="additional"><span>Additional:</span> <a data-genre="downtempo" href="/music/genres/?genre=downtempo&amp;from=solace">Downtempo</a> · <a data-genre="instrumental-hip-hop" href="/music/genres/?genre=instrumental-hip-hop&amp;from=solace">Instrumental hip hop</a> · <a data-genre="art-rock" href="/music/genres/?genre=art-rock&amp;from=solace">Art rock</a> · <a data-genre="ambient-rock" href="/music/genres/?genre=ambient-rock&amp;from=solace">Ambient rock</a> · <a data-genre="acoustic-rock" href="/music/genres/?genre=acoustic-rock&amp;from=solace">Acoustic rock</a> · <a data-genre="folk-rock" href="/music/genres/?genre=folk-rock&amp;from=solace">Folk rock</a> · <a data-genre="folk-punk" href="/music/genres/?genre=folk-punk&amp;from=solace">Folk punk</a></p>
+                        <p class="descriptors"><span>Descriptors:</span> <a data-mood="hypnotic" href="/music/genres/?mood=hypnotic&amp;from=solace">hypnotic</a> · <a data-mood="dreamy" href="/music/genres/?mood=dreamy&amp;from=solace">dreamy</a> · <a data-mood="instrumental" href="/music/genres/?mood=instrumental&amp;from=solace">instrumental</a> · <a data-mood="acoustic" href="/music/genres/?mood=acoustic&amp;from=solace">acoustic</a> · <a data-mood="beat-driven" href="/music/genres/?mood=beat-driven&amp;from=solace">beat-driven</a> · <a data-mood="unhurried" href="/music/genres/?mood=unhurried&amp;from=solace">unhurried</a> · <a data-mood="atmospheric" href="/music/genres/?mood=atmospheric&amp;from=solace">atmospheric</a> · <a data-mood="meditative" href="/music/genres/?mood=meditative&amp;from=solace">meditative</a> · <a data-mood="repetitive" href="/music/genres/?mood=repetitive&amp;from=solace">repetitive</a> · <a data-mood="mellow" href="/music/genres/?mood=mellow&amp;from=solace">mellow</a> · <a data-mood="spacious" href="/music/genres/?mood=spacious&amp;from=solace">spacious</a> · <a data-mood="contemplative" href="/music/genres/?mood=contemplative&amp;from=solace">contemplative</a> · <a data-mood="soothing" href="/music/genres/?mood=soothing&amp;from=solace">soothing</a></p>
           </div>
         </article>
         <article class="guide-song" id="mistake" data-key="solace:9" aria-labelledby="mistake-name">
@@ -1028,21 +1047,21 @@
                           </div>
           </header>
           <div class="guide-reading">
-            <p>At <a class="timecode" data-track="desolate" data-position="58" href="https://beareab.com/assets/audio/beareab-solace-11-desolate.mp3#t=58" aria-label="Play Desolate from 0:58">0:58</a> the <a data-mood="bright" href="/music/genres/?mood=bright">bright</a> edge drops away and the grain of the strings comes forward. Compare the strumming at <a class="timecode" data-track="desolate" data-position="6" href="https://beareab.com/assets/audio/beareab-solace-11-desolate.mp3#t=6" aria-label="Play Desolate from 0:06">0:06</a> with its return at <a class="timecode" data-track="desolate" data-position="107" href="https://beareab.com/assets/audio/beareab-solace-11-desolate.mp3#t=107" aria-label="Play Desolate from 1:47">1:47</a>. The familiar figure feels a little lonelier the second time.</p>
+            <p>At <a class="timecode" data-track="desolate" data-position="58" href="https://beareab.com/assets/audio/beareab-solace-11-desolate.mp3#t=58" aria-label="Play Desolate from 0:58">0:58</a> the <a data-mood="bright" href="/music/genres/?mood=bright">bright</a> edge drops away, but the music barely gets quieter. Compare the guitar line at <a class="timecode" data-track="desolate" data-position="6" href="https://beareab.com/assets/audio/beareab-solace-11-desolate.mp3#t=6" aria-label="Play Desolate from 0:06">0:06</a> with its return at <a class="timecode" data-track="desolate" data-position="107" href="https://beareab.com/assets/audio/beareab-solace-11-desolate.mp3#t=107" aria-label="Play Desolate from 1:47">1:47</a>. The same figure feels a little lonelier the second time.</p>
             <div class="guide-actions">
               <a class="cue" href="https://beareab.com/assets/audio/beareab-solace-11-desolate.mp3#t=54">Listen from 0:54</a>
               <details>
                 <summary>Listening notes</summary>
-                <p>After five instrumentals, the voice returns to sing about people kept apart at work. There’s a <a data-genre="folk-punk" href="/music/genres/?genre=folk-punk">folk-punk</a> directness in how much of the arrangement a strummed figure can carry. The harsher passage makes the retreat into that small sound more pointed. Wanting company and wanting to be left alone get to occupy the same song.</p>
+                <p>After five instrumentals, the voice returns to sing about people kept apart at work. I hear the pull between <a data-genre="emo" href="/music/genres/?genre=emo">emo</a> and <a data-genre="screamo" href="/music/genres/?genre=screamo">screamo</a> most clearly in the retreat from the harsher passage. Wanting company and wanting to be left alone get to occupy the same song.</p>
               </details>
             </div>
           </div>
           <button type="button" class="expand-song more" aria-label="Show notes and tags for Desolate" hidden>Notes &amp; tags</button>
           <div class="guide-terms">
                         <p class="primary"><span>Primary:</span> <a data-genre="emo" href="/music/genres/?genre=emo&amp;from=solace">Emo</a></p>
-                        <p class="secondary"><span>Secondary:</span> <a data-genre="folk-punk" href="/music/genres/?genre=folk-punk&amp;from=solace">Folk punk</a> · <a data-genre="screamo" href="/music/genres/?genre=screamo&amp;from=solace">Screamo</a></p>
-                        <p class="additional"><span>Additional:</span> <a data-genre="lo-fi-indie" href="/music/genres/?genre=lo-fi-indie&amp;from=solace">Lo-fi indie</a> · <a data-genre="acoustic-rock" href="/music/genres/?genre=acoustic-rock&amp;from=solace">Acoustic rock</a> · <a data-genre="hardcore-punk" href="/music/genres/?genre=hardcore-punk&amp;from=solace">Hardcore punk</a> · <a data-genre="melodic-hardcore" href="/music/genres/?genre=melodic-hardcore&amp;from=solace">Melodic hardcore</a> · <a data-genre="folk-rock" href="/music/genres/?genre=folk-rock&amp;from=solace">Folk rock</a></p>
-                        <p class="descriptors"><span>Descriptors:</span> <a data-mood="reflective" href="/music/genres/?mood=reflective&amp;from=solace">reflective</a> · <a data-mood="anxious" href="/music/genres/?mood=anxious&amp;from=solace">anxious</a> · <a data-mood="stripped-down" href="/music/genres/?mood=stripped-down&amp;from=solace">stripped down</a> · <a data-mood="raw" href="/music/genres/?mood=raw&amp;from=solace">raw</a> · <a data-mood="intimate" href="/music/genres/?mood=intimate&amp;from=solace">intimate</a> · <a data-mood="acoustic" href="/music/genres/?mood=acoustic&amp;from=solace">acoustic</a> · <a data-mood="melancholic" href="/music/genres/?mood=melancholic&amp;from=solace">melancholic</a> · <a data-mood="alienated" href="/music/genres/?mood=alienated&amp;from=solace">alienated</a> · <a data-mood="lonely" href="/music/genres/?mood=lonely&amp;from=solace">lonely</a> · <a data-mood="vulnerable" href="/music/genres/?mood=vulnerable&amp;from=solace">vulnerable</a> · <a data-mood="politically-conscious" href="/music/genres/?mood=politically-conscious&amp;from=solace">politically conscious</a> · <a data-mood="desperate" href="/music/genres/?mood=desperate&amp;from=solace">desperate</a> · <a data-mood="introspective" href="/music/genres/?mood=introspective&amp;from=solace">introspective</a></p>
+                        <p class="secondary"><span>Secondary:</span> <a data-genre="screamo" href="/music/genres/?genre=screamo&amp;from=solace">Screamo</a></p>
+                        <p class="additional"><span>Additional:</span> <a data-genre="lo-fi-indie" href="/music/genres/?genre=lo-fi-indie&amp;from=solace">Lo-fi indie</a> · <a data-genre="hardcore-punk" href="/music/genres/?genre=hardcore-punk&amp;from=solace">Hardcore punk</a> · <a data-genre="melodic-hardcore" href="/music/genres/?genre=melodic-hardcore&amp;from=solace">Melodic hardcore</a></p>
+                        <p class="descriptors"><span>Descriptors:</span> <a data-mood="reflective" href="/music/genres/?mood=reflective&amp;from=solace">reflective</a> · <a data-mood="anxious" href="/music/genres/?mood=anxious&amp;from=solace">anxious</a> · <a data-mood="stripped-down" href="/music/genres/?mood=stripped-down&amp;from=solace">stripped down</a> · <a data-mood="raw" href="/music/genres/?mood=raw&amp;from=solace">raw</a> · <a data-mood="intimate" href="/music/genres/?mood=intimate&amp;from=solace">intimate</a> · <a data-mood="melancholic" href="/music/genres/?mood=melancholic&amp;from=solace">melancholic</a> · <a data-mood="alienated" href="/music/genres/?mood=alienated&amp;from=solace">alienated</a> · <a data-mood="lonely" href="/music/genres/?mood=lonely&amp;from=solace">lonely</a> · <a data-mood="vulnerable" href="/music/genres/?mood=vulnerable&amp;from=solace">vulnerable</a> · <a data-mood="politically-conscious" href="/music/genres/?mood=politically-conscious&amp;from=solace">politically conscious</a> · <a data-mood="desperate" href="/music/genres/?mood=desperate&amp;from=solace">desperate</a> · <a data-mood="introspective" href="/music/genres/?mood=introspective&amp;from=solace">introspective</a></p>
           </div>
         </article>
         <article class="guide-song" id="orwell" data-key="solace:12" aria-labelledby="orwell-name">
@@ -1113,8 +1132,15 @@
         </article>
       </div>
       <section class="scene-index" id="scenes" aria-labelledby="scenes-title">
-        <h2 id="scenes-title">Genres &amp; scenes</h2>
-        <p>Primary genres shape the whole song. Secondary genres are sounds you’ll hear woven through it. Additional tags point to brief passages or looser connections. Choose a genre for its songs, or open the history to see how the scene took shape.</p>
+        <div class="scene-heading-row">
+          <h2 id="scenes-title">Genres &amp; scenes</h2>
+          <label class="tag-find" hidden>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input type="search" placeholder="Find a genre, place or decade" aria-label="Find a genre, place or decade" autocomplete="off">
+          </label>
+        </div>
+        <p>Choose a genre to play its songs. Open a history to hear how a scene took shape and where its sound turns up in beareab’s music.</p>
+        <div role="status" class="micro"></div>
         <nav aria-label="Scene histories">
                     <div><strong><a data-genre="acoustic-rock" href="/music/genres/?genre=acoustic-rock">Acoustic rock</a></strong>
             <a class="history" href="/music/genres/acoustic-rock/" aria-label="Acoustic rock scene history">History ↗</a>
@@ -1364,6 +1390,6 @@
     </div>
   </footer>
   <script src="/analytics.js?v=20261226-4" defer></script>
-  <script src="/music.js?v=20261226-6" type="module"></script>
+  <script src="/music.js?v=20261226-7" type="module"></script>
 </body>
 </html>

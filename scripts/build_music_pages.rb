@@ -636,6 +636,8 @@ def render_lyric_page(release_id, release, release_meta, track, lyric_catalog, c
           <nav id="navigation" aria-label="Primary">
             <ul class="nav-list">
               <li><a href="/music.html" aria-current="page">Music</a></li>
+              <li><a href="/music/genres/">Listening guide</a></li>
+              <li><a href="/music/genres/#scenes">Genres &amp; scenes</a></li>
               <li><a href="/projects.html">Projects</a></li>
               <li><a href="/about.html">About</a></li>
               <li><a href="/connect.html">Connect</a></li>
@@ -897,6 +899,8 @@ def render_release_page(release_id, release, release_meta, lyric_catalog, catalo
           <nav id="navigation" aria-label="Primary">
             <ul class="nav-list">
               <li><a href="/music.html" aria-current="page">Music</a></li>
+              <li><a href="/music/genres/">Listening guide</a></li>
+              <li><a href="/music/genres/#scenes">Genres &amp; scenes</a></li>
               <li><a href="/projects.html">Projects</a></li>
               <li><a href="/about.html">About</a></li>
               <li><a href="/connect.html">Connect</a></li>

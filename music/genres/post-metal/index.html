@@ -26,7 +26,7 @@
   <meta name="twitter:image:alt" content="Cover art for Spectacle, Psion and Solace by beareab">
   <link rel="icon" href="/favicon.ico">
   <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=20261226-6">
+  <link rel="stylesheet" href="/style.css?v=20261226-7">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -73,7 +73,9 @@
       </a>
       <nav id="navigation" aria-label="Primary">
         <ul class="nav-list">
-          <li><a href="/music.html" aria-current="page">Music</a></li>
+          <li><a href="/music.html">Music</a></li>
+          <li><a href="/music/genres/">Listening guide</a></li>
+          <li><a href="/music/genres/#scenes" aria-current="page">Genres &amp; scenes</a></li>
           <li><a href="/projects.html">Projects</a></li>
           <li><a href="/about.html">About</a></li>
           <li><a href="/connect.html">Connect</a></li>
@@ -86,7 +88,7 @@
 
   <main id="main" class="listening-guide">
     <div class="shell">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/music.html">Music</a> / <a href="/music/genres/">Listening guide</a></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/music.html">Music</a> / <a href="/music/genres/">Listening guide</a> / <a href="/music/genres/#scenes">Genres &amp; scenes</a></nav>
       <header class="scene-heading">
         <p class="eyebrow">Oakland · 1990s</p>
         <h1><a data-genre="post-metal" href="/music/genres/?genre=post-metal">Post-metal</a></h1>
@@ -181,8 +183,15 @@
         </article>
       </div>
       <section class="scene-index" id="scenes" aria-labelledby="scenes-title">
-        <h2 id="scenes-title">Genres &amp; scenes</h2>
-        <p>Primary genres shape the whole song. Secondary genres are sounds you’ll hear woven through it. Additional tags point to brief passages or looser connections. Choose a genre for its songs, or open the history to see how the scene took shape.</p>
+        <div class="scene-heading-row">
+          <h2 id="scenes-title">Genres &amp; scenes</h2>
+          <label class="tag-find" hidden>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input type="search" placeholder="Find a genre, place or decade" aria-label="Find a genre, place or decade" autocomplete="off">
+          </label>
+        </div>
+        <p>Choose a genre to play its songs. Open a history to hear how a scene took shape and where its sound turns up in beareab’s music.</p>
+        <div role="status" class="micro"></div>
         <nav aria-label="Scene histories">
                     <div><strong><a data-genre="acoustic-rock" href="/music/genres/?genre=acoustic-rock">Acoustic rock</a></strong>
             <a class="history" href="/music/genres/acoustic-rock/" aria-label="Acoustic rock scene history">History ↗</a>
@@ -432,6 +441,6 @@
     </div>
   </footer>
   <script src="/analytics.js?v=20261226-4" defer></script>
-  <script src="/music.js?v=20261226-6" type="module"></script>
+  <script src="/music.js?v=20261226-7" type="module"></script>
 </body>
 </html>

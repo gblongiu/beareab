@@ -583,7 +583,10 @@
             "Downtempo",
             "Instrumental hip hop",
             "Art rock",
-            "Ambient rock"
+            "Ambient rock",
+            "Acoustic rock",
+            "Folk rock",
+            "Folk punk"
           ],
           "moods": [
             "Hypnotic",
@@ -591,6 +594,7 @@
           ],
           "descriptors": [
             "instrumental",
+            "acoustic",
             "beat-driven",
             "unhurried",
             "atmospheric",
@@ -603,7 +607,7 @@
           ],
           "cue": 117,
           "note": "Follow the drum pattern while the bass steps forward around 2:02. The balance changes, then turns again near 2:13. The beat hardly seems to notice.",
-          "detail": "The dry, neatly spaced hits make a pocket deep enough to suggest trip hop. The guitar and the gradual shifts in weight give the piece its post-rock shape. “Cottage” is exactly the same length. There, repetition tightens a threat. Here, staying with a pattern for long enough starts to feel reassuring."
+          "detail": "Follow the acoustic guitar for a while, then switch your attention to the drums. The guitar gives the tune a folk rock lilt. The dry, neatly spaced hits make a pocket deep enough to suggest trip hop. I hear the post-rock side in how gradually the balance between those parts changes."
         }
       },
       {
@@ -700,15 +704,12 @@
             "Emo"
           ],
           "secondary": [
-            "Folk punk",
             "Screamo"
           ],
           "additional": [
             "Lo-fi indie",
-            "Acoustic rock",
             "Hardcore punk",
-            "Melodic hardcore",
-            "Folk rock"
+            "Melodic hardcore"
           ],
           "moods": [
             "Reflective",
@@ -718,7 +719,6 @@
             "stripped down",
             "raw",
             "intimate",
-            "acoustic",
             "melancholic",
             "alienated",
             "lonely",
@@ -728,8 +728,8 @@
             "introspective"
           ],
           "cue": 54,
-          "note": "At 0:58 the bright edge drops away and the grain of the strings comes forward. Compare the strumming at 0:06 with its return at 1:47. The familiar figure feels a little lonelier the second time.",
-          "detail": "After five instrumentals, the voice returns to sing about people kept apart at work. There’s a folk-punk directness in how much of the arrangement a strummed figure can carry. The harsher passage makes the retreat into that small sound more pointed. Wanting company and wanting to be left alone get to occupy the same song."
+          "note": "At 0:58 the bright edge drops away, but the music barely gets quieter. Compare the guitar line at 0:06 with its return at 1:47. The same figure feels a little lonelier the second time.",
+          "detail": "After five instrumentals, the voice returns to sing about people kept apart at work. I hear the pull between emo and screamo most clearly in the retreat from the harsher passage. Wanting company and wanting to be left alone get to occupy the same song."
         }
       },
       {
