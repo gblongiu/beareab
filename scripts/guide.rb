@@ -72,23 +72,17 @@ def editorial_terms(moods)
   SCENES.each_key { |name| terms[name.downcase] = ["genre", name] }
   GENRE_ALIASES.each { |name, value| terms[name] = ["genre", value] }
   words = Regexp.union(terms.keys.sort_by { |s| -s.size })
-  [terms, /(?<![\w-])(?:#{words.source})(?![\w-])|“[^”]+”|\b\d+:\d{2}\b/i]
+  [terms, /(?<![\w-])(?:#{words.source})(?![\w-])|“[^”]+”/i]
 end
 
-def listening_text(text, vocabulary, song: nil, songs: {})
+def listening_text(text, vocabulary, songs: {})
   terms, pattern = vocabulary
   # Always escape the plain segments. No source text is treated as HTML.
   text.split(/(#{pattern})/).map do |token|
     if (term = terms[token.downcase])
       tag_link(token, term[0], value: term[1])
     elsif token.start_with?("“") && (title = token[1...-1].sub(/[,.]\z/, "")) && songs.key?(title)
-      song = songs.fetch(title)
       h(token).sub(h(title), %(<a href="##{slugify(title)}">#{h(title)}</a>))
-    elsif token.match?(/\A\d+:\d{2}\z/)
-      minutes, seconds = token.split(":").map(&:to_i)
-      offset = minutes * 60 + seconds
-      abort "Unmatched listening cue #{token}" unless song && offset < song.fetch("duration") && seconds < 60
-      %(<a class="timecode" data-track="#{slugify(song['title'])}" data-position="#{offset}" href="#{h(song['source'])}#t=#{offset}" aria-label="Play #{h(song['title'])} from #{token}">#{token}</a>)
     else
       h(token)
     end
@@ -139,6 +133,12 @@ def playlist_pages(all_songs, moods, vocabulary, music_html, asset_versions)
     name, path, scene, songs = entry.values_at(:name, :path, :scene, :songs)
     if songs
       by_title = songs.to_h { |s| [s[:track]["title"], s[:track]] }
+      if scene
+        connection = scene.fetch("connection")
+        abort "Remove timestamps from #{name} prose" if connection.match?(/\b\d+:\d{2}\b/)
+        titles = connection.scan(/“([^”]+)”/).flatten.map { |t| t.sub(/[,.]\z/, "") }
+        abort "Check song links in #{name}" if titles.empty? || (titles - by_title.keys).any?
+      end
       display = scene ? name : name.capitalize
       title = scene ? "#{name} | beareab genres" : "#{display} | beareab moods and sounds"
       description = scene ? "Listen to #{name.downcase} from beareab. Explore its history, related sounds and where you can hear it on each record." :

@@ -15,7 +15,7 @@
             </div>
           </header>
           <div class="guide-reading">
-            <p><%= listening_text(guide["note"], vocabulary, song: track) %></p>
+            <p><%= listening_text(guide["note"], vocabulary) %></p>
             <div class="guide-actions">
               <a class="cue" href="<%= h(track["source"]) %>#t=<%= guide["cue"] %>">Listen from <%= format_time(guide["cue"]) %></a>
             </div>

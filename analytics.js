@@ -230,9 +230,12 @@ function showConsentPrompt() {
   // Keep the player first and stay outside the controls it redraws. Navigation
   // replaces main, so the new page gets its own placement on refresh.
   const main = document.querySelector("main") || document.body;
-  const lead = main.firstElementChild;
-  if (lead?.matches(".front, .catalog-feature, .page-head")) lead.after(region);
-  else main.prepend(region);
+  const lead = main.querySelector(
+    ":scope > .front, :scope > .catalog-feature, :scope > .page-head, :scope > .statement-layout," +
+    ".scene-heading, .scene-index > p, .song-sheet, .about-copy > section"
+  );
+  if (lead) lead.after(region);
+  else main.append(region);
 }
 
 function downloadFormatFromUrl(url) {

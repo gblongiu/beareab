@@ -101,6 +101,7 @@ export function createPlayer(waves) {
 
   function begin() {
     if (!active || listen || audio.paused || audio.error || audio.ended) return
+    currentRecord = active.release
     const measured = report("audio_start", active, {playback_origin:playbackOrigin})
     listen = {measured, engaged:false}
   }
@@ -150,6 +151,7 @@ export function createPlayer(waves) {
     if (switched) {
       audio.pause()
       finish()
+      if (song.release !== currentRecord) currentRecord = null
       replay = false
       active = song
       waitedFor = null
@@ -225,6 +227,37 @@ export function createPlayer(waves) {
     })
   }
 
+  // A listen belongs to a song. The sleeve stays open across the whole record,
+  // even while the next track buffers or the player is on a different page.
+  let currentRecord = null
+  let lastSleeve = null
+  let spinningSince = null
+  let elapsed = 0
+  function refreshRecord() {
+    const now = performance.now()
+    if (spinningSince !== null) elapsed += now - spinningSince
+    if (!currentRecord) elapsed = 0
+    spinningSince = listen && !audio.paused && !audio.error ? now : null
+    const hero = document.querySelector(".catalog-feature")
+    const sleeve = hero?.querySelector(".art-slot")
+    const sameSleeve = sleeve === lastSleeve
+    lastSleeve = sleeve
+    if (!sleeve) return
+    const open = currentRecord === hero.dataset.tone
+    // Navigation paints the correct position immediately. Only a change in
+    // playback on an existing sleeve should animate it sliding in or out.
+    const wasOpen = hero.classList.contains("has-playback")
+    if (open !== wasOpen) {
+      sleeve.classList.toggle("slide-record", sameSleeve)
+      hero.classList.toggle("has-playback", open)
+    }
+    hero.classList.toggle("spinning", open && spinningSince !== null)
+    if (open && (!sameSleeve || !wasOpen)) {
+      const turn = sleeve.querySelector(".disc-label").getAnimations?.().find(a => a.animationName === "turn")
+      if (turn) turn.currentTime = elapsed
+    }
+  }
+
   function refresh() {
     document.querySelectorAll("[data-toggle]").forEach(btn => {
       const selected = active?.key === btn.dataset.toggle
@@ -238,9 +271,7 @@ export function createPlayer(waves) {
       btn.closest(".track-row, .record, .download-card")?.classList.toggle("is-active", selected)
     })
     document.body.classList.toggle("playing", !audio.paused && !audio.error)
-    // Selecting a track or scrubbing without playing leaves the record inside.
-    const hero = document.querySelector(".catalog-feature")
-    if (hero) hero.classList.toggle("has-playback", Boolean(listen && active?.release === hero.dataset.tone))
+    refreshRecord()
     progress()
   }
 
@@ -348,6 +379,7 @@ export function createPlayer(waves) {
       const close = action("Stop and close player","close","close-bar", () => {
         audio.pause()
         finish()
+        currentRecord = null
         active = shown = null
         waitedFor = null
         audio.removeAttribute("src")
@@ -387,6 +419,7 @@ export function createPlayer(waves) {
     if (!listen || !audio.ended || audio.error) return
     finish(true)
     replay = true
+    if (queue.indexOf(active) === queue.length - 1) currentRecord = null
     step(1, "autoplay")
     sync()
   })
@@ -407,6 +440,7 @@ export function createPlayer(waves) {
   audio.addEventListener("error", () => {
     if (!active || !audio.error) return
     listen = null
+    currentRecord = null
     announce("Couldn’t load the song. Tap play to retry.")
     sync()
   })

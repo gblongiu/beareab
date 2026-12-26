@@ -139,13 +139,13 @@ class AnalyticsBrowserTests(unittest.TestCase):
             ["audio_skip", 3, "manual"]
         ])
 
-    def test_same_song_timecodes_share_one_listen(self):
+    def test_same_song_cues_share_one_listen(self):
         p = self.open("/music/genres/electronic/")
-        first, second = p.locator(".scene-copy .timecode").all()
-        first.click()
-        t = p.evaluate("document.querySelector('audio').currentTime")
-        second.click()
-        self.assertGreater(p.evaluate("document.querySelector('audio').currentTime"), t)
+        p.locator("#temptation .round-play").click()
+        cue = p.locator("#temptation button.cue")
+        cue.click()
+        self.assertGreater(p.evaluate("document.querySelector('audio').currentTime"), 0)
+        cue.click()
         self.assertEqual(p.evaluate("commands('event').map(e=>e[0])"), ["audio_start"])
         self.assertEqual(self.playback_starts(p), [["Temptation", "manual"]])
         self.assertFalse(p.evaluate("document.querySelector('audio').paused"))
@@ -215,7 +215,13 @@ class AnalyticsBrowserTests(unittest.TestCase):
         self.assertGreater(cards.count(), 0)
         self.assertEqual(cards.locator(".timecode, .guide-reading details").count(), 0)
         for card in cards.all():
+            toggle = card.locator(".song-toggle")
+            if toggle.is_visible() and toggle.get_attribute("aria-expanded") == "false":
+                self.assertFalse(card.locator(".guide-reading").is_visible())
+                toggle.click()
+                self.assertEqual(toggle.get_attribute("aria-expanded"), "true")
             copy = card.locator(".guide-reading > p")
+            self.assertTrue(copy.is_visible())
             self.assertEqual(copy.count(), 1)
             description = copy.inner_text().strip()
             self.assertTrue(description)
@@ -242,7 +248,7 @@ class AnalyticsBrowserTests(unittest.TestCase):
     def test_album_to_genre_playlist_and_back(self):
         p = self.open("/music/psion/")
         channel = p.locator("article.guide-song[data-key='psion:3']")
-        channel.locator(".guide-terms .primary a[href='/music/genres/screamo/']").click()
+        channel.locator(".quick-genres a[href='/music/genres/screamo/']").click()
         p.wait_for_url("**/music/genres/screamo/")
         p.wait_for_selector("button.guide-play")
         self.assert_no_guide_filters(p)
@@ -264,7 +270,7 @@ class AnalyticsBrowserTests(unittest.TestCase):
         p.go_back()
         p.wait_for_selector(".guide-list #shadow")
         p.go_forward()
-        channel.locator("button.cue").wait_for()
+        channel.locator(".song-toggle").wait_for()
         self.assertFalse(p.evaluate("document.querySelector('audio').paused"))
 
     def test_solace_genre_roles_and_descriptor_links(self):
@@ -287,6 +293,7 @@ class AnalyticsBrowserTests(unittest.TestCase):
     def test_descriptor_link_opens_playable_playlist(self):
         p = self.open("/music/solace/")
         desolate = p.locator("article.guide-song[data-key='solace:11']")
+        desolate.locator(".song-toggle").click()
         desolate.locator(".guide-terms .descriptors a[href='/music/moods/anxious/']").click()
         p.wait_for_url("**/music/moods/anxious/")
         p.wait_for_selector("button.guide-play")
@@ -311,15 +318,69 @@ class AnalyticsBrowserTests(unittest.TestCase):
         p.wait_for_selector(".guide-play")
         self.assertTrue(p.locator(".guide-list #desolate").is_visible())
 
-    def test_scene_cues_follow_the_song_named_in_the_history(self):
+    def test_scene_links_reveal_songs_without_playing_them(self):
         p = self.open("/music/genres/death-metal/")
-        cues = p.locator(".scene-copy .timecode").all()
-        self.assertEqual(len(cues), 2)
-        for cue in cues:
-            cue.click()
-        titles = p.evaluate("commands('event').filter(([n])=>n==='audio_start').map(([,p])=>p.track_title)")
-        self.assertEqual(titles, ["Problems", "Channel"])
+        prose = p.locator(".scene-copy")
+        self.assertNotRegex(prose.inner_text(), r"\b\d+:\d{2}\b")
+        for name in ("problems", "channel", "channel"):
+            song = p.locator("#" + name)
+            self.assertFalse(song.locator(".guide-reading").is_visible())
+            prose.locator(f'a[href="#{name}"]').click()
+            song.locator(".guide-reading").wait_for()
+            self.assertEqual(urlsplit(p.url).fragment, name)
+            song.locator(".song-toggle").click()
+        self.assertEqual(self.playback_starts(p), [])
 
+    def test_shared_links_land_at_section_start_after_mobile_layout(self):
+        for path, target in (("/music/genres/post-hardcore/", "#history"),
+                             ("/music/solace/", "#listen")):
+            with self.subTest(path=path):
+                p = self.open(path + target, consent=None)
+                p.evaluate("document.fonts.ready")
+                top = p.locator(target).bounding_box()["y"]
+                self.assertGreaterEqual(top, p.locator(".site-header").bounding_box()["height"])
+                self.assertLess(top, 145)
+
+    def test_phone_deep_link_and_desktop_notes(self):
+        p = self.open("/music/solace/#solace-track-4")
+        p.locator("#solace-track-4 .guide-reading").wait_for()
+        self.assertEqual(p.locator(".guide-reading:visible").count(), 1)
+        self.assertEqual(p.locator(".guide-song .round-play:visible").count(), 13)
+        p.set_viewport_size({"width": 1440, "height": 900})
+        self.assertEqual(p.locator(".guide-reading:visible").count(), 13)
+        self.assertEqual(p.locator(".song-toggle:visible").count(), 0)
+        p.set_viewport_size({"width": 375, "height": 780})
+        self.assertEqual(p.locator(".guide-reading:visible").count(), 1)
+
+    def test_search_queue_and_record_survive_return(self):
+        p = self.open("/music.html")
+        p.set_viewport_size({"width": 1440, "height": 900})
+        p.locator("#find").fill("postrock")
+        count = p.locator("#matches article").count()
+        self.assertGreater(count, 0)
+        p.locator("#find").fill("post-rock")
+        self.assertEqual(p.locator("#matches article").count(), count)
+        p.locator("#find").fill("screamo")
+        p.locator("#matches .round-play").first.click()
+        p.locator(".console .skip").last.click()
+        self.assertEqual(self.playback_starts(p), [["Spectacle", "manual"], ["Shadow", "manual"]])
+        p.locator(".next-release").click()
+        self.assertFalse(p.locator(".disc").is_visible())
+        p.locator(".previous-release").click()
+        hero = p.locator(".catalog-feature")
+        self.assertEqual(hero.locator(".playing-title strong").inner_text(), "Shadow")
+        self.assertTrue(hero.locator(".disc").is_visible())
+        self.assertEqual(hero.locator(".slide-record").count(), 0)
+        hero.locator(".art-slot").click()
+        p.wait_for_selector("[data-release-hero] .disc")
+        self.assertEqual(hero.locator(".slide-record").count(), 0)
+        self.assertEqual(hero.locator(".playing-title strong").inner_text(), "Shadow")
+        p.go_back()
+        p.wait_for_selector("[data-catalog-player] .disc")
+        self.assertEqual(p.locator("#find").input_value(), "screamo")
+        self.assertEqual(p.locator("#matches article").count(), 9)
+        self.assertFalse(p.evaluate("document.querySelector('audio').paused"))
+        self.assertEqual(hero.locator(".slide-record").count(), 0)
 
     def test_failed_or_blocked_playback_and_scrub_only(self):
         p = self.open()
@@ -381,7 +442,7 @@ class AnalyticsBrowserTests(unittest.TestCase):
         p.wait_for_selector(".now-bar", state="attached")
         self.assertEqual(p.locator(".analytics-consent, script[src*='googletagmanager']").count(), 0)
         p.evaluate("beareabAnalytics.reset()")
-        self.assertEqual(p.locator("main > .analytics-consent:first-child").count(), 1)
+        self.assertEqual(p.locator(".about-copy > section:first-child + .analytics-consent").count(), 1)
 
     def test_failed_consent_storage_keeps_analytics_off_on_refresh(self):
         p = self.open("/", consent=None)
