@@ -290,6 +290,21 @@ class AnalyticsBrowserTests(unittest.TestCase):
         self.assertEqual(prudent.locator(".descriptors a[href='/music/moods/acoustic/']").count(), 1)
         self.assertEqual(desolate.locator("a[href='/music/moods/acoustic/']").count(), 0)
 
+    def test_cottage_and_curve_join_the_hardcore_punk_queue(self):
+        p = self.open("/music/solace/#solace-track-3")
+        self.assertEqual(p.locator("#solace-track-5 .additional a[href='/music/genres/hardcore-punk/']").count(), 1)
+        p.locator("#solace-track-3 .secondary a[href='/music/genres/hardcore-punk/']").click()
+        p.wait_for_url("**/music/genres/hardcore-punk/")
+        p.locator(".guide-play").click()
+        p.evaluate("hear([0,100]); end(); hear([0,100]); end()")
+        self.assertEqual(self.playback_starts(p), [
+            ["Limit", "manual"], ["Dialect", "autoplay"], ["Cottage", "autoplay"]
+        ])
+        p.evaluate("hear([0,100]); end()")
+        self.assertEqual(self.playback_starts(p)[-1], ["Curve", "autoplay"])
+        self.assertEqual(p.locator(".scene-songs a").all_text_contents(),
+                         ["Limit", "Dialect", "Cottage", "Curve", "Desolate", "Orwell", "Cope"])
+
     def test_descriptor_link_opens_playable_playlist(self):
         p = self.open("/music/solace/")
         desolate = p.locator("article.guide-song[data-key='solace:11']")
