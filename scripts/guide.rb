@@ -9,16 +9,19 @@ def scene_path(name)
 end
 
 def genres(track)
-  track.fetch("guide").values_at("primary", "secondary").flatten
+  track.fetch("guide").values_at("primary", "secondary", "additional").flatten
 end
 
 def check_guide(catalog)
   listed = catalog.values.select { |r| r["artist"] == "beareab" }.flat_map { |r| r.fetch("tracks") }
   anchors = listed.map { |t| slugify(t.fetch("title")) }
   abort "Duplicate guide anchor" unless anchors.uniq == anchors
+  SETS.each_value do |_, _, ids|
+    abort "Invalid listening order" unless ids.uniq == ids && (ids - anchors).empty?
+  end
   listed.each do |song|
     g = song.fetch("guide")
-    %w[primary secondary moods descriptors].each do |field|
+    %w[primary secondary additional moods descriptors].each do |field|
       values = g.fetch(field)
       abort "Invalid #{field} for #{song['title']}" unless values.is_a?(Array) && values.any? && values.uniq == values && values.all? { |v| v.is_a?(String) && !v.strip.empty? }
     end
@@ -33,9 +36,70 @@ def check_guide(catalog)
   end
 end
 
-def genre_links(names)
-  names.map { |genre| %(<a href="#{scene_path(genre)}">#{h(genre)}</a>) }.join(" · ")
+# Tags use real links, including in the plain HTML catalog and lyric sheets.
+def tag_link(label, kind = "genre", from: nil, value: label)
+  slug = slugify(value)
+  context = from ? "&amp;from=#{from}" : ""
+  %(<a data-#{kind}="#{slug}" href="#{GUIDE_PATH}?#{kind}=#{slug}#{context}">#{h(label)}</a>)
 end
+
+def genre_links(names, from: nil)
+  names.map { |genre| tag_link(genre, from: from) }.join(" · ")
+end
+
+def short_tags(track, id)
+  g = track.fetch("guide")
+  genre_links(g["primary"] + g["secondary"], from: id) +
+    %( · <a class="all-tags" href="#{GUIDE_PATH}?from=#{id}##{slugify(track['title'])}">All tags</a>)
+end
+
+def descriptors(guide)
+  (guide["moods"] + guide["descriptors"]).map(&:downcase).uniq
+end
+
+# Link each term once per occurrence. A scene can discuss several songs, so
+# a listening cue belongs to the most recently named song in that paragraph.
+GENRE_ALIASES = {"skramz" => "Screamo", "emotional hardcore" => "Emocore", "folk-punk" => "Folk punk"}.freeze
+
+def editorial_terms(moods)
+  terms = moods.to_h { |value| [value, ["mood", value]] }
+  SCENES.each_key { |name| terms[name.downcase] = ["genre", name] }
+  GENRE_ALIASES.each { |name, value| terms[name] = ["genre", value] }
+  words = Regexp.union(terms.keys.sort_by { |s| -s.size })
+  [terms, /(?<![\w-])(?:#{words.source})(?![\w-])|“[^”]+”|\b\d+:\d{2}\b/i]
+end
+
+def listening_text(text, vocabulary, song: nil, songs: {})
+  terms, pattern = vocabulary
+  # Always escape the plain segments. No source text is treated as HTML.
+  text.split(/(#{pattern})/).map do |token|
+    if (term = terms[token.downcase])
+      tag_link(token, term[0], value: term[1])
+    elsif token.start_with?("“") && (title = token[1...-1].sub(/[,.]\z/, "")) && songs.key?(title)
+      song = songs.fetch(title)
+      h(token).sub(h(title), %(<a href="##{slugify(title)}">#{h(title)}</a>))
+    elsif token.match?(/\A\d+:\d{2}\z/)
+      minutes, seconds = token.split(":").map(&:to_i)
+      offset = minutes * 60 + seconds
+      abort "Unmatched listening cue #{token}" unless song && offset < song.fetch("duration") && seconds < 60
+      %(<a class="timecode" data-track="#{slugify(song['title'])}" data-position="#{offset}" href="#{h(song['source'])}#t=#{offset}" aria-label="Play #{h(song['title'])} from #{token}">#{token}</a>)
+    else
+      h(token)
+    end
+  end.join
+end
+
+def project_description(text)
+  h(text).gsub(/\belectronic\b/i) { |word| %(<a href="/music.html#ucygrx">#{word}</a>) }
+end
+
+
+# Deliberate running orders, independent of album and genre ranking.
+SETS = {
+  "switchbacks" => ["Switchbacks", "Start with a whisper of guitar, hit the loudest turn, then come out somewhere quieter. Six songs across four releases.", %w[projection problems figment spectacle prudent love]],
+  "pressure" => ["Under pressure", "The beat keeps shifting under your feet. Follow it from the first jolt of Limit to the long low ending of Shadow.", %w[limit temptation spectacle problems channel shadow]],
+  "after-hours" => ["After hours", "The room gets quieter after the first outburst in Love. Follow the spaces between the notes all the way to Desolate.", %w[love figment prudent obstruct desolate]]
+}.freeze
 
 def guide_pages(catalog, metadata, lyrics, music_html, asset_versions)
   projects = catalog.select { |_, album| album["artist"] == "beareab" }
@@ -47,13 +111,15 @@ def guide_pages(catalog, metadata, lyrics, music_html, asset_versions)
        path: "#{release_path(id)}##{track_anchor(id, track['number'])}"}
     end
   end
-  moods = all_songs.flat_map { |s| s[:track]["guide"]["moods"] }.uniq.sort
+  moods = all_songs.flat_map { |s| descriptors(s[:track]["guide"]) }.uniq.sort
+  vocabulary = editorial_terms(moods)
   menu = music_html.match(%r{<body>.*?</header>}m)[0]
   footer = music_html.match(%r{<footer class="site-footer">.*</html>}m)[0]
   template = ERB.new(File.read(File.join(__dir__, "guide.html.erb")), trim_mode: "-")
   [nil, *SCENES.keys].map do |name|
     scene = SCENES[name]
     songs = name ? all_songs.select { |s| genres(s[:track]).include?(name) } : all_songs
+    by_title = songs.to_h { |s| [s[:track]["title"], s[:track]] }
     path = name ? scene_path(name) : GUIDE_PATH
     title = name ? "#{name} in beareab’s music | Genres & scenes" : "beareab listening guide | Songs by genre, mood and scene"
     description = name ? "Hear #{name.downcase} in beareab’s songs. Explore the scene, its history and related sounds with listening notes and timestamped cues." :

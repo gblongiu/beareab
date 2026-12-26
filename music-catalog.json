@@ -18,6 +18,12 @@
             "Screamo",
             "Noise rock"
           ],
+          "additional": [
+            "Metalcore",
+            "Sludge metal",
+            "Experimental rock",
+            "Sass"
+          ],
           "moods": [
             "Ominous",
             "Frantic"
@@ -25,7 +31,14 @@
           "descriptors": [
             "angular",
             "dissonant",
-            "claustrophobic"
+            "claustrophobic",
+            "unpredictable",
+            "theatrical",
+            "abrasive",
+            "introspective",
+            "surreal",
+            "psychologically unsettling",
+            "dynamically contrasting"
           ],
           "cue": 13,
           "note": "On headphones, the house in the lyric seems to change size. At 0:16 nearly everything pulls into the left ear. Ten seconds later the low end rushes back across both sides.",
@@ -52,6 +65,12 @@
             "Emo",
             "Math rock"
           ],
+          "additional": [
+            "Melodic hardcore",
+            "Midwest emo",
+            "Experimental rock",
+            "Emocore"
+          ],
           "moods": [
             "Anxious",
             "Reflective"
@@ -59,7 +78,12 @@
           "descriptors": [
             "angular",
             "intimate",
-            "restless"
+            "restless",
+            "self-critical",
+            "melodic",
+            "emotionally vulnerable",
+            "contemplative",
+            "rhythmically intricate"
           ],
           "cue": 32,
           "note": "At 0:36 a heavier pulse slips under the guitar. The volume barely moves, yet the same nervous phrasing suddenly feels like it has something to push against.",
@@ -81,6 +105,11 @@
             "Noise rock",
             "Post-rock"
           ],
+          "additional": [
+            "Post-metal",
+            "Metalcore",
+            "Drone"
+          ],
           "moods": [
             "Anxious",
             "Ominous"
@@ -88,7 +117,13 @@
           "descriptors": [
             "volatile",
             "layered",
-            "confrontational"
+            "confrontational",
+            "dissonant",
+            "atmospheric",
+            "oppressive",
+            "expansive",
+            "cathartic",
+            "increasingly abstract"
           ],
           "cue": 205,
           "note": "For most of the song the pressure comes from one layer rubbing against another. At 3:28 the top suddenly disappears. A low sound stays planted in the center, almost as loud as the commotion it replaces.",
@@ -109,6 +144,11 @@
             "Black metal",
             "Emoviolence"
           ],
+          "additional": [
+            "Blackened screamo",
+            "Death metal",
+            "Experimental metal"
+          ],
           "moods": [
             "Frantic",
             "Ominous"
@@ -116,7 +156,14 @@
           "descriptors": [
             "abrasive",
             "ritualistic",
-            "repetitive"
+            "repetitive",
+            "relentless",
+            "densely layered",
+            "hypnotic",
+            "chaotic",
+            "esoteric",
+            "mechanical",
+            "apocalyptic"
           ],
           "cue": 6,
           "note": "The bright, scouring sound barely lets up. Underneath it the low end keeps surging in roughly sixteen-second waves. Catch the first two around 0:08 and 0:24.",
@@ -144,6 +191,15 @@
             "Post-rock",
             "Noise rock"
           ],
+          "additional": [
+            "Midwest emo",
+            "Indie rock",
+            "Post-metal",
+            "Math rock",
+            "Slacker rock",
+            "Emocore",
+            "Slowcore"
+          ],
           "moods": [
             "Bittersweet",
             "Tender",
@@ -152,7 +208,14 @@
           "descriptors": [
             "dynamic",
             "vulnerable",
-            "repetitive"
+            "repetitive",
+            "melancholic",
+            "intimate",
+            "nostalgic",
+            "existential",
+            "fragile",
+            "cathartic",
+            "emotionally raw"
           ],
           "cue": 44,
           "note": "The outburst comes early. A sharp edge cuts through at 0:46, the sound caves in, and a low pulse starts to show through around 0:59. The song spends its second half learning to live at that quieter level.",
@@ -174,6 +237,12 @@
             "Grindcore",
             "Screamo"
           ],
+          "additional": [
+            "Powerviolence",
+            "Noisecore",
+            "Sludge metal",
+            "Death metal"
+          ],
           "moods": [
             "Furious",
             "Frantic"
@@ -181,7 +250,14 @@
           "descriptors": [
             "abrasive",
             "chaotic",
-            "confrontational"
+            "confrontational",
+            "suffocating",
+            "distorted",
+            "aggressive",
+            "dissonant",
+            "cynical",
+            "explosive",
+            "abrasive electronic textures"
           ],
           "cue": 5,
           "note": "For eight seconds the opening is practically all sharp edges. Then the bass hits. Around 1:18 the sound turns much darker with surprisingly little change in overall volume.",
@@ -208,6 +284,11 @@
           "secondary": [
             "Industrial rock"
           ],
+          "additional": [
+            "Industrial metal",
+            "Metalcore",
+            "Thrash metal"
+          ],
           "moods": [
             "Frantic",
             "Furious"
@@ -215,7 +296,14 @@
           "descriptors": [
             "mechanical",
             "dense",
-            "disorienting"
+            "disorienting",
+            "angular",
+            "syncopated",
+            "metallic",
+            "claustrophobic",
+            "aggressive",
+            "abstract",
+            "philosophical"
           ],
           "cue": 22,
           "note": "An emphatic pulse lands about every four tenths of a second. Around 0:28 it starts slipping out of that pattern. The sound stays so dense that the change feels like a stumble inside a machine.",
@@ -236,6 +324,13 @@
           "secondary": [
             "Post-hardcore"
           ],
+          "additional": [
+            "Post-punk",
+            "Indie rock",
+            "Math rock",
+            "Hardcore punk",
+            "Emocore"
+          ],
           "moods": [
             "Anxious",
             "Cathartic"
@@ -243,7 +338,13 @@
           "descriptors": [
             "explosive",
             "melodic",
-            "abrupt"
+            "abrupt",
+            "sentimental",
+            "introspective",
+            "wistful",
+            "vulnerable",
+            "dynamically contrasting",
+            "emotionally intense"
           ],
           "cue": 36,
           "note": "Follow the quick pulse through 0:40. The sound jumps about eight decibels and the high end opens up, but the pulse carries on underneath. It feels like a thought that suddenly has to be shouted.",
@@ -265,6 +366,12 @@
           "secondary": [
             "Sludge metal"
           ],
+          "additional": [
+            "Grunge",
+            "Stoner rock",
+            "Doom metal",
+            "Alternative rock"
+          ],
           "moods": [
             "Ominous",
             "Furious"
@@ -272,7 +379,15 @@
           "descriptors": [
             "bass-heavy",
             "literary",
-            "menacing"
+            "menacing",
+            "theatrical",
+            "sinister",
+            "repetitive",
+            "distorted",
+            "heavy",
+            "hypnotic",
+            "gothic",
+            "psychologically unsettling"
           ],
           "cue": 8,
           "note": "The opening sits low and dead center. Around 0:12 the sound spreads out and grows teeth. A remarkably steady half-second thud keeps going under the exchange between the two sisters.",
@@ -292,7 +407,13 @@
             "Post-hardcore"
           ],
           "secondary": [
+            "Mathcore",
             "Noise rock"
+          ],
+          "additional": [
+            "Industrial metal",
+            "Experimental rock",
+            "Electronic"
           ],
           "moods": [
             "Ominous",
@@ -301,11 +422,18 @@
           "descriptors": [
             "electronic",
             "repetitive",
-            "tense"
+            "tense",
+            "syncopated",
+            "angular",
+            "mechanical",
+            "unsettling",
+            "aggressive",
+            "layered",
+            "rhythmically complex"
           ],
-          "cue": 27,
-          "note": "The low figure drops out around 0:30. It takes another half minute for the full weight to arrive. That delay makes the repeated warning sound increasingly like an invitation.",
-          "detail": "Paul Isham’s voice and electronics, Matt Nichols’s drums and Gabriel Long’s guitar each pull at the pulse. The near-empty passage gives a sense of just how much space the low end was occupying. When the rhythm bears down again around 1:01, the industrial repetition and the physical push of the drums come into focus together."
+          "cue": 75,
+          "note": "Try tapping a steady beat through 1:17. The accents pull across it in groups of three short subdivisions, then snap back into place. The same knot of hits returns at 1:49.",
+          "detail": "Paul Isham’s electronics leave a hole at 0:30. When Gabriel Long’s guitar and Matt Nichols’s drums come crashing in around 1:01, they give you a pulse to hold on to. The mathcore comes through in how precisely they disturb it. Compare the stuttering hits at 1:29 and 2:01. Both times the phrase seems about to trip over itself. Around 3:24 the hits stretch farther apart without losing much force."
         }
       },
       {
@@ -323,6 +451,13 @@
             "Post-rock",
             "Noise rock"
           ],
+          "additional": [
+            "Art rock",
+            "Experimental rock",
+            "Melodic hardcore",
+            "Alternative rock",
+            "Progressive rock"
+          ],
           "moods": [
             "Restless",
             "Reflective"
@@ -330,7 +465,14 @@
           "descriptors": [
             "intricate",
             "expansive",
-            "cyclical"
+            "cyclical",
+            "philosophical",
+            "angular",
+            "mathematical",
+            "progressive",
+            "dynamic",
+            "atmospheric",
+            "contemplative"
           ],
           "cue": 109,
           "note": "At 1:52 the bright layer drops away. Four seconds later it snaps back. In the stretch that follows, listen for the figure near 3:02 returning around 4:41.",
@@ -350,6 +492,14 @@
           "secondary": [
             "Indie rock"
           ],
+          "additional": [
+            "Space rock",
+            "Art rock",
+            "Slacker rock",
+            "Psychedelic rock",
+            "Lo-fi indie",
+            "Art punk"
+          ],
           "moods": [
             "Dreamy",
             "Tender"
@@ -357,11 +507,21 @@
           "descriptors": [
             "instrumental",
             "hazy",
-            "warm"
+            "warm",
+            "psychedelic",
+            "spacious",
+            "nostalgic",
+            "hypnotic",
+            "mellow",
+            "surreal",
+            "ethereal",
+            "laid-back",
+            "melodic",
+            "atmospheric"
           ],
           "cue": 14,
           "note": "At 0:18 the upper notes come into focus over a low figure that barely budges. They recede again around 1:14. The effect is like watching a familiar shape appear through fog.",
-          "detail": "After “Curve,” this first instrumental feels like a change in the light. It has the economy of a short indie song, but its central event is a change of color. The low part does enough melodic work to make the absence of a voice feel natural. “Limit” runs exactly as long and makes time feel much more crowded."
+          "detail": "Follow the bright notes in headphones. They lean left at 0:08, right at 0:15 and left again around 0:19. That movement over a stubborn five-second figure is where I hear space rock. The melody has a slacker rock ease, but the way the whole piece turns on a change of color draws it toward art rock. The art punk connection is more fleeting, in how little material the song needs."
         }
       },
       {
@@ -378,6 +538,12 @@
             "Math rock",
             "Midwest emo"
           ],
+          "additional": [
+            "Art rock",
+            "Indie pop",
+            "Surf rock",
+            "Experimental rock"
+          ],
           "moods": [
             "Playful",
             "Bittersweet"
@@ -385,7 +551,14 @@
           "descriptors": [
             "instrumental",
             "bright",
-            "nimble"
+            "nimble",
+            "intricate",
+            "whimsical",
+            "spacious",
+            "bouncy",
+            "melodic",
+            "nostalgic",
+            "off-kilter"
           ],
           "cue": 10,
           "note": "The guitar leaves little pockets of air between the notes. Around 0:14 the sound gains weight, while the quick accents underneath keep landing a quarter second apart.",
@@ -406,6 +579,12 @@
             "Trip hop",
             "Indie rock"
           ],
+          "additional": [
+            "Downtempo",
+            "Instrumental hip hop",
+            "Art rock",
+            "Ambient rock"
+          ],
           "moods": [
             "Hypnotic",
             "Dreamy"
@@ -413,7 +592,14 @@
           "descriptors": [
             "instrumental",
             "beat-driven",
-            "unhurried"
+            "unhurried",
+            "atmospheric",
+            "meditative",
+            "repetitive",
+            "mellow",
+            "spacious",
+            "contemplative",
+            "soothing"
           ],
           "cue": 117,
           "note": "Follow the drum pattern while the bass steps forward around 2:02. The balance changes, then turns again near 2:13. The beat hardly seems to notice.",
@@ -434,6 +620,12 @@
             "Noise rock",
             "Post-rock"
           ],
+          "additional": [
+            "Art rock",
+            "Art punk",
+            "Experimental rock",
+            "Alternative rock"
+          ],
           "moods": [
             "Restless",
             "Playful"
@@ -441,7 +633,14 @@
           "descriptors": [
             "instrumental",
             "angular",
-            "intricate"
+            "intricate",
+            "dissonant",
+            "rhythmic",
+            "unpredictable",
+            "abrasive",
+            "eccentric",
+            "energetic",
+            "off-kilter"
           ],
           "cue": 28,
           "note": "The top edge brightens at 0:31. Ten seconds later the sound starts opening out from the center. Listen to the space between the guitar and the drum accents as that happens.",
@@ -462,6 +661,14 @@
           "secondary": [
             "Noise rock"
           ],
+          "additional": [
+            "Post-punk",
+            "Alternative rock",
+            "Garage rock",
+            "Art rock",
+            "Slacker rock",
+            "Krautrock"
+          ],
           "moods": [
             "Restless",
             "Cathartic"
@@ -469,11 +676,17 @@
           "descriptors": [
             "instrumental",
             "driving",
-            "abrasive"
+            "abrasive",
+            "repetitive",
+            "energetic",
+            "motorik",
+            "atmospheric",
+            "expansive",
+            "hypnotic"
           ],
           "cue": 101,
           "note": "At 1:46 the sound falls back sharply and spreads across the headphones. A fast, even pulse keeps running through the fade. The last of the five instrumentals lets go in stages.",
-          "detail": "The blunt rock attack brings some abrasion back into the middle of Solace. What connects it to the gentler pieces is the way the ending works. The parts lose weight at different rates. For a few seconds, what had been pushing the song forward seems to be receding into the distance."
+          "detail": "The motorik pulse is the krautrock connection. Around 1:46 the layers begin to thin at different rates. For a few seconds, what had been pushing the song forward seems to be receding into the distance."
         }
       },
       {
@@ -490,6 +703,13 @@
             "Folk punk",
             "Screamo"
           ],
+          "additional": [
+            "Lo-fi indie",
+            "Acoustic rock",
+            "Hardcore punk",
+            "Melodic hardcore",
+            "Folk rock"
+          ],
           "moods": [
             "Reflective",
             "Anxious"
@@ -497,7 +717,15 @@
           "descriptors": [
             "stripped down",
             "raw",
-            "intimate"
+            "intimate",
+            "acoustic",
+            "melancholic",
+            "alienated",
+            "lonely",
+            "vulnerable",
+            "politically conscious",
+            "desperate",
+            "introspective"
           ],
           "cue": 54,
           "note": "At 0:58 the bright edge drops away and the grain of the strings comes forward. Compare the strumming at 0:06 with its return at 1:47. The familiar figure feels a little lonelier the second time.",
@@ -518,6 +746,12 @@
             "Emoviolence",
             "Noise rock"
           ],
+          "additional": [
+            "Crust punk",
+            "Blackened hardcore",
+            "Post-hardcore",
+            "Screamo"
+          ],
           "moods": [
             "Furious",
             "Anxious"
@@ -525,7 +759,14 @@
           "descriptors": [
             "repetitive",
             "abrasive",
-            "political"
+            "political",
+            "dystopian",
+            "confrontational",
+            "paranoid",
+            "urgent",
+            "aggressive",
+            "oppressive",
+            "relentless"
           ],
           "cue": 34,
           "note": "By 0:35 the attacks are falling into a tight repeating pattern. The low end steps forward at 0:47, and the pattern keeps going as if nothing could switch it off.",
@@ -546,6 +787,12 @@
           "secondary": [
             "Industrial rock"
           ],
+          "additional": [
+            "Industrial metal",
+            "Alternative rock",
+            "Grunge",
+            "Experimental rock"
+          ],
           "moods": [
             "Cathartic",
             "Furious"
@@ -553,7 +800,13 @@
           "descriptors": [
             "punchy",
             "mechanical",
-            "confrontational"
+            "confrontational",
+            "bass-heavy",
+            "repetitive",
+            "aggressive",
+            "visceral",
+            "explosive",
+            "emotionally exhausted"
           ],
           "cue": 3,
           "note": "The first few seconds are all treble and friction. Around 0:06 the bottom hits hard. The phrase at 0:26 comes around again at 0:47, with almost the same physical jolt.",

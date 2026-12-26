@@ -317,7 +317,7 @@ def render_fallback(release_id, release, lyric_catalog, on_release_page:)
     lines << %(  <a class="audio-file" href="#{h(track.fetch("source"))}">MP3</a>)
     lines << %(  <span class="fallback-track-duration">#{format_time(track.fetch("duration"))}</span>)
     if track["guide"]
-      lines << %(  <small class="track-genres"><a href="#{GUIDE_PATH}##{slugify(track["title"])}">#{h(genres(track).join(" · "))} ↗</a></small>)
+      lines << %(  <small class="track-genres">#{short_tags(track, release_id)}</small>)
     end
     lines << %(  <small>#{h(track.fetch("credits"))}</small>) if track["credits"]
     lines << "</li>"
@@ -660,7 +660,7 @@ def render_lyric_page(release_id, release, release_meta, track, lyric_catalog, c
             <article id="lyrics" class="song-lyrics">
               <p class="eyebrow">#{h(artist)} · #{h(release_title)} · #{format_time(track.fetch("duration"))}</p>
               <h1>#{h(track_title)}</h1>
-              #{track["guide"] ? %(<div class="song-guide-link"><a href="#{GUIDE_PATH}##{slugify(track_title)}">#{h(genres(track).join(" · "))} ↗</a></div>) : ""}
+              #{track["guide"] ? %(<div class="song-guide-link">#{short_tags(track, release_id)}</div>) : ""}
               #{render_full_lyrics(lyric_text)}
               #{credit_lines.join("\n")}
             </article>
@@ -916,7 +916,7 @@ def render_release_page(release_id, release, release_meta, lyric_catalog, catalo
                 <p class="eyebrow">#{h(artist)} · #{format_date(release_meta.fetch("date"))}</p>
                 <h1#{title.size > 9 ? ' class="long-title"' : ''}>#{h(title)}</h1>
               </div>
-              <p class="record-text">#{h(release_meta.fetch("description"))}</p>
+              <p class="record-text">#{project_description(release_meta.fetch("description"))}</p>
               <div class="record-links">
                 <a href="#listen">Tracks and downloads ↓</a>
                 <a href="#{h(release_meta.fetch("bandcamp"))}">Bandcamp ↗</a>
@@ -927,7 +927,7 @@ def render_release_page(release_id, release, release_meta, lyric_catalog, catalo
         <div class="shell album-body" id="listen">
           <div class="album-main" id="#{release_id}-download">
             <div class="section-row"><h2>Tracks</h2><span class="meta">#{track_label} · #{format_time(total_duration)}</span></div>
-            #{artist == "beareab" ? %(<a class="more release-guide" href="#{GUIDE_PATH}">Explore genres &amp; moods ↗</a>) : ""}
+            #{artist == "beareab" ? %(<a class="more release-guide" href="#{GUIDE_PATH}?album=#{release_id}">Explore this release by genre &amp; mood ↗</a>) : ""}
             <div class="music-card-player" data-release-player="#{release_id}">
               #{render_fallback(release_id, release, lyric_catalog, on_release_page: true)}
             </div>
@@ -1076,7 +1076,7 @@ catalog.each do |release_id, release|
     "#{Regexp.last_match(1)}#{linked_title}#{Regexp.last_match(2)}"
   end || abort("Could not link release title for #{release_id}.")
 
-  description = h(release_meta.fetch("description"))
+  description = project_description(release_meta.fetch("description"))
   if article_html.match?(/<div class="release-panel">\s*<p>/m)
     article_html.sub!(/(<div class="release-panel">\s*<p>).*?(<\/p>)/m) do
       "#{Regexp.last_match(1)}#{description}#{Regexp.last_match(2)}"

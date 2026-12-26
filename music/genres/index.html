@@ -26,7 +26,7 @@
   <meta name="twitter:image:alt" content="Cover art for Spectacle, Psion and Solace by beareab">
   <link rel="icon" href="/favicon.ico">
   <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=20261226-5">
+  <link rel="stylesheet" href="/style.css?v=20261226-6">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -192,8 +192,8 @@
         <div>
           <p class="eyebrow">beareab &nbsp; / &nbsp; 19 songs &nbsp; / &nbsp; 46:39</p>
           <h1>Listening guide</h1>
-          <p>Start with a mood, mix two genres or follow a sound back to its scene. Each song has a moment to listen for.</p>
-          <a href="#scenes" class="more">Explore all 17 scenes ↓</a>
+          <p>Pick a mix or build your own. Tap any genre or descriptor to narrow the songs. Tap a time to hear that moment.</p>
+          <a href="#scenes" class="more">Explore all 56 scenes ↓</a>
         </div>
         <div class="guide-sleeves" aria-hidden="true">
                     <img src="/assets/optimized/beareab-solace-480.webp" width="480" height="480" loading="eager" alt="">
@@ -202,106 +202,324 @@
                     <img src="/assets/optimized/beareab-spectacle-480.webp" width="480" height="480" loading="lazy" alt="">
                   </div>
       </header>
-      <div class="guide-filters" role="group" aria-label="Find songs" hidden>
-                <label><span class="micro">Genre</span>
-          <select name="genre"><option value="">All genres</option>
-                        <option value="black-metal">Black metal</option>
-                        <option value="emo">Emo</option>
-                        <option value="emoviolence">Emoviolence</option>
-                        <option value="folk-punk">Folk punk</option>
-                        <option value="grindcore">Grindcore</option>
-                        <option value="hardcore-punk">Hardcore punk</option>
-                        <option value="indie-rock">Indie rock</option>
-                        <option value="industrial-rock">Industrial rock</option>
-                        <option value="math-rock">Math rock</option>
-                        <option value="mathcore">Mathcore</option>
-                        <option value="midwest-emo">Midwest emo</option>
-                        <option value="noise-rock">Noise rock</option>
-                        <option value="post-hardcore">Post-hardcore</option>
-                        <option value="post-rock">Post-rock</option>
-                        <option value="screamo">Screamo (skramz)</option>
-                        <option value="sludge-metal">Sludge metal</option>
-                        <option value="trip-hop">Trip hop</option>
-                      </select>
-        </label>
-                <label><span class="micro">Cross with</span>
-          <select name="with"><option value="">Any genre</option>
-                        <option value="black-metal">Black metal</option>
-                        <option value="emo">Emo</option>
-                        <option value="emoviolence">Emoviolence</option>
-                        <option value="folk-punk">Folk punk</option>
-                        <option value="grindcore">Grindcore</option>
-                        <option value="hardcore-punk">Hardcore punk</option>
-                        <option value="indie-rock">Indie rock</option>
-                        <option value="industrial-rock">Industrial rock</option>
-                        <option value="math-rock">Math rock</option>
-                        <option value="mathcore">Mathcore</option>
-                        <option value="midwest-emo">Midwest emo</option>
-                        <option value="noise-rock">Noise rock</option>
-                        <option value="post-hardcore">Post-hardcore</option>
-                        <option value="post-rock">Post-rock</option>
-                        <option value="screamo">Screamo (skramz)</option>
-                        <option value="sludge-metal">Sludge metal</option>
-                        <option value="trip-hop">Trip hop</option>
-                      </select>
-        </label>
-                <label><span class="micro">Mood</span>
-          <select name="mood"><option value="">All moods</option>
-                        <option value="anxious">Anxious</option>
-                        <option value="bittersweet">Bittersweet</option>
-                        <option value="cathartic">Cathartic</option>
-                        <option value="dreamy">Dreamy</option>
-                        <option value="frantic">Frantic</option>
-                        <option value="furious">Furious</option>
-                        <option value="hypnotic">Hypnotic</option>
-                        <option value="ominous">Ominous</option>
-                        <option value="playful">Playful</option>
-                        <option value="reflective">Reflective</option>
-                        <option value="restless">Restless</option>
-                        <option value="tender">Tender</option>
-                      </select>
-        </label>
-                <label><span class="micro">Vocals</span>
-          <select name="voice"><option value="">All songs</option>
-                        <option value="vocal">Vocal</option>
-                        <option value="instrumental">Instrumental</option>
-                      </select>
-        </label>
-              </div>
-      <div class="guide-toolbar">
-        <p class="eyebrow" role="status">19 songs</p>
-        <button class="guide-reset more" type="button" hidden>Reset</button>
-        <button class="guide-share more" type="button" hidden>Copy selection link</button>
+      <nav class="guide-sets" aria-label="Curated playlists" hidden>
+        <span class="micro">Start with a mix</span>
+                <a href="?mix=switchbacks" data-mix="switchbacks" data-copy="Start with a whisper of guitar, hit the loudest turn, then come out somewhere quieter. Six songs across four releases." data-songs="projection problems figment spectacle prudent love">Switchbacks</a>
+                <a href="?mix=pressure" data-mix="pressure" data-copy="The beat keeps shifting under your feet. Follow it from the first jolt of Limit to the long low ending of Shadow." data-songs="limit temptation spectacle problems channel shadow">Under pressure</a>
+                <a href="?mix=after-hours" data-mix="after-hours" data-copy="The room gets quieter after the first outburst in Love. Follow the spaces between the notes all the way to Desolate." data-songs="love figment prudent obstruct desolate">After hours</a>
+                <a href="?voice=instrumental">Instrumentals</a>
+      </nav>
+      <div class="guide-filters" id="filters" tabindex="-1" role="group" aria-label="Find songs" hidden>
+        <div class="guide-selects">
+                    <label><span class="micro">Genre</span>
+            <select name="genre"><option value="">Add genre</option>
+                            <option value="acoustic-rock">Acoustic rock</option>
+                            <option value="alternative-rock">Alternative rock</option>
+                            <option value="ambient-rock">Ambient rock</option>
+                            <option value="art-punk">Art punk</option>
+                            <option value="art-rock">Art rock</option>
+                            <option value="black-metal">Black metal</option>
+                            <option value="blackened-hardcore">Blackened hardcore</option>
+                            <option value="blackened-screamo">Blackened screamo</option>
+                            <option value="crust-punk">Crust punk</option>
+                            <option value="death-metal">Death metal</option>
+                            <option value="doom-metal">Doom metal</option>
+                            <option value="downtempo">Downtempo</option>
+                            <option value="drone">Drone</option>
+                            <option value="electronic">Electronic</option>
+                            <option value="emo">Emo</option>
+                            <option value="emocore">Emocore</option>
+                            <option value="emoviolence">Emoviolence</option>
+                            <option value="experimental-metal">Experimental metal</option>
+                            <option value="experimental-rock">Experimental rock</option>
+                            <option value="folk-punk">Folk punk</option>
+                            <option value="folk-rock">Folk rock</option>
+                            <option value="garage-rock">Garage rock</option>
+                            <option value="grindcore">Grindcore</option>
+                            <option value="grunge">Grunge</option>
+                            <option value="hardcore-punk">Hardcore punk</option>
+                            <option value="indie-pop">Indie pop</option>
+                            <option value="indie-rock">Indie rock</option>
+                            <option value="industrial-metal">Industrial metal</option>
+                            <option value="industrial-rock">Industrial rock</option>
+                            <option value="instrumental-hip-hop">Instrumental hip hop</option>
+                            <option value="krautrock">Krautrock</option>
+                            <option value="lo-fi-indie">Lo-fi indie</option>
+                            <option value="math-rock">Math rock</option>
+                            <option value="mathcore">Mathcore</option>
+                            <option value="melodic-hardcore">Melodic hardcore</option>
+                            <option value="metalcore">Metalcore</option>
+                            <option value="midwest-emo">Midwest emo</option>
+                            <option value="noise-rock">Noise rock</option>
+                            <option value="noisecore">Noisecore</option>
+                            <option value="post-hardcore">Post-hardcore</option>
+                            <option value="post-metal">Post-metal</option>
+                            <option value="post-punk">Post-punk</option>
+                            <option value="post-rock">Post-rock</option>
+                            <option value="powerviolence">Powerviolence</option>
+                            <option value="progressive-rock">Progressive rock</option>
+                            <option value="psychedelic-rock">Psychedelic rock</option>
+                            <option value="sass">Sass</option>
+                            <option value="screamo">Screamo (skramz)</option>
+                            <option value="slacker-rock">Slacker rock</option>
+                            <option value="slowcore">Slowcore</option>
+                            <option value="sludge-metal">Sludge metal</option>
+                            <option value="space-rock">Space rock</option>
+                            <option value="stoner-rock">Stoner rock</option>
+                            <option value="surf-rock">Surf rock</option>
+                            <option value="thrash-metal">Thrash metal</option>
+                            <option value="trip-hop">Trip hop</option>
+                          </select>
+          </label>
+                    <label><span class="micro">Mood or sound</span>
+            <select name="mood"><option value="">Add descriptor</option>
+                            <option value="abrasive">abrasive</option>
+                            <option value="abrasive-electronic-textures">abrasive electronic textures</option>
+                            <option value="abrupt">abrupt</option>
+                            <option value="abstract">abstract</option>
+                            <option value="acoustic">acoustic</option>
+                            <option value="aggressive">aggressive</option>
+                            <option value="alienated">alienated</option>
+                            <option value="angular">angular</option>
+                            <option value="anxious">anxious</option>
+                            <option value="apocalyptic">apocalyptic</option>
+                            <option value="atmospheric">atmospheric</option>
+                            <option value="bass-heavy">bass-heavy</option>
+                            <option value="beat-driven">beat-driven</option>
+                            <option value="bittersweet">bittersweet</option>
+                            <option value="bouncy">bouncy</option>
+                            <option value="bright">bright</option>
+                            <option value="cathartic">cathartic</option>
+                            <option value="chaotic">chaotic</option>
+                            <option value="claustrophobic">claustrophobic</option>
+                            <option value="confrontational">confrontational</option>
+                            <option value="contemplative">contemplative</option>
+                            <option value="cyclical">cyclical</option>
+                            <option value="cynical">cynical</option>
+                            <option value="dense">dense</option>
+                            <option value="densely-layered">densely layered</option>
+                            <option value="desperate">desperate</option>
+                            <option value="disorienting">disorienting</option>
+                            <option value="dissonant">dissonant</option>
+                            <option value="distorted">distorted</option>
+                            <option value="dreamy">dreamy</option>
+                            <option value="driving">driving</option>
+                            <option value="dynamic">dynamic</option>
+                            <option value="dynamically-contrasting">dynamically contrasting</option>
+                            <option value="dystopian">dystopian</option>
+                            <option value="eccentric">eccentric</option>
+                            <option value="electronic">electronic</option>
+                            <option value="emotionally-exhausted">emotionally exhausted</option>
+                            <option value="emotionally-intense">emotionally intense</option>
+                            <option value="emotionally-raw">emotionally raw</option>
+                            <option value="emotionally-vulnerable">emotionally vulnerable</option>
+                            <option value="energetic">energetic</option>
+                            <option value="esoteric">esoteric</option>
+                            <option value="ethereal">ethereal</option>
+                            <option value="existential">existential</option>
+                            <option value="expansive">expansive</option>
+                            <option value="explosive">explosive</option>
+                            <option value="fragile">fragile</option>
+                            <option value="frantic">frantic</option>
+                            <option value="furious">furious</option>
+                            <option value="gothic">gothic</option>
+                            <option value="hazy">hazy</option>
+                            <option value="heavy">heavy</option>
+                            <option value="hypnotic">hypnotic</option>
+                            <option value="increasingly-abstract">increasingly abstract</option>
+                            <option value="instrumental">instrumental</option>
+                            <option value="intimate">intimate</option>
+                            <option value="intricate">intricate</option>
+                            <option value="introspective">introspective</option>
+                            <option value="laid-back">laid-back</option>
+                            <option value="layered">layered</option>
+                            <option value="literary">literary</option>
+                            <option value="lonely">lonely</option>
+                            <option value="mathematical">mathematical</option>
+                            <option value="mechanical">mechanical</option>
+                            <option value="meditative">meditative</option>
+                            <option value="melancholic">melancholic</option>
+                            <option value="mellow">mellow</option>
+                            <option value="melodic">melodic</option>
+                            <option value="menacing">menacing</option>
+                            <option value="metallic">metallic</option>
+                            <option value="motorik">motorik</option>
+                            <option value="nimble">nimble</option>
+                            <option value="nostalgic">nostalgic</option>
+                            <option value="off-kilter">off-kilter</option>
+                            <option value="ominous">ominous</option>
+                            <option value="oppressive">oppressive</option>
+                            <option value="paranoid">paranoid</option>
+                            <option value="philosophical">philosophical</option>
+                            <option value="playful">playful</option>
+                            <option value="political">political</option>
+                            <option value="politically-conscious">politically conscious</option>
+                            <option value="progressive">progressive</option>
+                            <option value="psychedelic">psychedelic</option>
+                            <option value="psychologically-unsettling">psychologically unsettling</option>
+                            <option value="punchy">punchy</option>
+                            <option value="raw">raw</option>
+                            <option value="reflective">reflective</option>
+                            <option value="relentless">relentless</option>
+                            <option value="repetitive">repetitive</option>
+                            <option value="restless">restless</option>
+                            <option value="rhythmic">rhythmic</option>
+                            <option value="rhythmically-complex">rhythmically complex</option>
+                            <option value="rhythmically-intricate">rhythmically intricate</option>
+                            <option value="ritualistic">ritualistic</option>
+                            <option value="self-critical">self-critical</option>
+                            <option value="sentimental">sentimental</option>
+                            <option value="sinister">sinister</option>
+                            <option value="soothing">soothing</option>
+                            <option value="spacious">spacious</option>
+                            <option value="stripped-down">stripped down</option>
+                            <option value="suffocating">suffocating</option>
+                            <option value="surreal">surreal</option>
+                            <option value="syncopated">syncopated</option>
+                            <option value="tender">tender</option>
+                            <option value="tense">tense</option>
+                            <option value="theatrical">theatrical</option>
+                            <option value="unhurried">unhurried</option>
+                            <option value="unpredictable">unpredictable</option>
+                            <option value="unsettling">unsettling</option>
+                            <option value="urgent">urgent</option>
+                            <option value="visceral">visceral</option>
+                            <option value="volatile">volatile</option>
+                            <option value="vulnerable">vulnerable</option>
+                            <option value="warm">warm</option>
+                            <option value="whimsical">whimsical</option>
+                            <option value="wistful">wistful</option>
+                          </select>
+          </label>
+                    <label><span class="micro">Release</span>
+            <select name="album"><option value="">All releases</option>
+                            <option value="spectacle">Spectacle</option>
+                            <option value="psion">Psion</option>
+                            <option value="eyesplice-split">beareab / eyesplice</option>
+                            <option value="solace">Solace</option>
+                          </select>
+          </label>
+                    <label><span class="micro">Leave out</span>
+            <select name="exclude"><option value="">Exclude a genre</option>
+                            <option value="acoustic-rock">Acoustic rock</option>
+                            <option value="alternative-rock">Alternative rock</option>
+                            <option value="ambient-rock">Ambient rock</option>
+                            <option value="art-punk">Art punk</option>
+                            <option value="art-rock">Art rock</option>
+                            <option value="black-metal">Black metal</option>
+                            <option value="blackened-hardcore">Blackened hardcore</option>
+                            <option value="blackened-screamo">Blackened screamo</option>
+                            <option value="crust-punk">Crust punk</option>
+                            <option value="death-metal">Death metal</option>
+                            <option value="doom-metal">Doom metal</option>
+                            <option value="downtempo">Downtempo</option>
+                            <option value="drone">Drone</option>
+                            <option value="electronic">Electronic</option>
+                            <option value="emo">Emo</option>
+                            <option value="emocore">Emocore</option>
+                            <option value="emoviolence">Emoviolence</option>
+                            <option value="experimental-metal">Experimental metal</option>
+                            <option value="experimental-rock">Experimental rock</option>
+                            <option value="folk-punk">Folk punk</option>
+                            <option value="folk-rock">Folk rock</option>
+                            <option value="garage-rock">Garage rock</option>
+                            <option value="grindcore">Grindcore</option>
+                            <option value="grunge">Grunge</option>
+                            <option value="hardcore-punk">Hardcore punk</option>
+                            <option value="indie-pop">Indie pop</option>
+                            <option value="indie-rock">Indie rock</option>
+                            <option value="industrial-metal">Industrial metal</option>
+                            <option value="industrial-rock">Industrial rock</option>
+                            <option value="instrumental-hip-hop">Instrumental hip hop</option>
+                            <option value="krautrock">Krautrock</option>
+                            <option value="lo-fi-indie">Lo-fi indie</option>
+                            <option value="math-rock">Math rock</option>
+                            <option value="mathcore">Mathcore</option>
+                            <option value="melodic-hardcore">Melodic hardcore</option>
+                            <option value="metalcore">Metalcore</option>
+                            <option value="midwest-emo">Midwest emo</option>
+                            <option value="noise-rock">Noise rock</option>
+                            <option value="noisecore">Noisecore</option>
+                            <option value="post-hardcore">Post-hardcore</option>
+                            <option value="post-metal">Post-metal</option>
+                            <option value="post-punk">Post-punk</option>
+                            <option value="post-rock">Post-rock</option>
+                            <option value="powerviolence">Powerviolence</option>
+                            <option value="progressive-rock">Progressive rock</option>
+                            <option value="psychedelic-rock">Psychedelic rock</option>
+                            <option value="sass">Sass</option>
+                            <option value="screamo">Screamo (skramz)</option>
+                            <option value="slacker-rock">Slacker rock</option>
+                            <option value="slowcore">Slowcore</option>
+                            <option value="sludge-metal">Sludge metal</option>
+                            <option value="space-rock">Space rock</option>
+                            <option value="stoner-rock">Stoner rock</option>
+                            <option value="surf-rock">Surf rock</option>
+                            <option value="thrash-metal">Thrash metal</option>
+                            <option value="trip-hop">Trip hop</option>
+                          </select>
+          </label>
+                  </div>
+        <details class="guide-options">
+          <summary>Match options</summary>
+          <div class="guide-selects">
+            <label><span class="micro">Genre role</span>
+              <select name="tier"><option value="">All roles</option><option value="primary">Primary only</option><option value="secondary">Secondary only</option><option value="additional">Additional only</option></select>
+            </label>
+            <label><span class="micro">Combine tags</span>
+              <select name="match"><option value="">Match all</option><option value="any">Any in each group</option></select>
+            </label>
+            <label><span class="micro">Vocals</span>
+              <select name="voice"><option value="">Either</option><option value="vocal">With vocals</option><option value="instrumental">Instrumental</option></select>
+            </label>
+            <p>“Any” accepts any selected genre and any selected descriptor. Exclusions cover all roles.</p>
+          </div>
+        </details>
+        <div class="guide-chips"></div>
+        <p class="mix-copy" hidden></p>
       </div>
-      <div class="guide-list">
+      <noscript><p>Open a <a href="#scenes">scene history</a> for its track list. Turn on JavaScript to combine tags and play a mix.</p></noscript>
+      <div class="guide-toolbar">
+        <button class="guide-play button" type="button" hidden>Play selection</button>
+        <p class="eyebrow" role="status">19 songs</p>
+        <button class="guide-view more" type="button" aria-controls="songs" hidden>Track list</button>
+        <button class="guide-reset more" type="button" hidden>All songs</button>
+        <a class="guide-back more" hidden></a>
+        <button class="guide-share more" type="button" hidden>Copy mix link</button>
+      </div>
+      <div class="guide-context"></div>
+      <div class="guide-list" id="songs">
         <article class="guide-song" id="spectacle" data-key="spectacle:1" aria-labelledby="spectacle-name">
           <div class="guide-cover">
             <img src="/assets/optimized/beareab-spectacle-480.webp" alt="" width="480" height="480" loading="lazy">
             <a class="guide-mp3" href="https://beareab.com/assets/audio/beareab-spectacle-01-spectacle.mp3">Play MP3</a>
           </div>
           <header>
-            <p class="micro"><a href="/music/spectacle/">Spectacle</a> · 2:40</p>
+            <p class="micro"><a class="guide-album" href="/music/spectacle/">Spectacle</a> · 2:40</p>
             <h2 id="spectacle-name"><a href="/music/spectacle/#spectacle-track-1">Spectacle</a></h2>
-            <div class="guide-terms">
-              <p class="primary"><span class="visually-hidden">Primary genres </span><a href="/music/genres/post-hardcore/">Post-hardcore</a> · <a href="/music/genres/mathcore/">Mathcore</a></p>
-              <p><span>Also</span> <a href="/music/genres/screamo/">Screamo</a> · <a href="/music/genres/noise-rock/">Noise rock</a></p>
-            </div>
+            <div class="guide-foot">
+              <a class="guide-like" href="/music/genres/?like=spectacle&amp;from=spectacle">More like this</a>
+                            <a class="words-link" href="/music/spectacle/lyrics/spectacle/">Lyrics</a>
+                            <a href="/music/genres/#spectacle" class="guide-permalink" aria-label="Link to the listening notes for Spectacle">#</a>
+                            <a class="edit-mix" href="#filters">Filters ↑</a>
+                          </div>
           </header>
           <div class="guide-reading">
-            <p>On headphones, the house in the lyric seems to change size. At 0:16 nearly everything pulls into the left ear. Ten seconds later the low end rushes back across both sides.</p>
+            <p>On headphones, the house in the lyric seems to change size. At <a class="timecode" data-track="spectacle" data-position="16" href="https://beareab.com/assets/audio/beareab-spectacle-01-spectacle.mp3#t=16" aria-label="Play Spectacle from 0:16">0:16</a> nearly everything pulls into the left ear. Ten seconds later the low end rushes back across both sides.</p>
             <div class="guide-actions">
               <a class="cue" href="https://beareab.com/assets/audio/beareab-spectacle-01-spectacle.mp3#t=13">Listen from 0:13</a>
               <details>
                 <summary>Listening notes</summary>
-                <p>The riffs keep interrupting the sense of a steady floor. That rhythmic misdirection is the mathcore part. The post-hardcore part is the argument between a voice trying to tell a story and a band sound that keeps making the room too small for it. By the repeated shrine passage, remembering the house feels like a ritual.</p>
-                <p class="qualities">angular · dissonant · claustrophobic</p>
+                <p>The riffs keep interrupting the sense of a steady floor. That <a data-mood="rhythmic" href="/music/genres/?mood=rhythmic">rhythmic</a> misdirection is the <a data-genre="mathcore" href="/music/genres/?genre=mathcore">mathcore</a> part. The <a data-genre="post-hardcore" href="/music/genres/?genre=post-hardcore">post-hardcore</a> part is the argument between a voice trying to tell a story and a band sound that keeps making the room too small for it. By the repeated shrine passage, remembering the house feels like a ritual.</p>
               </details>
             </div>
           </div>
-          <div class="guide-foot">
-            <span><a href="/music/genres/?mood=ominous">Ominous</a> · <a href="/music/genres/?mood=frantic">Frantic</a></span>
-                        <a class="words-link" href="/music/spectacle/lyrics/spectacle/">Lyrics</a>
-                        <a href="/music/genres/#spectacle" class="guide-permalink" aria-label="Link to the listening notes for Spectacle">#</a>
+          <button type="button" class="expand-song more" aria-label="Show notes and tags for Spectacle" hidden>Notes &amp; tags</button>
+          <div class="guide-terms">
+                        <p class="primary"><span>Primary:</span> <a data-genre="post-hardcore" href="/music/genres/?genre=post-hardcore&amp;from=spectacle">Post-hardcore</a> · <a data-genre="mathcore" href="/music/genres/?genre=mathcore&amp;from=spectacle">Mathcore</a></p>
+                        <p class="secondary"><span>Secondary:</span> <a data-genre="screamo" href="/music/genres/?genre=screamo&amp;from=spectacle">Screamo</a> · <a data-genre="noise-rock" href="/music/genres/?genre=noise-rock&amp;from=spectacle">Noise rock</a></p>
+                        <p class="additional"><span>Additional:</span> <a data-genre="metalcore" href="/music/genres/?genre=metalcore&amp;from=spectacle">Metalcore</a> · <a data-genre="sludge-metal" href="/music/genres/?genre=sludge-metal&amp;from=spectacle">Sludge metal</a> · <a data-genre="experimental-rock" href="/music/genres/?genre=experimental-rock&amp;from=spectacle">Experimental rock</a> · <a data-genre="sass" href="/music/genres/?genre=sass&amp;from=spectacle">Sass</a></p>
+                        <p class="descriptors"><span>Descriptors:</span> <a data-mood="ominous" href="/music/genres/?mood=ominous&amp;from=spectacle">ominous</a> · <a data-mood="frantic" href="/music/genres/?mood=frantic&amp;from=spectacle">frantic</a> · <a data-mood="angular" href="/music/genres/?mood=angular&amp;from=spectacle">angular</a> · <a data-mood="dissonant" href="/music/genres/?mood=dissonant&amp;from=spectacle">dissonant</a> · <a data-mood="claustrophobic" href="/music/genres/?mood=claustrophobic&amp;from=spectacle">claustrophobic</a> · <a data-mood="unpredictable" href="/music/genres/?mood=unpredictable&amp;from=spectacle">unpredictable</a> · <a data-mood="theatrical" href="/music/genres/?mood=theatrical&amp;from=spectacle">theatrical</a> · <a data-mood="abrasive" href="/music/genres/?mood=abrasive&amp;from=spectacle">abrasive</a> · <a data-mood="introspective" href="/music/genres/?mood=introspective&amp;from=spectacle">introspective</a> · <a data-mood="surreal" href="/music/genres/?mood=surreal&amp;from=spectacle">surreal</a> · <a data-mood="psychologically-unsettling" href="/music/genres/?mood=psychologically-unsettling&amp;from=spectacle">psychologically unsettling</a> · <a data-mood="dynamically-contrasting" href="/music/genres/?mood=dynamically-contrasting&amp;from=spectacle">dynamically contrasting</a></p>
           </div>
         </article>
         <article class="guide-song" id="projection" data-key="psion:1" aria-labelledby="projection-name">
@@ -310,28 +528,31 @@
             <a class="guide-mp3" href="https://beareab.com/assets/audio/beareab-psion-01-projection.mp3">Play MP3</a>
           </div>
           <header>
-            <p class="micro"><a href="/music/psion/">Psion</a> · 1:38</p>
+            <p class="micro"><a class="guide-album" href="/music/psion/">Psion</a> · 1:38</p>
             <h2 id="projection-name"><a href="/music/psion/#psion-track-1">Projection</a></h2>
-            <div class="guide-terms">
-              <p class="primary"><span class="visually-hidden">Primary genres </span><a href="/music/genres/post-hardcore/">Post-hardcore</a></p>
-              <p><span>Also</span> <a href="/music/genres/emo/">Emo</a> · <a href="/music/genres/math-rock/">Math rock</a></p>
-            </div>
+            <div class="guide-foot">
+              <a class="guide-like" href="/music/genres/?like=projection&amp;from=psion">More like this</a>
+                            <a class="words-link" href="/music/psion/lyrics/projection/">Lyrics</a>
+                            <a href="/music/genres/#projection" class="guide-permalink" aria-label="Link to the listening notes for Projection">#</a>
+                            <a class="edit-mix" href="#filters">Filters ↑</a>
+                          </div>
           </header>
           <div class="guide-reading">
-            <p>At 0:36 a heavier pulse slips under the guitar. The volume barely moves, yet the same nervous phrasing suddenly feels like it has something to push against.</p>
+            <p>At <a class="timecode" data-track="projection" data-position="36" href="https://beareab.com/assets/audio/beareab-psion-01-projection.mp3#t=36" aria-label="Play Projection from 0:36">0:36</a> a heavier pulse slips under the guitar. The volume barely moves, yet the same nervous phrasing suddenly feels like it has something to push against.</p>
             <div class="guide-actions">
               <a class="cue" href="https://beareab.com/assets/audio/beareab-psion-01-projection.mp3#t=32">Listen from 0:32</a>
               <details>
                 <summary>Listening notes</summary>
-                <p>The accusation in the opening turns back on the speaker. The guitar has a similar double function, outlining a melody and constantly nudging it off balance. There’s a little of math rock’s pleasure in the placement of a note here. The last few seconds let the edges of the sound drain away, as if the speaker has run out of defenses.</p>
-                <p class="qualities">angular · intimate · restless</p>
+                <p>The accusation in the opening turns back on the speaker. The guitar has a similar double function, outlining a melody and constantly nudging it off balance. There’s a little of <a data-genre="math-rock" href="/music/genres/?genre=math-rock">math rock</a>’s pleasure in the placement of a note here. The last few seconds let the edges of the sound drain away, as if the speaker has run out of defenses.</p>
               </details>
             </div>
           </div>
-          <div class="guide-foot">
-            <span><a href="/music/genres/?mood=anxious">Anxious</a> · <a href="/music/genres/?mood=reflective">Reflective</a></span>
-                        <a class="words-link" href="/music/psion/lyrics/projection/">Lyrics</a>
-                        <a href="/music/genres/#projection" class="guide-permalink" aria-label="Link to the listening notes for Projection">#</a>
+          <button type="button" class="expand-song more" aria-label="Show notes and tags for Projection" hidden>Notes &amp; tags</button>
+          <div class="guide-terms">
+                        <p class="primary"><span>Primary:</span> <a data-genre="post-hardcore" href="/music/genres/?genre=post-hardcore&amp;from=psion">Post-hardcore</a></p>
+                        <p class="secondary"><span>Secondary:</span> <a data-genre="emo" href="/music/genres/?genre=emo&amp;from=psion">Emo</a> · <a data-genre="math-rock" href="/music/genres/?genre=math-rock&amp;from=psion">Math rock</a></p>
+                        <p class="additional"><span>Additional:</span> <a data-genre="melodic-hardcore" href="/music/genres/?genre=melodic-hardcore&amp;from=psion">Melodic hardcore</a> · <a data-genre="midwest-emo" href="/music/genres/?genre=midwest-emo&amp;from=psion">Midwest emo</a> · <a data-genre="experimental-rock" href="/music/genres/?genre=experimental-rock&amp;from=psion">Experimental rock</a> · <a data-genre="emocore" href="/music/genres/?genre=emocore&amp;from=psion">Emocore</a></p>
+                        <p class="descriptors"><span>Descriptors:</span> <a data-mood="anxious" href="/music/genres/?mood=anxious&amp;from=psion">anxious</a> · <a data-mood="reflective" href="/music/genres/?mood=reflective&amp;from=psion">reflective</a> · <a data-mood="angular" href="/music/genres/?mood=angular&amp;from=psion">angular</a> · <a data-mood="intimate" href="/music/genres/?mood=intimate&amp;from=psion">intimate</a> · <a data-mood="restless" href="/music/genres/?mood=restless&amp;from=psion">restless</a> · <a data-mood="self-critical" href="/music/genres/?mood=self-critical&amp;from=psion">self-critical</a> · <a data-mood="melodic" href="/music/genres/?mood=melodic&amp;from=psion">melodic</a> · <a data-mood="emotionally-vulnerable" href="/music/genres/?mood=emotionally-vulnerable&amp;from=psion">emotionally vulnerable</a> · <a data-mood="contemplative" href="/music/genres/?mood=contemplative&amp;from=psion">contemplative</a> · <a data-mood="rhythmically-intricate" href="/music/genres/?mood=rhythmically-intricate&amp;from=psion">rhythmically intricate</a></p>
           </div>
         </article>
         <article class="guide-song" id="shadow" data-key="psion:2" aria-labelledby="shadow-name">
@@ -340,28 +561,31 @@
             <a class="guide-mp3" href="https://beareab.com/assets/audio/beareab-psion-02-shadow.mp3">Play MP3</a>
           </div>
           <header>
-            <p class="micro"><a href="/music/psion/">Psion</a> · 4:12</p>
+            <p class="micro"><a class="guide-album" href="/music/psion/">Psion</a> · 4:12</p>
             <h2 id="shadow-name"><a href="/music/psion/#psion-track-2">Shadow</a></h2>
-            <div class="guide-terms">
-              <p class="primary"><span class="visually-hidden">Primary genres </span><a href="/music/genres/post-hardcore/">Post-hardcore</a> · <a href="/music/genres/screamo/">Screamo</a></p>
-              <p><span>Also</span> <a href="/music/genres/noise-rock/">Noise rock</a> · <a href="/music/genres/post-rock/">Post-rock</a></p>
-            </div>
+            <div class="guide-foot">
+              <a class="guide-like" href="/music/genres/?like=shadow&amp;from=psion">More like this</a>
+                            <a class="words-link" href="/music/psion/lyrics/shadow/">Lyrics</a>
+                            <a href="/music/genres/#shadow" class="guide-permalink" aria-label="Link to the listening notes for Shadow">#</a>
+                            <a class="edit-mix" href="#filters">Filters ↑</a>
+                          </div>
           </header>
           <div class="guide-reading">
-            <p>For most of the song the pressure comes from one layer rubbing against another. At 3:28 the top suddenly disappears. A low sound stays planted in the center, almost as loud as the commotion it replaces.</p>
+            <p>For most of the song the pressure comes from one layer rubbing against another. At <a class="timecode" data-track="shadow" data-position="208" href="https://beareab.com/assets/audio/beareab-psion-02-shadow.mp3#t=208" aria-label="Play Shadow from 3:28">3:28</a> the top suddenly disappears. A low sound stays planted in the center, almost as loud as the commotion it replaces.</p>
             <div class="guide-actions">
               <a class="cue" href="https://beareab.com/assets/audio/beareab-psion-02-shadow.mp3#t=205">Listen from 3:25</a>
               <details>
                 <summary>Listening notes</summary>
-                <p>The lyric keeps addressing somebody who sees an attack in an offer of help. The music makes a similar trap out of space. It opens up around the first minute, keeps changing the distance between the parts, then leaves that low sound with nowhere to go. The long closing stretch is where the song borrows post-rock’s patience.</p>
-                <p class="qualities">volatile · layered · confrontational</p>
+                <p>The lyric keeps addressing somebody who sees an attack in an offer of help. The music makes a similar trap out of space. It opens up around the first minute, keeps changing the distance between the parts, then leaves that low sound with nowhere to go. The long closing stretch is where the song borrows <a data-genre="post-rock" href="/music/genres/?genre=post-rock">post-rock</a>’s patience.</p>
               </details>
             </div>
           </div>
-          <div class="guide-foot">
-            <span><a href="/music/genres/?mood=anxious">Anxious</a> · <a href="/music/genres/?mood=ominous">Ominous</a></span>
-                        <a class="words-link" href="/music/psion/lyrics/shadow/">Lyrics</a>
-                        <a href="/music/genres/#shadow" class="guide-permalink" aria-label="Link to the listening notes for Shadow">#</a>
+          <button type="button" class="expand-song more" aria-label="Show notes and tags for Shadow" hidden>Notes &amp; tags</button>
+          <div class="guide-terms">
+                        <p class="primary"><span>Primary:</span> <a data-genre="post-hardcore" href="/music/genres/?genre=post-hardcore&amp;from=psion">Post-hardcore</a> · <a data-genre="screamo" href="/music/genres/?genre=screamo&amp;from=psion">Screamo</a></p>
+                        <p class="secondary"><span>Secondary:</span> <a data-genre="noise-rock" href="/music/genres/?genre=noise-rock&amp;from=psion">Noise rock</a> · <a data-genre="post-rock" href="/music/genres/?genre=post-rock&amp;from=psion">Post-rock</a></p>
+                        <p class="additional"><span>Additional:</span> <a data-genre="post-metal" href="/music/genres/?genre=post-metal&amp;from=psion">Post-metal</a> · <a data-genre="metalcore" href="/music/genres/?genre=metalcore&amp;from=psion">Metalcore</a> · <a data-genre="drone" href="/music/genres/?genre=drone&amp;from=psion">Drone</a></p>
+                        <p class="descriptors"><span>Descriptors:</span> <a data-mood="anxious" href="/music/genres/?mood=anxious&amp;from=psion">anxious</a> · <a data-mood="ominous" href="/music/genres/?mood=ominous&amp;from=psion">ominous</a> · <a data-mood="volatile" href="/music/genres/?mood=volatile&amp;from=psion">volatile</a> · <a data-mood="layered" href="/music/genres/?mood=layered&amp;from=psion">layered</a> · <a data-mood="confrontational" href="/music/genres/?mood=confrontational&amp;from=psion">confrontational</a> · <a data-mood="dissonant" href="/music/genres/?mood=dissonant&amp;from=psion">dissonant</a> · <a data-mood="atmospheric" href="/music/genres/?mood=atmospheric&amp;from=psion">atmospheric</a> · <a data-mood="oppressive" href="/music/genres/?mood=oppressive&amp;from=psion">oppressive</a> · <a data-mood="expansive" href="/music/genres/?mood=expansive&amp;from=psion">expansive</a> · <a data-mood="cathartic" href="/music/genres/?mood=cathartic&amp;from=psion">cathartic</a> · <a data-mood="increasingly-abstract" href="/music/genres/?mood=increasingly-abstract&amp;from=psion">increasingly abstract</a></p>
           </div>
         </article>
         <article class="guide-song" id="channel" data-key="psion:3" aria-labelledby="channel-name">
@@ -370,28 +594,31 @@
             <a class="guide-mp3" href="https://beareab.com/assets/audio/beareab-psion-03-channel.mp3">Play MP3</a>
           </div>
           <header>
-            <p class="micro"><a href="/music/psion/">Psion</a> · 2:00</p>
+            <p class="micro"><a class="guide-album" href="/music/psion/">Psion</a> · 2:00</p>
             <h2 id="channel-name"><a href="/music/psion/#psion-track-3">Channel</a></h2>
-            <div class="guide-terms">
-              <p class="primary"><span class="visually-hidden">Primary genres </span><a href="/music/genres/screamo/">Screamo</a></p>
-              <p><span>Also</span> <a href="/music/genres/black-metal/">Black metal</a> · <a href="/music/genres/emoviolence/">Emoviolence</a></p>
-            </div>
+            <div class="guide-foot">
+              <a class="guide-like" href="/music/genres/?like=channel&amp;from=psion">More like this</a>
+                            <a class="words-link" href="/music/psion/lyrics/channel/">Lyrics</a>
+                            <a href="/music/genres/#channel" class="guide-permalink" aria-label="Link to the listening notes for Channel">#</a>
+                            <a class="edit-mix" href="#filters">Filters ↑</a>
+                          </div>
           </header>
           <div class="guide-reading">
-            <p>The bright, scouring sound barely lets up. Underneath it the low end keeps surging in roughly sixteen-second waves. Catch the first two around 0:08 and 0:24.</p>
+            <p>The <a data-mood="bright" href="/music/genres/?mood=bright">bright</a>, scouring sound barely lets up. Underneath it the low end keeps surging in roughly sixteen-second waves. Catch the first two around <a class="timecode" data-track="channel" data-position="8" href="https://beareab.com/assets/audio/beareab-psion-03-channel.mp3#t=8" aria-label="Play Channel from 0:08">0:08</a> and <a class="timecode" data-track="channel" data-position="24" href="https://beareab.com/assets/audio/beareab-psion-03-channel.mp3#t=24" aria-label="Play Channel from 0:24">0:24</a>.</p>
             <div class="guide-actions">
               <a class="cue" href="https://beareab.com/assets/audio/beareab-psion-03-channel.mp3#t=6">Listen from 0:06</a>
               <details>
                 <summary>Listening notes</summary>
-                <p>That continuous, high, almost blinding texture is the black metal connection. The short, urgent phrases pull the song toward screamo. The words move from computer commands to an invocation. Once the ear finds the cycle under the racket, the commands start to sound like a chant.</p>
-                <p class="qualities">abrasive · ritualistic · repetitive</p>
+                <p>That continuous, high, almost blinding texture is the <a data-genre="black-metal" href="/music/genres/?genre=black-metal">black metal</a> connection. The short, <a data-mood="urgent" href="/music/genres/?mood=urgent">urgent</a> phrases pull the song toward <a data-genre="screamo" href="/music/genres/?genre=screamo">screamo</a>. The words move from computer commands to an invocation. Once the ear finds the cycle under the racket, the commands start to sound like a chant.</p>
               </details>
             </div>
           </div>
-          <div class="guide-foot">
-            <span><a href="/music/genres/?mood=frantic">Frantic</a> · <a href="/music/genres/?mood=ominous">Ominous</a></span>
-                        <a class="words-link" href="/music/psion/lyrics/channel/">Lyrics</a>
-                        <a href="/music/genres/#channel" class="guide-permalink" aria-label="Link to the listening notes for Channel">#</a>
+          <button type="button" class="expand-song more" aria-label="Show notes and tags for Channel" hidden>Notes &amp; tags</button>
+          <div class="guide-terms">
+                        <p class="primary"><span>Primary:</span> <a data-genre="screamo" href="/music/genres/?genre=screamo&amp;from=psion">Screamo</a></p>
+                        <p class="secondary"><span>Secondary:</span> <a data-genre="black-metal" href="/music/genres/?genre=black-metal&amp;from=psion">Black metal</a> · <a data-genre="emoviolence" href="/music/genres/?genre=emoviolence&amp;from=psion">Emoviolence</a></p>
+                        <p class="additional"><span>Additional:</span> <a data-genre="blackened-screamo" href="/music/genres/?genre=blackened-screamo&amp;from=psion">Blackened screamo</a> · <a data-genre="death-metal" href="/music/genres/?genre=death-metal&amp;from=psion">Death metal</a> · <a data-genre="experimental-metal" href="/music/genres/?genre=experimental-metal&amp;from=psion">Experimental metal</a></p>
+                        <p class="descriptors"><span>Descriptors:</span> <a data-mood="frantic" href="/music/genres/?mood=frantic&amp;from=psion">frantic</a> · <a data-mood="ominous" href="/music/genres/?mood=ominous&amp;from=psion">ominous</a> · <a data-mood="abrasive" href="/music/genres/?mood=abrasive&amp;from=psion">abrasive</a> · <a data-mood="ritualistic" href="/music/genres/?mood=ritualistic&amp;from=psion">ritualistic</a> · <a data-mood="repetitive" href="/music/genres/?mood=repetitive&amp;from=psion">repetitive</a> · <a data-mood="relentless" href="/music/genres/?mood=relentless&amp;from=psion">relentless</a> · <a data-mood="densely-layered" href="/music/genres/?mood=densely-layered&amp;from=psion">densely layered</a> · <a data-mood="hypnotic" href="/music/genres/?mood=hypnotic&amp;from=psion">hypnotic</a> · <a data-mood="chaotic" href="/music/genres/?mood=chaotic&amp;from=psion">chaotic</a> · <a data-mood="esoteric" href="/music/genres/?mood=esoteric&amp;from=psion">esoteric</a> · <a data-mood="mechanical" href="/music/genres/?mood=mechanical&amp;from=psion">mechanical</a> · <a data-mood="apocalyptic" href="/music/genres/?mood=apocalyptic&amp;from=psion">apocalyptic</a></p>
           </div>
         </article>
         <article class="guide-song" id="love" data-key="eyesplice-split:1" aria-labelledby="love-name">
@@ -400,28 +627,31 @@
             <a class="guide-mp3" href="https://beareab.com/assets/audio/beareab-eyesplice-01-love.mp3">Play MP3</a>
           </div>
           <header>
-            <p class="micro"><a href="/music/eyesplice-split/">beareab / eyesplice</a> · 2:24</p>
+            <p class="micro"><a class="guide-album" href="/music/eyesplice-split/">beareab / eyesplice</a> · 2:24</p>
             <h2 id="love-name"><a href="/music/eyesplice-split/#eyesplice-split-track-1">Love</a></h2>
-            <div class="guide-terms">
-              <p class="primary"><span class="visually-hidden">Primary genres </span><a href="/music/genres/emo/">Emo</a> · <a href="/music/genres/screamo/">Screamo</a></p>
-              <p><span>Also</span> <a href="/music/genres/post-rock/">Post-rock</a> · <a href="/music/genres/noise-rock/">Noise rock</a></p>
-            </div>
+            <div class="guide-foot">
+              <a class="guide-like" href="/music/genres/?like=love&amp;from=eyesplice-split">More like this</a>
+                            <a class="words-link" href="/music/eyesplice-split/lyrics/love/">Lyrics</a>
+                            <a href="/music/genres/#love" class="guide-permalink" aria-label="Link to the listening notes for Love">#</a>
+                            <a class="edit-mix" href="#filters">Filters ↑</a>
+                          </div>
           </header>
           <div class="guide-reading">
-            <p>The outburst comes early. A sharp edge cuts through at 0:46, the sound caves in, and a low pulse starts to show through around 0:59. The song spends its second half learning to live at that quieter level.</p>
+            <p>The outburst comes early. A sharp edge cuts through at <a class="timecode" data-track="love" data-position="46" href="https://beareab.com/assets/audio/beareab-eyesplice-01-love.mp3#t=46" aria-label="Play Love from 0:46">0:46</a>, the sound caves in, and a low pulse starts to show through around <a class="timecode" data-track="love" data-position="59" href="https://beareab.com/assets/audio/beareab-eyesplice-01-love.mp3#t=59" aria-label="Play Love from 0:59">0:59</a>. The song spends its second half learning to live at that quieter level.</p>
             <div class="guide-actions">
               <a class="cue" href="https://beareab.com/assets/audio/beareab-eyesplice-01-love.mp3#t=44">Listen from 0:44</a>
               <details>
                 <summary>Listening notes</summary>
-                <p>The starkest line puts ordinary affection next to the possibility of getting shot. The music makes a comparable turn by putting the fragile stretch after the violence. The little returns in the last minute are the post-rock thread. Each repetition makes that new, precarious calm feel more precious.</p>
-                <p class="qualities">dynamic · vulnerable · repetitive</p>
+                <p>The starkest line puts ordinary affection next to the possibility of getting shot. The music makes a comparable turn by putting the <a data-mood="fragile" href="/music/genres/?mood=fragile">fragile</a> stretch after the violence. The little returns in the last minute are the <a data-genre="post-rock" href="/music/genres/?genre=post-rock">post-rock</a> thread. Each repetition makes that new, precarious calm feel more precious.</p>
               </details>
             </div>
           </div>
-          <div class="guide-foot">
-            <span><a href="/music/genres/?mood=bittersweet">Bittersweet</a> · <a href="/music/genres/?mood=tender">Tender</a> · <a href="/music/genres/?mood=anxious">Anxious</a></span>
-                        <a class="words-link" href="/music/eyesplice-split/lyrics/love/">Lyrics</a>
-                        <a href="/music/genres/#love" class="guide-permalink" aria-label="Link to the listening notes for Love">#</a>
+          <button type="button" class="expand-song more" aria-label="Show notes and tags for Love" hidden>Notes &amp; tags</button>
+          <div class="guide-terms">
+                        <p class="primary"><span>Primary:</span> <a data-genre="emo" href="/music/genres/?genre=emo&amp;from=eyesplice-split">Emo</a> · <a data-genre="screamo" href="/music/genres/?genre=screamo&amp;from=eyesplice-split">Screamo</a></p>
+                        <p class="secondary"><span>Secondary:</span> <a data-genre="post-rock" href="/music/genres/?genre=post-rock&amp;from=eyesplice-split">Post-rock</a> · <a data-genre="noise-rock" href="/music/genres/?genre=noise-rock&amp;from=eyesplice-split">Noise rock</a></p>
+                        <p class="additional"><span>Additional:</span> <a data-genre="midwest-emo" href="/music/genres/?genre=midwest-emo&amp;from=eyesplice-split">Midwest emo</a> · <a data-genre="indie-rock" href="/music/genres/?genre=indie-rock&amp;from=eyesplice-split">Indie rock</a> · <a data-genre="post-metal" href="/music/genres/?genre=post-metal&amp;from=eyesplice-split">Post-metal</a> · <a data-genre="math-rock" href="/music/genres/?genre=math-rock&amp;from=eyesplice-split">Math rock</a> · <a data-genre="slacker-rock" href="/music/genres/?genre=slacker-rock&amp;from=eyesplice-split">Slacker rock</a> · <a data-genre="emocore" href="/music/genres/?genre=emocore&amp;from=eyesplice-split">Emocore</a> · <a data-genre="slowcore" href="/music/genres/?genre=slowcore&amp;from=eyesplice-split">Slowcore</a></p>
+                        <p class="descriptors"><span>Descriptors:</span> <a data-mood="bittersweet" href="/music/genres/?mood=bittersweet&amp;from=eyesplice-split">bittersweet</a> · <a data-mood="tender" href="/music/genres/?mood=tender&amp;from=eyesplice-split">tender</a> · <a data-mood="anxious" href="/music/genres/?mood=anxious&amp;from=eyesplice-split">anxious</a> · <a data-mood="dynamic" href="/music/genres/?mood=dynamic&amp;from=eyesplice-split">dynamic</a> · <a data-mood="vulnerable" href="/music/genres/?mood=vulnerable&amp;from=eyesplice-split">vulnerable</a> · <a data-mood="repetitive" href="/music/genres/?mood=repetitive&amp;from=eyesplice-split">repetitive</a> · <a data-mood="melancholic" href="/music/genres/?mood=melancholic&amp;from=eyesplice-split">melancholic</a> · <a data-mood="intimate" href="/music/genres/?mood=intimate&amp;from=eyesplice-split">intimate</a> · <a data-mood="nostalgic" href="/music/genres/?mood=nostalgic&amp;from=eyesplice-split">nostalgic</a> · <a data-mood="existential" href="/music/genres/?mood=existential&amp;from=eyesplice-split">existential</a> · <a data-mood="fragile" href="/music/genres/?mood=fragile&amp;from=eyesplice-split">fragile</a> · <a data-mood="cathartic" href="/music/genres/?mood=cathartic&amp;from=eyesplice-split">cathartic</a> · <a data-mood="emotionally-raw" href="/music/genres/?mood=emotionally-raw&amp;from=eyesplice-split">emotionally raw</a></p>
           </div>
         </article>
         <article class="guide-song" id="problems" data-key="eyesplice-split:3" aria-labelledby="problems-name">
@@ -430,28 +660,31 @@
             <a class="guide-mp3" href="https://beareab.com/assets/audio/beareab-eyesplice-03-problems.mp3">Play MP3</a>
           </div>
           <header>
-            <p class="micro"><a href="/music/eyesplice-split/">beareab / eyesplice</a> · 2:51</p>
+            <p class="micro"><a class="guide-album" href="/music/eyesplice-split/">beareab / eyesplice</a> · 2:51</p>
             <h2 id="problems-name"><a href="/music/eyesplice-split/#eyesplice-split-track-3">Problems</a></h2>
-            <div class="guide-terms">
-              <p class="primary"><span class="visually-hidden">Primary genres </span><a href="/music/genres/noise-rock/">Noise rock</a> · <a href="/music/genres/emoviolence/">Emoviolence</a></p>
-              <p><span>Also</span> <a href="/music/genres/grindcore/">Grindcore</a> · <a href="/music/genres/screamo/">Screamo</a></p>
-            </div>
+            <div class="guide-foot">
+              <a class="guide-like" href="/music/genres/?like=problems&amp;from=eyesplice-split">More like this</a>
+                            <a class="words-link" href="/music/eyesplice-split/lyrics/problems/">Lyrics</a>
+                            <a href="/music/genres/#problems" class="guide-permalink" aria-label="Link to the listening notes for Problems">#</a>
+                            <a class="edit-mix" href="#filters">Filters ↑</a>
+                          </div>
           </header>
           <div class="guide-reading">
-            <p>For eight seconds the opening is practically all sharp edges. Then the bass hits. Around 1:18 the sound turns much darker with surprisingly little change in overall volume.</p>
+            <p>For eight seconds the opening is practically all sharp edges. Then the bass hits. Around <a class="timecode" data-track="problems" data-position="78" href="https://beareab.com/assets/audio/beareab-eyesplice-03-problems.mp3#t=78" aria-label="Play Problems from 1:18">1:18</a> the sound turns much darker with surprisingly little change in overall volume.</p>
             <div class="guide-actions">
               <a class="cue" href="https://beareab.com/assets/audio/beareab-eyesplice-03-problems.mp3#t=5">Listen from 0:05</a>
               <details>
                 <summary>Listening notes</summary>
-                <p>The first stretch has grindcore’s crowded, splintering impact. The second lets the ugliness of the sound itself take over. The lyric swaps “you” and “we” while the accusation stays intact. By the end it’s hard to stand outside the complaint. Try it next to “Love” for two ways to make a song change direction halfway through.</p>
-                <p class="qualities">abrasive · chaotic · confrontational</p>
+                <p>The first stretch has <a data-genre="grindcore" href="/music/genres/?genre=grindcore">grindcore</a>’s crowded, splintering impact. The second lets the ugliness of the sound itself take over. The lyric swaps “you” and “we” while the accusation stays intact. By the end it’s hard to stand outside the complaint. Try it next to “Love” for two ways to make a song change direction halfway through.</p>
               </details>
             </div>
           </div>
-          <div class="guide-foot">
-            <span><a href="/music/genres/?mood=furious">Furious</a> · <a href="/music/genres/?mood=frantic">Frantic</a></span>
-                        <a class="words-link" href="/music/eyesplice-split/lyrics/problems/">Lyrics</a>
-                        <a href="/music/genres/#problems" class="guide-permalink" aria-label="Link to the listening notes for Problems">#</a>
+          <button type="button" class="expand-song more" aria-label="Show notes and tags for Problems" hidden>Notes &amp; tags</button>
+          <div class="guide-terms">
+                        <p class="primary"><span>Primary:</span> <a data-genre="noise-rock" href="/music/genres/?genre=noise-rock&amp;from=eyesplice-split">Noise rock</a> · <a data-genre="emoviolence" href="/music/genres/?genre=emoviolence&amp;from=eyesplice-split">Emoviolence</a></p>
+                        <p class="secondary"><span>Secondary:</span> <a data-genre="grindcore" href="/music/genres/?genre=grindcore&amp;from=eyesplice-split">Grindcore</a> · <a data-genre="screamo" href="/music/genres/?genre=screamo&amp;from=eyesplice-split">Screamo</a></p>
+                        <p class="additional"><span>Additional:</span> <a data-genre="powerviolence" href="/music/genres/?genre=powerviolence&amp;from=eyesplice-split">Powerviolence</a> · <a data-genre="noisecore" href="/music/genres/?genre=noisecore&amp;from=eyesplice-split">Noisecore</a> · <a data-genre="sludge-metal" href="/music/genres/?genre=sludge-metal&amp;from=eyesplice-split">Sludge metal</a> · <a data-genre="death-metal" href="/music/genres/?genre=death-metal&amp;from=eyesplice-split">Death metal</a></p>
+                        <p class="descriptors"><span>Descriptors:</span> <a data-mood="furious" href="/music/genres/?mood=furious&amp;from=eyesplice-split">furious</a> · <a data-mood="frantic" href="/music/genres/?mood=frantic&amp;from=eyesplice-split">frantic</a> · <a data-mood="abrasive" href="/music/genres/?mood=abrasive&amp;from=eyesplice-split">abrasive</a> · <a data-mood="chaotic" href="/music/genres/?mood=chaotic&amp;from=eyesplice-split">chaotic</a> · <a data-mood="confrontational" href="/music/genres/?mood=confrontational&amp;from=eyesplice-split">confrontational</a> · <a data-mood="suffocating" href="/music/genres/?mood=suffocating&amp;from=eyesplice-split">suffocating</a> · <a data-mood="distorted" href="/music/genres/?mood=distorted&amp;from=eyesplice-split">distorted</a> · <a data-mood="aggressive" href="/music/genres/?mood=aggressive&amp;from=eyesplice-split">aggressive</a> · <a data-mood="dissonant" href="/music/genres/?mood=dissonant&amp;from=eyesplice-split">dissonant</a> · <a data-mood="cynical" href="/music/genres/?mood=cynical&amp;from=eyesplice-split">cynical</a> · <a data-mood="explosive" href="/music/genres/?mood=explosive&amp;from=eyesplice-split">explosive</a> · <a data-mood="abrasive-electronic-textures" href="/music/genres/?mood=abrasive-electronic-textures&amp;from=eyesplice-split">abrasive electronic textures</a></p>
           </div>
         </article>
         <article class="guide-song" id="limit" data-key="solace:1" aria-labelledby="limit-name">
@@ -460,28 +693,31 @@
             <a class="guide-mp3" href="https://beareab.com/assets/audio/beareab-solace-01-limit.mp3">Play MP3</a>
           </div>
           <header>
-            <p class="micro"><a href="/music/solace/">Solace</a> · 1:23</p>
+            <p class="micro"><a class="guide-album" href="/music/solace/">Solace</a> · 1:23</p>
             <h2 id="limit-name"><a href="/music/solace/#solace-track-1">Limit</a></h2>
-            <div class="guide-terms">
-              <p class="primary"><span class="visually-hidden">Primary genres </span><a href="/music/genres/mathcore/">Mathcore</a> · <a href="/music/genres/hardcore-punk/">Hardcore punk</a></p>
-              <p><span>Also</span> <a href="/music/genres/industrial-rock/">Industrial rock</a></p>
-            </div>
+            <div class="guide-foot">
+              <a class="guide-like" href="/music/genres/?like=limit&amp;from=solace">More like this</a>
+                            <a class="words-link" href="/music/solace/lyrics/limit/">Lyrics</a>
+                            <a href="/music/genres/#limit" class="guide-permalink" aria-label="Link to the listening notes for Limit">#</a>
+                            <a class="edit-mix" href="#filters">Filters ↑</a>
+                          </div>
           </header>
           <div class="guide-reading">
-            <p>An emphatic pulse lands about every four tenths of a second. Around 0:28 it starts slipping out of that pattern. The sound stays so dense that the change feels like a stumble inside a machine.</p>
+            <p>An emphatic pulse lands about every four tenths of a second. Around <a class="timecode" data-track="limit" data-position="28" href="https://beareab.com/assets/audio/beareab-solace-01-limit.mp3#t=28" aria-label="Play Limit from 0:28">0:28</a> it starts slipping out of that pattern. The sound stays so <a data-mood="dense" href="/music/genres/?mood=dense">dense</a> that the change feels like a stumble inside a machine.</p>
             <div class="guide-actions">
               <a class="cue" href="https://beareab.com/assets/audio/beareab-solace-01-limit.mp3#t=22">Listen from 0:22</a>
               <details>
                 <summary>Listening notes</summary>
-                <p>The words try to reach past linear time. The music gives you just enough regularity to feel the grid buckle, then finds another spacing near the last third. The hard stop around 1:19 leaves the pressure unresolved. Compare “Figment,” which occupies the same amount of time and seems to have all the room in the world.</p>
-                <p class="qualities">mechanical · dense · disorienting</p>
+                <p>The words try to reach past linear time. The music gives you just enough regularity to feel the grid buckle, then finds another spacing near the last third. The hard stop around <a class="timecode" data-track="limit" data-position="79" href="https://beareab.com/assets/audio/beareab-solace-01-limit.mp3#t=79" aria-label="Play Limit from 1:19">1:19</a> leaves the pressure unresolved. Compare “Figment,” which occupies the same amount of time and seems to have all the room in the world.</p>
               </details>
             </div>
           </div>
-          <div class="guide-foot">
-            <span><a href="/music/genres/?mood=frantic">Frantic</a> · <a href="/music/genres/?mood=furious">Furious</a></span>
-                        <a class="words-link" href="/music/solace/lyrics/limit/">Lyrics</a>
-                        <a href="/music/genres/#limit" class="guide-permalink" aria-label="Link to the listening notes for Limit">#</a>
+          <button type="button" class="expand-song more" aria-label="Show notes and tags for Limit" hidden>Notes &amp; tags</button>
+          <div class="guide-terms">
+                        <p class="primary"><span>Primary:</span> <a data-genre="mathcore" href="/music/genres/?genre=mathcore&amp;from=solace">Mathcore</a> · <a data-genre="hardcore-punk" href="/music/genres/?genre=hardcore-punk&amp;from=solace">Hardcore punk</a></p>
+                        <p class="secondary"><span>Secondary:</span> <a data-genre="industrial-rock" href="/music/genres/?genre=industrial-rock&amp;from=solace">Industrial rock</a></p>
+                        <p class="additional"><span>Additional:</span> <a data-genre="industrial-metal" href="/music/genres/?genre=industrial-metal&amp;from=solace">Industrial metal</a> · <a data-genre="metalcore" href="/music/genres/?genre=metalcore&amp;from=solace">Metalcore</a> · <a data-genre="thrash-metal" href="/music/genres/?genre=thrash-metal&amp;from=solace">Thrash metal</a></p>
+                        <p class="descriptors"><span>Descriptors:</span> <a data-mood="frantic" href="/music/genres/?mood=frantic&amp;from=solace">frantic</a> · <a data-mood="furious" href="/music/genres/?mood=furious&amp;from=solace">furious</a> · <a data-mood="mechanical" href="/music/genres/?mood=mechanical&amp;from=solace">mechanical</a> · <a data-mood="dense" href="/music/genres/?mood=dense&amp;from=solace">dense</a> · <a data-mood="disorienting" href="/music/genres/?mood=disorienting&amp;from=solace">disorienting</a> · <a data-mood="angular" href="/music/genres/?mood=angular&amp;from=solace">angular</a> · <a data-mood="syncopated" href="/music/genres/?mood=syncopated&amp;from=solace">syncopated</a> · <a data-mood="metallic" href="/music/genres/?mood=metallic&amp;from=solace">metallic</a> · <a data-mood="claustrophobic" href="/music/genres/?mood=claustrophobic&amp;from=solace">claustrophobic</a> · <a data-mood="aggressive" href="/music/genres/?mood=aggressive&amp;from=solace">aggressive</a> · <a data-mood="abstract" href="/music/genres/?mood=abstract&amp;from=solace">abstract</a> · <a data-mood="philosophical" href="/music/genres/?mood=philosophical&amp;from=solace">philosophical</a></p>
           </div>
         </article>
         <article class="guide-song" id="dialect" data-key="solace:2" aria-labelledby="dialect-name">
@@ -490,28 +726,31 @@
             <a class="guide-mp3" href="https://beareab.com/assets/audio/beareab-solace-02-dialect.mp3">Play MP3</a>
           </div>
           <header>
-            <p class="micro"><a href="/music/solace/">Solace</a> · 1:09</p>
+            <p class="micro"><a class="guide-album" href="/music/solace/">Solace</a> · 1:09</p>
             <h2 id="dialect-name"><a href="/music/solace/#solace-track-2">Dialect</a></h2>
-            <div class="guide-terms">
-              <p class="primary"><span class="visually-hidden">Primary genres </span><a href="/music/genres/emo/">Emo</a> · <a href="/music/genres/screamo/">Screamo</a></p>
-              <p><span>Also</span> <a href="/music/genres/post-hardcore/">Post-hardcore</a></p>
-            </div>
+            <div class="guide-foot">
+              <a class="guide-like" href="/music/genres/?like=dialect&amp;from=solace">More like this</a>
+                            <a class="words-link" href="/music/solace/lyrics/dialect/">Lyrics</a>
+                            <a href="/music/genres/#dialect" class="guide-permalink" aria-label="Link to the listening notes for Dialect">#</a>
+                            <a class="edit-mix" href="#filters">Filters ↑</a>
+                          </div>
           </header>
           <div class="guide-reading">
-            <p>Follow the quick pulse through 0:40. The sound jumps about eight decibels and the high end opens up, but the pulse carries on underneath. It feels like a thought that suddenly has to be shouted.</p>
+            <p>Follow the quick pulse through <a class="timecode" data-track="dialect" data-position="40" href="https://beareab.com/assets/audio/beareab-solace-02-dialect.mp3#t=40" aria-label="Play Dialect from 0:40">0:40</a>. The sound jumps about eight decibels and the high end opens up, but the pulse carries on underneath. It feels like a thought that suddenly has to be shouted.</p>
             <div class="guide-actions">
               <a class="cue" href="https://beareab.com/assets/audio/beareab-solace-02-dialect.mp3#t=36">Listen from 0:36</a>
               <details>
                 <summary>Listening notes</summary>
-                <p>The words circle back to a letter, a discarded book and the fear of being erased. When the earlier images return, the force behind them has changed. That combination of a small, private image and a very public eruption is the hinge between emo and screamo here. Just past 1:02 the weight falls away.</p>
-                <p class="qualities">explosive · melodic · abrupt</p>
+                <p>The words circle back to a letter, a discarded book and the fear of being erased. When the earlier images return, the force behind them has changed. That combination of a small, private image and a very public eruption is the hinge between <a data-genre="emo" href="/music/genres/?genre=emo">emo</a> and <a data-genre="screamo" href="/music/genres/?genre=screamo">screamo</a> here. Just past <a class="timecode" data-track="dialect" data-position="62" href="https://beareab.com/assets/audio/beareab-solace-02-dialect.mp3#t=62" aria-label="Play Dialect from 1:02">1:02</a> the weight falls away.</p>
               </details>
             </div>
           </div>
-          <div class="guide-foot">
-            <span><a href="/music/genres/?mood=anxious">Anxious</a> · <a href="/music/genres/?mood=cathartic">Cathartic</a></span>
-                        <a class="words-link" href="/music/solace/lyrics/dialect/">Lyrics</a>
-                        <a href="/music/genres/#dialect" class="guide-permalink" aria-label="Link to the listening notes for Dialect">#</a>
+          <button type="button" class="expand-song more" aria-label="Show notes and tags for Dialect" hidden>Notes &amp; tags</button>
+          <div class="guide-terms">
+                        <p class="primary"><span>Primary:</span> <a data-genre="emo" href="/music/genres/?genre=emo&amp;from=solace">Emo</a> · <a data-genre="screamo" href="/music/genres/?genre=screamo&amp;from=solace">Screamo</a></p>
+                        <p class="secondary"><span>Secondary:</span> <a data-genre="post-hardcore" href="/music/genres/?genre=post-hardcore&amp;from=solace">Post-hardcore</a></p>
+                        <p class="additional"><span>Additional:</span> <a data-genre="post-punk" href="/music/genres/?genre=post-punk&amp;from=solace">Post-punk</a> · <a data-genre="indie-rock" href="/music/genres/?genre=indie-rock&amp;from=solace">Indie rock</a> · <a data-genre="math-rock" href="/music/genres/?genre=math-rock&amp;from=solace">Math rock</a> · <a data-genre="hardcore-punk" href="/music/genres/?genre=hardcore-punk&amp;from=solace">Hardcore punk</a> · <a data-genre="emocore" href="/music/genres/?genre=emocore&amp;from=solace">Emocore</a></p>
+                        <p class="descriptors"><span>Descriptors:</span> <a data-mood="anxious" href="/music/genres/?mood=anxious&amp;from=solace">anxious</a> · <a data-mood="cathartic" href="/music/genres/?mood=cathartic&amp;from=solace">cathartic</a> · <a data-mood="explosive" href="/music/genres/?mood=explosive&amp;from=solace">explosive</a> · <a data-mood="melodic" href="/music/genres/?mood=melodic&amp;from=solace">melodic</a> · <a data-mood="abrupt" href="/music/genres/?mood=abrupt&amp;from=solace">abrupt</a> · <a data-mood="sentimental" href="/music/genres/?mood=sentimental&amp;from=solace">sentimental</a> · <a data-mood="introspective" href="/music/genres/?mood=introspective&amp;from=solace">introspective</a> · <a data-mood="wistful" href="/music/genres/?mood=wistful&amp;from=solace">wistful</a> · <a data-mood="vulnerable" href="/music/genres/?mood=vulnerable&amp;from=solace">vulnerable</a> · <a data-mood="dynamically-contrasting" href="/music/genres/?mood=dynamically-contrasting&amp;from=solace">dynamically contrasting</a> · <a data-mood="emotionally-intense" href="/music/genres/?mood=emotionally-intense&amp;from=solace">emotionally intense</a></p>
           </div>
         </article>
         <article class="guide-song" id="cottage" data-key="solace:3" aria-labelledby="cottage-name">
@@ -520,28 +759,31 @@
             <a class="guide-mp3" href="https://beareab.com/assets/audio/beareab-solace-03-cottage.mp3">Play MP3</a>
           </div>
           <header>
-            <p class="micro"><a href="/music/solace/">Solace</a> · 2:44</p>
+            <p class="micro"><a class="guide-album" href="/music/solace/">Solace</a> · 2:44</p>
             <h2 id="cottage-name"><a href="/music/solace/#solace-track-3">Cottage</a></h2>
-            <div class="guide-terms">
-              <p class="primary"><span class="visually-hidden">Primary genres </span><a href="/music/genres/screamo/">Screamo</a> · <a href="/music/genres/noise-rock/">Noise rock</a></p>
-              <p><span>Also</span> <a href="/music/genres/sludge-metal/">Sludge metal</a></p>
-            </div>
+            <div class="guide-foot">
+              <a class="guide-like" href="/music/genres/?like=cottage&amp;from=solace">More like this</a>
+                            <a class="words-link" href="/music/solace/lyrics/cottage/">Lyrics</a>
+                            <a href="/music/genres/#cottage" class="guide-permalink" aria-label="Link to the listening notes for Cottage">#</a>
+                            <a class="edit-mix" href="#filters">Filters ↑</a>
+                          </div>
           </header>
           <div class="guide-reading">
-            <p>The opening sits low and dead center. Around 0:12 the sound spreads out and grows teeth. A remarkably steady half-second thud keeps going under the exchange between the two sisters.</p>
+            <p>The opening sits low and dead center. Around <a class="timecode" data-track="cottage" data-position="12" href="https://beareab.com/assets/audio/beareab-solace-03-cottage.mp3#t=12" aria-label="Play Cottage from 0:12">0:12</a> the sound spreads out and grows teeth. A remarkably steady half-second thud keeps going under the exchange between the two sisters.</p>
             <div class="guide-actions">
               <a class="cue" href="https://beareab.com/assets/audio/beareab-solace-03-cottage.mp3#t=8">Listen from 0:08</a>
               <details>
                 <summary>Listening notes</summary>
-                <p>Shirley Jackson’s We Have Always Lived in the Castle supplies the sisters and the poisoned hospitality. The voice gives the scene its screamo urgency. The weight under it moves with a much slower, sludgier insistence. The steadiness is what makes the threat feel domestic, as if everyone already knows how this conversation goes.</p>
-                <p class="qualities">bass-heavy · literary · menacing</p>
+                <p>Shirley Jackson’s We Have Always Lived in the Castle supplies the sisters and the poisoned hospitality. The voice gives the scene its <a data-genre="screamo" href="/music/genres/?genre=screamo">screamo</a> urgency. The weight under it moves with a much slower, sludgier insistence. The steadiness is what makes the threat feel domestic, as if everyone already knows how this conversation goes.</p>
               </details>
             </div>
           </div>
-          <div class="guide-foot">
-            <span><a href="/music/genres/?mood=ominous">Ominous</a> · <a href="/music/genres/?mood=furious">Furious</a></span>
-                        <a class="words-link" href="/music/solace/lyrics/cottage/">Lyrics</a>
-                        <a href="/music/genres/#cottage" class="guide-permalink" aria-label="Link to the listening notes for Cottage">#</a>
+          <button type="button" class="expand-song more" aria-label="Show notes and tags for Cottage" hidden>Notes &amp; tags</button>
+          <div class="guide-terms">
+                        <p class="primary"><span>Primary:</span> <a data-genre="screamo" href="/music/genres/?genre=screamo&amp;from=solace">Screamo</a> · <a data-genre="noise-rock" href="/music/genres/?genre=noise-rock&amp;from=solace">Noise rock</a></p>
+                        <p class="secondary"><span>Secondary:</span> <a data-genre="sludge-metal" href="/music/genres/?genre=sludge-metal&amp;from=solace">Sludge metal</a></p>
+                        <p class="additional"><span>Additional:</span> <a data-genre="grunge" href="/music/genres/?genre=grunge&amp;from=solace">Grunge</a> · <a data-genre="stoner-rock" href="/music/genres/?genre=stoner-rock&amp;from=solace">Stoner rock</a> · <a data-genre="doom-metal" href="/music/genres/?genre=doom-metal&amp;from=solace">Doom metal</a> · <a data-genre="alternative-rock" href="/music/genres/?genre=alternative-rock&amp;from=solace">Alternative rock</a></p>
+                        <p class="descriptors"><span>Descriptors:</span> <a data-mood="ominous" href="/music/genres/?mood=ominous&amp;from=solace">ominous</a> · <a data-mood="furious" href="/music/genres/?mood=furious&amp;from=solace">furious</a> · <a data-mood="bass-heavy" href="/music/genres/?mood=bass-heavy&amp;from=solace">bass-heavy</a> · <a data-mood="literary" href="/music/genres/?mood=literary&amp;from=solace">literary</a> · <a data-mood="menacing" href="/music/genres/?mood=menacing&amp;from=solace">menacing</a> · <a data-mood="theatrical" href="/music/genres/?mood=theatrical&amp;from=solace">theatrical</a> · <a data-mood="sinister" href="/music/genres/?mood=sinister&amp;from=solace">sinister</a> · <a data-mood="repetitive" href="/music/genres/?mood=repetitive&amp;from=solace">repetitive</a> · <a data-mood="distorted" href="/music/genres/?mood=distorted&amp;from=solace">distorted</a> · <a data-mood="heavy" href="/music/genres/?mood=heavy&amp;from=solace">heavy</a> · <a data-mood="hypnotic" href="/music/genres/?mood=hypnotic&amp;from=solace">hypnotic</a> · <a data-mood="gothic" href="/music/genres/?mood=gothic&amp;from=solace">gothic</a> · <a data-mood="psychologically-unsettling" href="/music/genres/?mood=psychologically-unsettling&amp;from=solace">psychologically unsettling</a></p>
           </div>
         </article>
         <article class="guide-song" id="temptation" data-key="solace:4" aria-labelledby="temptation-name">
@@ -550,28 +792,31 @@
             <a class="guide-mp3" href="https://beareab.com/assets/audio/beareab-solace-04-temptation.mp3">Play MP3</a>
           </div>
           <header>
-            <p class="micro"><a href="/music/solace/">Solace</a> · 4:03</p>
+            <p class="micro"><a class="guide-album" href="/music/solace/">Solace</a> · 4:03</p>
             <h2 id="temptation-name"><a href="/music/solace/#solace-track-4">Temptation</a></h2>
-            <div class="guide-terms">
-              <p class="primary"><span class="visually-hidden">Primary genres </span><a href="/music/genres/industrial-rock/">Industrial rock</a> · <a href="/music/genres/post-hardcore/">Post-hardcore</a></p>
-              <p><span>Also</span> <a href="/music/genres/noise-rock/">Noise rock</a></p>
-            </div>
+            <div class="guide-foot">
+              <a class="guide-like" href="/music/genres/?like=temptation&amp;from=solace">More like this</a>
+                            <a class="words-link" href="/music/solace/lyrics/temptation/">Lyrics</a>
+                            <a href="/music/genres/#temptation" class="guide-permalink" aria-label="Link to the listening notes for Temptation">#</a>
+                            <a class="edit-mix" href="#filters">Filters ↑</a>
+                          </div>
           </header>
           <div class="guide-reading">
-            <p>The low figure drops out around 0:30. It takes another half minute for the full weight to arrive. That delay makes the repeated warning sound increasingly like an invitation.</p>
+            <p>Try tapping a steady beat through <a class="timecode" data-track="temptation" data-position="77" href="https://beareab.com/assets/audio/beareab-solace-04-temptation.mp3#t=77" aria-label="Play Temptation from 1:17">1:17</a>. The accents pull across it in groups of three short subdivisions, then snap back into place. The same knot of hits returns at <a class="timecode" data-track="temptation" data-position="109" href="https://beareab.com/assets/audio/beareab-solace-04-temptation.mp3#t=109" aria-label="Play Temptation from 1:49">1:49</a>.</p>
             <div class="guide-actions">
-              <a class="cue" href="https://beareab.com/assets/audio/beareab-solace-04-temptation.mp3#t=27">Listen from 0:27</a>
+              <a class="cue" href="https://beareab.com/assets/audio/beareab-solace-04-temptation.mp3#t=75">Listen from 1:15</a>
               <details>
                 <summary>Listening notes</summary>
-                <p>Paul Isham’s voice and electronics, Matt Nichols’s drums and Gabriel Long’s guitar each pull at the pulse. The near-empty passage gives a sense of just how much space the low end was occupying. When the rhythm bears down again around 1:01, the industrial repetition and the physical push of the drums come into focus together.</p>
-                <p class="qualities">electronic · repetitive · tense</p>
+                <p>Paul Isham’s electronics leave a hole at <a class="timecode" data-track="temptation" data-position="30" href="https://beareab.com/assets/audio/beareab-solace-04-temptation.mp3#t=30" aria-label="Play Temptation from 0:30">0:30</a>. When Gabriel Long’s guitar and Matt Nichols’s drums come crashing in around <a class="timecode" data-track="temptation" data-position="61" href="https://beareab.com/assets/audio/beareab-solace-04-temptation.mp3#t=61" aria-label="Play Temptation from 1:01">1:01</a>, they give you a pulse to hold on to. The <a data-genre="mathcore" href="/music/genres/?genre=mathcore">mathcore</a> comes through in how precisely they disturb it. Compare the stuttering hits at <a class="timecode" data-track="temptation" data-position="89" href="https://beareab.com/assets/audio/beareab-solace-04-temptation.mp3#t=89" aria-label="Play Temptation from 1:29">1:29</a> and <a class="timecode" data-track="temptation" data-position="121" href="https://beareab.com/assets/audio/beareab-solace-04-temptation.mp3#t=121" aria-label="Play Temptation from 2:01">2:01</a>. Both times the phrase seems about to trip over itself. Around <a class="timecode" data-track="temptation" data-position="204" href="https://beareab.com/assets/audio/beareab-solace-04-temptation.mp3#t=204" aria-label="Play Temptation from 3:24">3:24</a> the hits stretch farther apart without losing much force.</p>
               </details>
             </div>
           </div>
-          <div class="guide-foot">
-            <span><a href="/music/genres/?mood=ominous">Ominous</a> · <a href="/music/genres/?mood=hypnotic">Hypnotic</a></span>
-                        <a class="words-link" href="/music/solace/lyrics/temptation/">Lyrics</a>
-                        <a href="/music/genres/#temptation" class="guide-permalink" aria-label="Link to the listening notes for Temptation">#</a>
+          <button type="button" class="expand-song more" aria-label="Show notes and tags for Temptation" hidden>Notes &amp; tags</button>
+          <div class="guide-terms">
+                        <p class="primary"><span>Primary:</span> <a data-genre="industrial-rock" href="/music/genres/?genre=industrial-rock&amp;from=solace">Industrial rock</a> · <a data-genre="post-hardcore" href="/music/genres/?genre=post-hardcore&amp;from=solace">Post-hardcore</a></p>
+                        <p class="secondary"><span>Secondary:</span> <a data-genre="mathcore" href="/music/genres/?genre=mathcore&amp;from=solace">Mathcore</a> · <a data-genre="noise-rock" href="/music/genres/?genre=noise-rock&amp;from=solace">Noise rock</a></p>
+                        <p class="additional"><span>Additional:</span> <a data-genre="industrial-metal" href="/music/genres/?genre=industrial-metal&amp;from=solace">Industrial metal</a> · <a data-genre="experimental-rock" href="/music/genres/?genre=experimental-rock&amp;from=solace">Experimental rock</a> · <a data-genre="electronic" href="/music/genres/?genre=electronic&amp;from=solace">Electronic</a></p>
+                        <p class="descriptors"><span>Descriptors:</span> <a data-mood="ominous" href="/music/genres/?mood=ominous&amp;from=solace">ominous</a> · <a data-mood="hypnotic" href="/music/genres/?mood=hypnotic&amp;from=solace">hypnotic</a> · <a data-mood="electronic" href="/music/genres/?mood=electronic&amp;from=solace">electronic</a> · <a data-mood="repetitive" href="/music/genres/?mood=repetitive&amp;from=solace">repetitive</a> · <a data-mood="tense" href="/music/genres/?mood=tense&amp;from=solace">tense</a> · <a data-mood="syncopated" href="/music/genres/?mood=syncopated&amp;from=solace">syncopated</a> · <a data-mood="angular" href="/music/genres/?mood=angular&amp;from=solace">angular</a> · <a data-mood="mechanical" href="/music/genres/?mood=mechanical&amp;from=solace">mechanical</a> · <a data-mood="unsettling" href="/music/genres/?mood=unsettling&amp;from=solace">unsettling</a> · <a data-mood="aggressive" href="/music/genres/?mood=aggressive&amp;from=solace">aggressive</a> · <a data-mood="layered" href="/music/genres/?mood=layered&amp;from=solace">layered</a> · <a data-mood="rhythmically-complex" href="/music/genres/?mood=rhythmically-complex&amp;from=solace">rhythmically complex</a></p>
           </div>
         </article>
         <article class="guide-song" id="curve" data-key="solace:5" aria-labelledby="curve-name">
@@ -580,28 +825,31 @@
             <a class="guide-mp3" href="https://beareab.com/assets/audio/beareab-solace-05-curve.mp3">Play MP3</a>
           </div>
           <header>
-            <p class="micro"><a href="/music/solace/">Solace</a> · 5:53</p>
+            <p class="micro"><a class="guide-album" href="/music/solace/">Solace</a> · 5:53</p>
             <h2 id="curve-name"><a href="/music/solace/#solace-track-5">Curve</a></h2>
-            <div class="guide-terms">
-              <p class="primary"><span class="visually-hidden">Primary genres </span><a href="/music/genres/post-hardcore/">Post-hardcore</a> · <a href="/music/genres/math-rock/">Math rock</a></p>
-              <p><span>Also</span> <a href="/music/genres/post-rock/">Post-rock</a> · <a href="/music/genres/noise-rock/">Noise rock</a></p>
-            </div>
+            <div class="guide-foot">
+              <a class="guide-like" href="/music/genres/?like=curve&amp;from=solace">More like this</a>
+                            <a class="words-link" href="/music/solace/lyrics/curve/">Lyrics</a>
+                            <a href="/music/genres/#curve" class="guide-permalink" aria-label="Link to the listening notes for Curve">#</a>
+                            <a class="edit-mix" href="#filters">Filters ↑</a>
+                          </div>
           </header>
           <div class="guide-reading">
-            <p>At 1:52 the bright layer drops away. Four seconds later it snaps back. In the stretch that follows, listen for the figure near 3:02 returning around 4:41.</p>
+            <p>At <a class="timecode" data-track="curve" data-position="112" href="https://beareab.com/assets/audio/beareab-solace-05-curve.mp3#t=112" aria-label="Play Curve from 1:52">1:52</a> the <a data-mood="bright" href="/music/genres/?mood=bright">bright</a> layer drops away. Four seconds later it snaps back. In the stretch that follows, listen for the figure near <a class="timecode" data-track="curve" data-position="182" href="https://beareab.com/assets/audio/beareab-solace-05-curve.mp3#t=182" aria-label="Play Curve from 3:02">3:02</a> returning around <a class="timecode" data-track="curve" data-position="281" href="https://beareab.com/assets/audio/beareab-solace-05-curve.mp3#t=281" aria-label="Play Curve from 4:41">4:41</a>.</p>
             <div class="guide-actions">
               <a class="cue" href="https://beareab.com/assets/audio/beareab-solace-05-curve.mp3#t=109">Listen from 1:49</a>
               <details>
                 <summary>Listening notes</summary>
-                <p>The lyric turns division, tangents and limits into an argument about how people end up on opposite sides. The arrangement keeps testing how far a phrase can travel before it bends back on itself. Across nearly six minutes, the precision of math rock gradually gives way to the longer memory of post-rock.</p>
-                <p class="qualities">intricate · expansive · cyclical</p>
+                <p>The lyric turns division, tangents and limits into an argument about how people end up on opposite sides. The arrangement keeps testing how far a phrase can travel before it bends back on itself. Across nearly six minutes, the precision of <a data-genre="math-rock" href="/music/genres/?genre=math-rock">math rock</a> gradually gives way to the longer memory of <a data-genre="post-rock" href="/music/genres/?genre=post-rock">post-rock</a>.</p>
               </details>
             </div>
           </div>
-          <div class="guide-foot">
-            <span><a href="/music/genres/?mood=restless">Restless</a> · <a href="/music/genres/?mood=reflective">Reflective</a></span>
-                        <a class="words-link" href="/music/solace/lyrics/curve/">Lyrics</a>
-                        <a href="/music/genres/#curve" class="guide-permalink" aria-label="Link to the listening notes for Curve">#</a>
+          <button type="button" class="expand-song more" aria-label="Show notes and tags for Curve" hidden>Notes &amp; tags</button>
+          <div class="guide-terms">
+                        <p class="primary"><span>Primary:</span> <a data-genre="post-hardcore" href="/music/genres/?genre=post-hardcore&amp;from=solace">Post-hardcore</a> · <a data-genre="math-rock" href="/music/genres/?genre=math-rock&amp;from=solace">Math rock</a></p>
+                        <p class="secondary"><span>Secondary:</span> <a data-genre="post-rock" href="/music/genres/?genre=post-rock&amp;from=solace">Post-rock</a> · <a data-genre="noise-rock" href="/music/genres/?genre=noise-rock&amp;from=solace">Noise rock</a></p>
+                        <p class="additional"><span>Additional:</span> <a data-genre="art-rock" href="/music/genres/?genre=art-rock&amp;from=solace">Art rock</a> · <a data-genre="experimental-rock" href="/music/genres/?genre=experimental-rock&amp;from=solace">Experimental rock</a> · <a data-genre="melodic-hardcore" href="/music/genres/?genre=melodic-hardcore&amp;from=solace">Melodic hardcore</a> · <a data-genre="alternative-rock" href="/music/genres/?genre=alternative-rock&amp;from=solace">Alternative rock</a> · <a data-genre="progressive-rock" href="/music/genres/?genre=progressive-rock&amp;from=solace">Progressive rock</a></p>
+                        <p class="descriptors"><span>Descriptors:</span> <a data-mood="restless" href="/music/genres/?mood=restless&amp;from=solace">restless</a> · <a data-mood="reflective" href="/music/genres/?mood=reflective&amp;from=solace">reflective</a> · <a data-mood="intricate" href="/music/genres/?mood=intricate&amp;from=solace">intricate</a> · <a data-mood="expansive" href="/music/genres/?mood=expansive&amp;from=solace">expansive</a> · <a data-mood="cyclical" href="/music/genres/?mood=cyclical&amp;from=solace">cyclical</a> · <a data-mood="philosophical" href="/music/genres/?mood=philosophical&amp;from=solace">philosophical</a> · <a data-mood="angular" href="/music/genres/?mood=angular&amp;from=solace">angular</a> · <a data-mood="mathematical" href="/music/genres/?mood=mathematical&amp;from=solace">mathematical</a> · <a data-mood="progressive" href="/music/genres/?mood=progressive&amp;from=solace">progressive</a> · <a data-mood="dynamic" href="/music/genres/?mood=dynamic&amp;from=solace">dynamic</a> · <a data-mood="atmospheric" href="/music/genres/?mood=atmospheric&amp;from=solace">atmospheric</a> · <a data-mood="contemplative" href="/music/genres/?mood=contemplative&amp;from=solace">contemplative</a></p>
           </div>
         </article>
         <article class="guide-song" id="figment" data-key="solace:6" aria-labelledby="figment-name">
@@ -610,27 +858,30 @@
             <a class="guide-mp3" href="https://beareab.com/assets/audio/beareab-solace-06-figment.mp3">Play MP3</a>
           </div>
           <header>
-            <p class="micro"><a href="/music/solace/">Solace</a> · 1:23 · Instrumental</p>
+            <p class="micro"><a class="guide-album" href="/music/solace/">Solace</a> · 1:23</p>
             <h2 id="figment-name"><a href="/music/solace/#solace-track-6">Figment</a></h2>
-            <div class="guide-terms">
-              <p class="primary"><span class="visually-hidden">Primary genres </span><a href="/music/genres/post-rock/">Post-rock</a></p>
-              <p><span>Also</span> <a href="/music/genres/indie-rock/">Indie rock</a></p>
-            </div>
+            <div class="guide-foot">
+              <a class="guide-like" href="/music/genres/?like=figment&amp;from=solace">More like this</a>
+                            <a href="/music/genres/#figment" class="guide-permalink" aria-label="Link to the listening notes for Figment">#</a>
+                            <a class="edit-mix" href="#filters">Filters ↑</a>
+                          </div>
           </header>
           <div class="guide-reading">
-            <p>At 0:18 the upper notes come into focus over a low figure that barely budges. They recede again around 1:14. The effect is like watching a familiar shape appear through fog.</p>
+            <p>At <a class="timecode" data-track="figment" data-position="18" href="https://beareab.com/assets/audio/beareab-solace-06-figment.mp3#t=18" aria-label="Play Figment from 0:18">0:18</a> the upper notes come into focus over a low figure that barely budges. They recede again around <a class="timecode" data-track="figment" data-position="74" href="https://beareab.com/assets/audio/beareab-solace-06-figment.mp3#t=74" aria-label="Play Figment from 1:14">1:14</a>. The effect is like watching a familiar shape appear through fog.</p>
             <div class="guide-actions">
               <a class="cue" href="https://beareab.com/assets/audio/beareab-solace-06-figment.mp3#t=14">Listen from 0:14</a>
               <details>
                 <summary>Listening notes</summary>
-                <p>After “Curve,” this first instrumental feels like a change in the light. It has the economy of a short indie song, but its central event is a change of color. The low part does enough melodic work to make the absence of a voice feel natural. “Limit” runs exactly as long and makes time feel much more crowded.</p>
-                <p class="qualities">instrumental · hazy · warm</p>
+                <p>Follow the <a data-mood="bright" href="/music/genres/?mood=bright">bright</a> notes in headphones. They lean left at <a class="timecode" data-track="figment" data-position="8" href="https://beareab.com/assets/audio/beareab-solace-06-figment.mp3#t=8" aria-label="Play Figment from 0:08">0:08</a>, right at <a class="timecode" data-track="figment" data-position="15" href="https://beareab.com/assets/audio/beareab-solace-06-figment.mp3#t=15" aria-label="Play Figment from 0:15">0:15</a> and left again around <a class="timecode" data-track="figment" data-position="19" href="https://beareab.com/assets/audio/beareab-solace-06-figment.mp3#t=19" aria-label="Play Figment from 0:19">0:19</a>. That movement over a stubborn five-second figure is where I hear <a data-genre="space-rock" href="/music/genres/?genre=space-rock">space rock</a>. The melody has a <a data-genre="slacker-rock" href="/music/genres/?genre=slacker-rock">slacker rock</a> ease, but the way the whole piece turns on a change of color draws it toward <a data-genre="art-rock" href="/music/genres/?genre=art-rock">art rock</a>. The <a data-genre="art-punk" href="/music/genres/?genre=art-punk">art punk</a> connection is more fleeting, in how little material the song needs.</p>
               </details>
             </div>
           </div>
-          <div class="guide-foot">
-            <span><a href="/music/genres/?mood=dreamy">Dreamy</a> · <a href="/music/genres/?mood=tender">Tender</a></span>
-                        <a href="/music/genres/#figment" class="guide-permalink" aria-label="Link to the listening notes for Figment">#</a>
+          <button type="button" class="expand-song more" aria-label="Show notes and tags for Figment" hidden>Notes &amp; tags</button>
+          <div class="guide-terms">
+                        <p class="primary"><span>Primary:</span> <a data-genre="post-rock" href="/music/genres/?genre=post-rock&amp;from=solace">Post-rock</a></p>
+                        <p class="secondary"><span>Secondary:</span> <a data-genre="indie-rock" href="/music/genres/?genre=indie-rock&amp;from=solace">Indie rock</a></p>
+                        <p class="additional"><span>Additional:</span> <a data-genre="space-rock" href="/music/genres/?genre=space-rock&amp;from=solace">Space rock</a> · <a data-genre="art-rock" href="/music/genres/?genre=art-rock&amp;from=solace">Art rock</a> · <a data-genre="slacker-rock" href="/music/genres/?genre=slacker-rock&amp;from=solace">Slacker rock</a> · <a data-genre="psychedelic-rock" href="/music/genres/?genre=psychedelic-rock&amp;from=solace">Psychedelic rock</a> · <a data-genre="lo-fi-indie" href="/music/genres/?genre=lo-fi-indie&amp;from=solace">Lo-fi indie</a> · <a data-genre="art-punk" href="/music/genres/?genre=art-punk&amp;from=solace">Art punk</a></p>
+                        <p class="descriptors"><span>Descriptors:</span> <a data-mood="dreamy" href="/music/genres/?mood=dreamy&amp;from=solace">dreamy</a> · <a data-mood="tender" href="/music/genres/?mood=tender&amp;from=solace">tender</a> · <a data-mood="instrumental" href="/music/genres/?mood=instrumental&amp;from=solace">instrumental</a> · <a data-mood="hazy" href="/music/genres/?mood=hazy&amp;from=solace">hazy</a> · <a data-mood="warm" href="/music/genres/?mood=warm&amp;from=solace">warm</a> · <a data-mood="psychedelic" href="/music/genres/?mood=psychedelic&amp;from=solace">psychedelic</a> · <a data-mood="spacious" href="/music/genres/?mood=spacious&amp;from=solace">spacious</a> · <a data-mood="nostalgic" href="/music/genres/?mood=nostalgic&amp;from=solace">nostalgic</a> · <a data-mood="hypnotic" href="/music/genres/?mood=hypnotic&amp;from=solace">hypnotic</a> · <a data-mood="mellow" href="/music/genres/?mood=mellow&amp;from=solace">mellow</a> · <a data-mood="surreal" href="/music/genres/?mood=surreal&amp;from=solace">surreal</a> · <a data-mood="ethereal" href="/music/genres/?mood=ethereal&amp;from=solace">ethereal</a> · <a data-mood="laid-back" href="/music/genres/?mood=laid-back&amp;from=solace">laid-back</a> · <a data-mood="melodic" href="/music/genres/?mood=melodic&amp;from=solace">melodic</a> · <a data-mood="atmospheric" href="/music/genres/?mood=atmospheric&amp;from=solace">atmospheric</a></p>
           </div>
         </article>
         <article class="guide-song" id="obstruct" data-key="solace:7" aria-labelledby="obstruct-name">
@@ -639,27 +890,30 @@
             <a class="guide-mp3" href="https://beareab.com/assets/audio/beareab-solace-07-obstruct.mp3">Play MP3</a>
           </div>
           <header>
-            <p class="micro"><a href="/music/solace/">Solace</a> · 1:05 · Instrumental</p>
+            <p class="micro"><a class="guide-album" href="/music/solace/">Solace</a> · 1:05</p>
             <h2 id="obstruct-name"><a href="/music/solace/#solace-track-7">Obstruct</a></h2>
-            <div class="guide-terms">
-              <p class="primary"><span class="visually-hidden">Primary genres </span><a href="/music/genres/indie-rock/">Indie rock</a></p>
-              <p><span>Also</span> <a href="/music/genres/math-rock/">Math rock</a> · <a href="/music/genres/midwest-emo/">Midwest emo</a></p>
-            </div>
+            <div class="guide-foot">
+              <a class="guide-like" href="/music/genres/?like=obstruct&amp;from=solace">More like this</a>
+                            <a href="/music/genres/#obstruct" class="guide-permalink" aria-label="Link to the listening notes for Obstruct">#</a>
+                            <a class="edit-mix" href="#filters">Filters ↑</a>
+                          </div>
           </header>
           <div class="guide-reading">
-            <p>The guitar leaves little pockets of air between the notes. Around 0:14 the sound gains weight, while the quick accents underneath keep landing a quarter second apart.</p>
+            <p>The guitar leaves little pockets of air between the notes. Around <a class="timecode" data-track="obstruct" data-position="14" href="https://beareab.com/assets/audio/beareab-solace-07-obstruct.mp3#t=14" aria-label="Play Obstruct from 0:14">0:14</a> the sound gains weight, while the quick accents underneath keep landing a quarter second apart.</p>
             <div class="guide-actions">
               <a class="cue" href="https://beareab.com/assets/audio/beareab-solace-07-obstruct.mp3#t=10">Listen from 0:10</a>
               <details>
                 <summary>Listening notes</summary>
-                <p>There’s a spring to the plucked line that recalls the interlocking guitars of Midwest emo. Math rock comes through in the way the accents hold their positions as the surrounding sound fills in. By 0:56 the pattern has all but dissolved. It’s the shortest piece here, and one of the most spacious.</p>
-                <p class="qualities">instrumental · bright · nimble</p>
+                <p>There’s a spring to the plucked line that recalls the interlocking guitars of <a data-genre="midwest-emo" href="/music/genres/?genre=midwest-emo">Midwest emo</a>. <a data-genre="math-rock" href="/music/genres/?genre=math-rock">Math rock</a> comes through in the way the accents hold their positions as the surrounding sound fills in. By <a class="timecode" data-track="obstruct" data-position="56" href="https://beareab.com/assets/audio/beareab-solace-07-obstruct.mp3#t=56" aria-label="Play Obstruct from 0:56">0:56</a> the pattern has all but dissolved. It’s the shortest piece here, and one of the most <a data-mood="spacious" href="/music/genres/?mood=spacious">spacious</a>.</p>
               </details>
             </div>
           </div>
-          <div class="guide-foot">
-            <span><a href="/music/genres/?mood=playful">Playful</a> · <a href="/music/genres/?mood=bittersweet">Bittersweet</a></span>
-                        <a href="/music/genres/#obstruct" class="guide-permalink" aria-label="Link to the listening notes for Obstruct">#</a>
+          <button type="button" class="expand-song more" aria-label="Show notes and tags for Obstruct" hidden>Notes &amp; tags</button>
+          <div class="guide-terms">
+                        <p class="primary"><span>Primary:</span> <a data-genre="indie-rock" href="/music/genres/?genre=indie-rock&amp;from=solace">Indie rock</a></p>
+                        <p class="secondary"><span>Secondary:</span> <a data-genre="math-rock" href="/music/genres/?genre=math-rock&amp;from=solace">Math rock</a> · <a data-genre="midwest-emo" href="/music/genres/?genre=midwest-emo&amp;from=solace">Midwest emo</a></p>
+                        <p class="additional"><span>Additional:</span> <a data-genre="art-rock" href="/music/genres/?genre=art-rock&amp;from=solace">Art rock</a> · <a data-genre="indie-pop" href="/music/genres/?genre=indie-pop&amp;from=solace">Indie pop</a> · <a data-genre="surf-rock" href="/music/genres/?genre=surf-rock&amp;from=solace">Surf rock</a> · <a data-genre="experimental-rock" href="/music/genres/?genre=experimental-rock&amp;from=solace">Experimental rock</a></p>
+                        <p class="descriptors"><span>Descriptors:</span> <a data-mood="playful" href="/music/genres/?mood=playful&amp;from=solace">playful</a> · <a data-mood="bittersweet" href="/music/genres/?mood=bittersweet&amp;from=solace">bittersweet</a> · <a data-mood="instrumental" href="/music/genres/?mood=instrumental&amp;from=solace">instrumental</a> · <a data-mood="bright" href="/music/genres/?mood=bright&amp;from=solace">bright</a> · <a data-mood="nimble" href="/music/genres/?mood=nimble&amp;from=solace">nimble</a> · <a data-mood="intricate" href="/music/genres/?mood=intricate&amp;from=solace">intricate</a> · <a data-mood="whimsical" href="/music/genres/?mood=whimsical&amp;from=solace">whimsical</a> · <a data-mood="spacious" href="/music/genres/?mood=spacious&amp;from=solace">spacious</a> · <a data-mood="bouncy" href="/music/genres/?mood=bouncy&amp;from=solace">bouncy</a> · <a data-mood="melodic" href="/music/genres/?mood=melodic&amp;from=solace">melodic</a> · <a data-mood="nostalgic" href="/music/genres/?mood=nostalgic&amp;from=solace">nostalgic</a> · <a data-mood="off-kilter" href="/music/genres/?mood=off-kilter&amp;from=solace">off-kilter</a></p>
           </div>
         </article>
         <article class="guide-song" id="prudent" data-key="solace:8" aria-labelledby="prudent-name">
@@ -668,27 +922,30 @@
             <a class="guide-mp3" href="https://beareab.com/assets/audio/beareab-solace-08-prudent.mp3">Play MP3</a>
           </div>
           <header>
-            <p class="micro"><a href="/music/solace/">Solace</a> · 2:44 · Instrumental</p>
+            <p class="micro"><a class="guide-album" href="/music/solace/">Solace</a> · 2:44</p>
             <h2 id="prudent-name"><a href="/music/solace/#solace-track-8">Prudent</a></h2>
-            <div class="guide-terms">
-              <p class="primary"><span class="visually-hidden">Primary genres </span><a href="/music/genres/post-rock/">Post-rock</a></p>
-              <p><span>Also</span> <a href="/music/genres/trip-hop/">Trip hop</a> · <a href="/music/genres/indie-rock/">Indie rock</a></p>
-            </div>
+            <div class="guide-foot">
+              <a class="guide-like" href="/music/genres/?like=prudent&amp;from=solace">More like this</a>
+                            <a href="/music/genres/#prudent" class="guide-permalink" aria-label="Link to the listening notes for Prudent">#</a>
+                            <a class="edit-mix" href="#filters">Filters ↑</a>
+                          </div>
           </header>
           <div class="guide-reading">
-            <p>Follow the drum pattern while the bass steps forward around 2:02. The balance changes, then turns again near 2:13. The beat hardly seems to notice.</p>
+            <p>Follow the drum pattern while the bass steps forward around <a class="timecode" data-track="prudent" data-position="122" href="https://beareab.com/assets/audio/beareab-solace-08-prudent.mp3#t=122" aria-label="Play Prudent from 2:02">2:02</a>. The balance changes, then turns again near <a class="timecode" data-track="prudent" data-position="133" href="https://beareab.com/assets/audio/beareab-solace-08-prudent.mp3#t=133" aria-label="Play Prudent from 2:13">2:13</a>. The beat hardly seems to notice.</p>
             <div class="guide-actions">
               <a class="cue" href="https://beareab.com/assets/audio/beareab-solace-08-prudent.mp3#t=117">Listen from 1:57</a>
               <details>
                 <summary>Listening notes</summary>
-                <p>The dry, neatly spaced hits make a pocket deep enough to suggest trip hop. The guitar and the gradual shifts in weight give the piece its post-rock shape. “Cottage” is exactly the same length. There, repetition tightens a threat. Here, staying with a pattern for long enough starts to feel reassuring.</p>
-                <p class="qualities">instrumental · beat-driven · unhurried</p>
+                <p>The dry, neatly spaced hits make a pocket deep enough to suggest <a data-genre="trip-hop" href="/music/genres/?genre=trip-hop">trip hop</a>. The guitar and the gradual shifts in weight give the piece its <a data-genre="post-rock" href="/music/genres/?genre=post-rock">post-rock</a> shape. “Cottage” is exactly the same length. There, repetition tightens a threat. Here, staying with a pattern for long enough starts to feel reassuring.</p>
               </details>
             </div>
           </div>
-          <div class="guide-foot">
-            <span><a href="/music/genres/?mood=hypnotic">Hypnotic</a> · <a href="/music/genres/?mood=dreamy">Dreamy</a></span>
-                        <a href="/music/genres/#prudent" class="guide-permalink" aria-label="Link to the listening notes for Prudent">#</a>
+          <button type="button" class="expand-song more" aria-label="Show notes and tags for Prudent" hidden>Notes &amp; tags</button>
+          <div class="guide-terms">
+                        <p class="primary"><span>Primary:</span> <a data-genre="post-rock" href="/music/genres/?genre=post-rock&amp;from=solace">Post-rock</a></p>
+                        <p class="secondary"><span>Secondary:</span> <a data-genre="trip-hop" href="/music/genres/?genre=trip-hop&amp;from=solace">Trip hop</a> · <a data-genre="indie-rock" href="/music/genres/?genre=indie-rock&amp;from=solace">Indie rock</a></p>
+                        <p class="additional"><span>Additional:</span> <a data-genre="downtempo" href="/music/genres/?genre=downtempo&amp;from=solace">Downtempo</a> · <a data-genre="instrumental-hip-hop" href="/music/genres/?genre=instrumental-hip-hop&amp;from=solace">Instrumental hip hop</a> · <a data-genre="art-rock" href="/music/genres/?genre=art-rock&amp;from=solace">Art rock</a> · <a data-genre="ambient-rock" href="/music/genres/?genre=ambient-rock&amp;from=solace">Ambient rock</a></p>
+                        <p class="descriptors"><span>Descriptors:</span> <a data-mood="hypnotic" href="/music/genres/?mood=hypnotic&amp;from=solace">hypnotic</a> · <a data-mood="dreamy" href="/music/genres/?mood=dreamy&amp;from=solace">dreamy</a> · <a data-mood="instrumental" href="/music/genres/?mood=instrumental&amp;from=solace">instrumental</a> · <a data-mood="beat-driven" href="/music/genres/?mood=beat-driven&amp;from=solace">beat-driven</a> · <a data-mood="unhurried" href="/music/genres/?mood=unhurried&amp;from=solace">unhurried</a> · <a data-mood="atmospheric" href="/music/genres/?mood=atmospheric&amp;from=solace">atmospheric</a> · <a data-mood="meditative" href="/music/genres/?mood=meditative&amp;from=solace">meditative</a> · <a data-mood="repetitive" href="/music/genres/?mood=repetitive&amp;from=solace">repetitive</a> · <a data-mood="mellow" href="/music/genres/?mood=mellow&amp;from=solace">mellow</a> · <a data-mood="spacious" href="/music/genres/?mood=spacious&amp;from=solace">spacious</a> · <a data-mood="contemplative" href="/music/genres/?mood=contemplative&amp;from=solace">contemplative</a> · <a data-mood="soothing" href="/music/genres/?mood=soothing&amp;from=solace">soothing</a></p>
           </div>
         </article>
         <article class="guide-song" id="mistake" data-key="solace:9" aria-labelledby="mistake-name">
@@ -697,27 +954,30 @@
             <a class="guide-mp3" href="https://beareab.com/assets/audio/beareab-solace-09-mistake.mp3">Play MP3</a>
           </div>
           <header>
-            <p class="micro"><a href="/music/solace/">Solace</a> · 2:51 · Instrumental</p>
+            <p class="micro"><a class="guide-album" href="/music/solace/">Solace</a> · 2:51</p>
             <h2 id="mistake-name"><a href="/music/solace/#solace-track-9">Mistake</a></h2>
-            <div class="guide-terms">
-              <p class="primary"><span class="visually-hidden">Primary genres </span><a href="/music/genres/math-rock/">Math rock</a></p>
-              <p><span>Also</span> <a href="/music/genres/noise-rock/">Noise rock</a> · <a href="/music/genres/post-rock/">Post-rock</a></p>
-            </div>
+            <div class="guide-foot">
+              <a class="guide-like" href="/music/genres/?like=mistake&amp;from=solace">More like this</a>
+                            <a href="/music/genres/#mistake" class="guide-permalink" aria-label="Link to the listening notes for Mistake">#</a>
+                            <a class="edit-mix" href="#filters">Filters ↑</a>
+                          </div>
           </header>
           <div class="guide-reading">
-            <p>The top edge brightens at 0:31. Ten seconds later the sound starts opening out from the center. Listen to the space between the guitar and the drum accents as that happens.</p>
+            <p>The top edge brightens at <a class="timecode" data-track="mistake" data-position="31" href="https://beareab.com/assets/audio/beareab-solace-09-mistake.mp3#t=31" aria-label="Play Mistake from 0:31">0:31</a>. Ten seconds later the sound starts opening out from the center. Listen to the space between the guitar and the drum accents as that happens.</p>
             <div class="guide-actions">
               <a class="cue" href="https://beareab.com/assets/audio/beareab-solace-09-mistake.mp3#t=28">Listen from 0:28</a>
               <details>
                 <summary>Listening notes</summary>
-                <p>What first sounds like a rough interruption turns into a pattern you can anticipate. The passage around 1:05 has a close counterpart about thirty seconds later. That return brings out the pleasure in the rhythmic puzzle. The noise rock bite is still there even when the parts start locking together.</p>
-                <p class="qualities">instrumental · angular · intricate</p>
+                <p>What first sounds like a rough interruption turns into a pattern you can anticipate. The passage around <a class="timecode" data-track="mistake" data-position="65" href="https://beareab.com/assets/audio/beareab-solace-09-mistake.mp3#t=65" aria-label="Play Mistake from 1:05">1:05</a> has a close counterpart about thirty seconds later. That return brings out the pleasure in the <a data-mood="rhythmic" href="/music/genres/?mood=rhythmic">rhythmic</a> puzzle. The <a data-genre="noise-rock" href="/music/genres/?genre=noise-rock">noise rock</a> bite is still there even when the parts start locking together.</p>
               </details>
             </div>
           </div>
-          <div class="guide-foot">
-            <span><a href="/music/genres/?mood=restless">Restless</a> · <a href="/music/genres/?mood=playful">Playful</a></span>
-                        <a href="/music/genres/#mistake" class="guide-permalink" aria-label="Link to the listening notes for Mistake">#</a>
+          <button type="button" class="expand-song more" aria-label="Show notes and tags for Mistake" hidden>Notes &amp; tags</button>
+          <div class="guide-terms">
+                        <p class="primary"><span>Primary:</span> <a data-genre="math-rock" href="/music/genres/?genre=math-rock&amp;from=solace">Math rock</a></p>
+                        <p class="secondary"><span>Secondary:</span> <a data-genre="noise-rock" href="/music/genres/?genre=noise-rock&amp;from=solace">Noise rock</a> · <a data-genre="post-rock" href="/music/genres/?genre=post-rock&amp;from=solace">Post-rock</a></p>
+                        <p class="additional"><span>Additional:</span> <a data-genre="art-rock" href="/music/genres/?genre=art-rock&amp;from=solace">Art rock</a> · <a data-genre="art-punk" href="/music/genres/?genre=art-punk&amp;from=solace">Art punk</a> · <a data-genre="experimental-rock" href="/music/genres/?genre=experimental-rock&amp;from=solace">Experimental rock</a> · <a data-genre="alternative-rock" href="/music/genres/?genre=alternative-rock&amp;from=solace">Alternative rock</a></p>
+                        <p class="descriptors"><span>Descriptors:</span> <a data-mood="restless" href="/music/genres/?mood=restless&amp;from=solace">restless</a> · <a data-mood="playful" href="/music/genres/?mood=playful&amp;from=solace">playful</a> · <a data-mood="instrumental" href="/music/genres/?mood=instrumental&amp;from=solace">instrumental</a> · <a data-mood="angular" href="/music/genres/?mood=angular&amp;from=solace">angular</a> · <a data-mood="intricate" href="/music/genres/?mood=intricate&amp;from=solace">intricate</a> · <a data-mood="dissonant" href="/music/genres/?mood=dissonant&amp;from=solace">dissonant</a> · <a data-mood="rhythmic" href="/music/genres/?mood=rhythmic&amp;from=solace">rhythmic</a> · <a data-mood="unpredictable" href="/music/genres/?mood=unpredictable&amp;from=solace">unpredictable</a> · <a data-mood="abrasive" href="/music/genres/?mood=abrasive&amp;from=solace">abrasive</a> · <a data-mood="eccentric" href="/music/genres/?mood=eccentric&amp;from=solace">eccentric</a> · <a data-mood="energetic" href="/music/genres/?mood=energetic&amp;from=solace">energetic</a> · <a data-mood="off-kilter" href="/music/genres/?mood=off-kilter&amp;from=solace">off-kilter</a></p>
           </div>
         </article>
         <article class="guide-song" id="hubris" data-key="solace:10" aria-labelledby="hubris-name">
@@ -726,27 +986,30 @@
             <a class="guide-mp3" href="https://beareab.com/assets/audio/beareab-solace-10-hubris.mp3">Play MP3</a>
           </div>
           <header>
-            <p class="micro"><a href="/music/solace/">Solace</a> · 2:01 · Instrumental</p>
+            <p class="micro"><a class="guide-album" href="/music/solace/">Solace</a> · 2:01</p>
             <h2 id="hubris-name"><a href="/music/solace/#solace-track-10">Hubris</a></h2>
-            <div class="guide-terms">
-              <p class="primary"><span class="visually-hidden">Primary genres </span><a href="/music/genres/indie-rock/">Indie rock</a> · <a href="/music/genres/post-rock/">Post-rock</a></p>
-              <p><span>Also</span> <a href="/music/genres/noise-rock/">Noise rock</a></p>
-            </div>
+            <div class="guide-foot">
+              <a class="guide-like" href="/music/genres/?like=hubris&amp;from=solace">More like this</a>
+                            <a href="/music/genres/#hubris" class="guide-permalink" aria-label="Link to the listening notes for Hubris">#</a>
+                            <a class="edit-mix" href="#filters">Filters ↑</a>
+                          </div>
           </header>
           <div class="guide-reading">
-            <p>At 1:46 the sound falls back sharply and spreads across the headphones. A fast, even pulse keeps running through the fade. The last of the five instrumentals lets go in stages.</p>
+            <p>At <a class="timecode" data-track="hubris" data-position="106" href="https://beareab.com/assets/audio/beareab-solace-10-hubris.mp3#t=106" aria-label="Play Hubris from 1:46">1:46</a> the sound falls back sharply and spreads across the headphones. A fast, even pulse keeps running through the fade. The last of the five instrumentals lets go in stages.</p>
             <div class="guide-actions">
               <a class="cue" href="https://beareab.com/assets/audio/beareab-solace-10-hubris.mp3#t=101">Listen from 1:41</a>
               <details>
                 <summary>Listening notes</summary>
-                <p>The blunt rock attack brings some abrasion back into the middle of Solace. What connects it to the gentler pieces is the way the ending works. The parts lose weight at different rates. For a few seconds, what had been pushing the song forward seems to be receding into the distance.</p>
-                <p class="qualities">instrumental · driving · abrasive</p>
+                <p>The <a data-mood="motorik" href="/music/genres/?mood=motorik">motorik</a> pulse is the <a data-genre="krautrock" href="/music/genres/?genre=krautrock">krautrock</a> connection. Around <a class="timecode" data-track="hubris" data-position="106" href="https://beareab.com/assets/audio/beareab-solace-10-hubris.mp3#t=106" aria-label="Play Hubris from 1:46">1:46</a> the layers begin to thin at different rates. For a few seconds, what had been pushing the song forward seems to be receding into the distance.</p>
               </details>
             </div>
           </div>
-          <div class="guide-foot">
-            <span><a href="/music/genres/?mood=restless">Restless</a> · <a href="/music/genres/?mood=cathartic">Cathartic</a></span>
-                        <a href="/music/genres/#hubris" class="guide-permalink" aria-label="Link to the listening notes for Hubris">#</a>
+          <button type="button" class="expand-song more" aria-label="Show notes and tags for Hubris" hidden>Notes &amp; tags</button>
+          <div class="guide-terms">
+                        <p class="primary"><span>Primary:</span> <a data-genre="indie-rock" href="/music/genres/?genre=indie-rock&amp;from=solace">Indie rock</a> · <a data-genre="post-rock" href="/music/genres/?genre=post-rock&amp;from=solace">Post-rock</a></p>
+                        <p class="secondary"><span>Secondary:</span> <a data-genre="noise-rock" href="/music/genres/?genre=noise-rock&amp;from=solace">Noise rock</a></p>
+                        <p class="additional"><span>Additional:</span> <a data-genre="post-punk" href="/music/genres/?genre=post-punk&amp;from=solace">Post-punk</a> · <a data-genre="alternative-rock" href="/music/genres/?genre=alternative-rock&amp;from=solace">Alternative rock</a> · <a data-genre="garage-rock" href="/music/genres/?genre=garage-rock&amp;from=solace">Garage rock</a> · <a data-genre="art-rock" href="/music/genres/?genre=art-rock&amp;from=solace">Art rock</a> · <a data-genre="slacker-rock" href="/music/genres/?genre=slacker-rock&amp;from=solace">Slacker rock</a> · <a data-genre="krautrock" href="/music/genres/?genre=krautrock&amp;from=solace">Krautrock</a></p>
+                        <p class="descriptors"><span>Descriptors:</span> <a data-mood="restless" href="/music/genres/?mood=restless&amp;from=solace">restless</a> · <a data-mood="cathartic" href="/music/genres/?mood=cathartic&amp;from=solace">cathartic</a> · <a data-mood="instrumental" href="/music/genres/?mood=instrumental&amp;from=solace">instrumental</a> · <a data-mood="driving" href="/music/genres/?mood=driving&amp;from=solace">driving</a> · <a data-mood="abrasive" href="/music/genres/?mood=abrasive&amp;from=solace">abrasive</a> · <a data-mood="repetitive" href="/music/genres/?mood=repetitive&amp;from=solace">repetitive</a> · <a data-mood="energetic" href="/music/genres/?mood=energetic&amp;from=solace">energetic</a> · <a data-mood="motorik" href="/music/genres/?mood=motorik&amp;from=solace">motorik</a> · <a data-mood="atmospheric" href="/music/genres/?mood=atmospheric&amp;from=solace">atmospheric</a> · <a data-mood="expansive" href="/music/genres/?mood=expansive&amp;from=solace">expansive</a> · <a data-mood="hypnotic" href="/music/genres/?mood=hypnotic&amp;from=solace">hypnotic</a></p>
           </div>
         </article>
         <article class="guide-song" id="desolate" data-key="solace:11" aria-labelledby="desolate-name">
@@ -755,28 +1018,31 @@
             <a class="guide-mp3" href="https://beareab.com/assets/audio/beareab-solace-11-desolate.mp3">Play MP3</a>
           </div>
           <header>
-            <p class="micro"><a href="/music/solace/">Solace</a> · 2:38</p>
+            <p class="micro"><a class="guide-album" href="/music/solace/">Solace</a> · 2:38</p>
             <h2 id="desolate-name"><a href="/music/solace/#solace-track-11">Desolate</a></h2>
-            <div class="guide-terms">
-              <p class="primary"><span class="visually-hidden">Primary genres </span><a href="/music/genres/emo/">Emo</a></p>
-              <p><span>Also</span> <a href="/music/genres/folk-punk/">Folk punk</a> · <a href="/music/genres/screamo/">Screamo</a></p>
-            </div>
+            <div class="guide-foot">
+              <a class="guide-like" href="/music/genres/?like=desolate&amp;from=solace">More like this</a>
+                            <a class="words-link" href="/music/solace/lyrics/desolate/">Lyrics</a>
+                            <a href="/music/genres/#desolate" class="guide-permalink" aria-label="Link to the listening notes for Desolate">#</a>
+                            <a class="edit-mix" href="#filters">Filters ↑</a>
+                          </div>
           </header>
           <div class="guide-reading">
-            <p>At 0:58 the bright edge drops away and the grain of the strings comes forward. Compare the strumming at 0:06 with its return at 1:47. The familiar figure feels a little lonelier the second time.</p>
+            <p>At <a class="timecode" data-track="desolate" data-position="58" href="https://beareab.com/assets/audio/beareab-solace-11-desolate.mp3#t=58" aria-label="Play Desolate from 0:58">0:58</a> the <a data-mood="bright" href="/music/genres/?mood=bright">bright</a> edge drops away and the grain of the strings comes forward. Compare the strumming at <a class="timecode" data-track="desolate" data-position="6" href="https://beareab.com/assets/audio/beareab-solace-11-desolate.mp3#t=6" aria-label="Play Desolate from 0:06">0:06</a> with its return at <a class="timecode" data-track="desolate" data-position="107" href="https://beareab.com/assets/audio/beareab-solace-11-desolate.mp3#t=107" aria-label="Play Desolate from 1:47">1:47</a>. The familiar figure feels a little lonelier the second time.</p>
             <div class="guide-actions">
               <a class="cue" href="https://beareab.com/assets/audio/beareab-solace-11-desolate.mp3#t=54">Listen from 0:54</a>
               <details>
                 <summary>Listening notes</summary>
-                <p>After five instrumentals, the voice returns to sing about people kept apart at work. There’s a folk-punk directness in how much of the arrangement a strummed figure can carry. The harsher passage makes the retreat into that small sound more pointed. Wanting company and wanting to be left alone get to occupy the same song.</p>
-                <p class="qualities">stripped down · raw · intimate</p>
+                <p>After five instrumentals, the voice returns to sing about people kept apart at work. There’s a <a data-genre="folk-punk" href="/music/genres/?genre=folk-punk">folk-punk</a> directness in how much of the arrangement a strummed figure can carry. The harsher passage makes the retreat into that small sound more pointed. Wanting company and wanting to be left alone get to occupy the same song.</p>
               </details>
             </div>
           </div>
-          <div class="guide-foot">
-            <span><a href="/music/genres/?mood=reflective">Reflective</a> · <a href="/music/genres/?mood=anxious">Anxious</a></span>
-                        <a class="words-link" href="/music/solace/lyrics/desolate/">Lyrics</a>
-                        <a href="/music/genres/#desolate" class="guide-permalink" aria-label="Link to the listening notes for Desolate">#</a>
+          <button type="button" class="expand-song more" aria-label="Show notes and tags for Desolate" hidden>Notes &amp; tags</button>
+          <div class="guide-terms">
+                        <p class="primary"><span>Primary:</span> <a data-genre="emo" href="/music/genres/?genre=emo&amp;from=solace">Emo</a></p>
+                        <p class="secondary"><span>Secondary:</span> <a data-genre="folk-punk" href="/music/genres/?genre=folk-punk&amp;from=solace">Folk punk</a> · <a data-genre="screamo" href="/music/genres/?genre=screamo&amp;from=solace">Screamo</a></p>
+                        <p class="additional"><span>Additional:</span> <a data-genre="lo-fi-indie" href="/music/genres/?genre=lo-fi-indie&amp;from=solace">Lo-fi indie</a> · <a data-genre="acoustic-rock" href="/music/genres/?genre=acoustic-rock&amp;from=solace">Acoustic rock</a> · <a data-genre="hardcore-punk" href="/music/genres/?genre=hardcore-punk&amp;from=solace">Hardcore punk</a> · <a data-genre="melodic-hardcore" href="/music/genres/?genre=melodic-hardcore&amp;from=solace">Melodic hardcore</a> · <a data-genre="folk-rock" href="/music/genres/?genre=folk-rock&amp;from=solace">Folk rock</a></p>
+                        <p class="descriptors"><span>Descriptors:</span> <a data-mood="reflective" href="/music/genres/?mood=reflective&amp;from=solace">reflective</a> · <a data-mood="anxious" href="/music/genres/?mood=anxious&amp;from=solace">anxious</a> · <a data-mood="stripped-down" href="/music/genres/?mood=stripped-down&amp;from=solace">stripped down</a> · <a data-mood="raw" href="/music/genres/?mood=raw&amp;from=solace">raw</a> · <a data-mood="intimate" href="/music/genres/?mood=intimate&amp;from=solace">intimate</a> · <a data-mood="acoustic" href="/music/genres/?mood=acoustic&amp;from=solace">acoustic</a> · <a data-mood="melancholic" href="/music/genres/?mood=melancholic&amp;from=solace">melancholic</a> · <a data-mood="alienated" href="/music/genres/?mood=alienated&amp;from=solace">alienated</a> · <a data-mood="lonely" href="/music/genres/?mood=lonely&amp;from=solace">lonely</a> · <a data-mood="vulnerable" href="/music/genres/?mood=vulnerable&amp;from=solace">vulnerable</a> · <a data-mood="politically-conscious" href="/music/genres/?mood=politically-conscious&amp;from=solace">politically conscious</a> · <a data-mood="desperate" href="/music/genres/?mood=desperate&amp;from=solace">desperate</a> · <a data-mood="introspective" href="/music/genres/?mood=introspective&amp;from=solace">introspective</a></p>
           </div>
         </article>
         <article class="guide-song" id="orwell" data-key="solace:12" aria-labelledby="orwell-name">
@@ -785,28 +1051,31 @@
             <a class="guide-mp3" href="https://beareab.com/assets/audio/beareab-solace-12-orwell.mp3">Play MP3</a>
           </div>
           <header>
-            <p class="micro"><a href="/music/solace/">Solace</a> · 1:12</p>
+            <p class="micro"><a class="guide-album" href="/music/solace/">Solace</a> · 1:12</p>
             <h2 id="orwell-name"><a href="/music/solace/#solace-track-12">Orwell</a></h2>
-            <div class="guide-terms">
-              <p class="primary"><span class="visually-hidden">Primary genres </span><a href="/music/genres/hardcore-punk/">Hardcore punk</a></p>
-              <p><span>Also</span> <a href="/music/genres/emoviolence/">Emoviolence</a> · <a href="/music/genres/noise-rock/">Noise rock</a></p>
-            </div>
+            <div class="guide-foot">
+              <a class="guide-like" href="/music/genres/?like=orwell&amp;from=solace">More like this</a>
+                            <a class="words-link" href="/music/solace/lyrics/orwell/">Lyrics</a>
+                            <a href="/music/genres/#orwell" class="guide-permalink" aria-label="Link to the listening notes for Orwell">#</a>
+                            <a class="edit-mix" href="#filters">Filters ↑</a>
+                          </div>
           </header>
           <div class="guide-reading">
-            <p>By 0:35 the attacks are falling into a tight repeating pattern. The low end steps forward at 0:47, and the pattern keeps going as if nothing could switch it off.</p>
+            <p>By <a class="timecode" data-track="orwell" data-position="35" href="https://beareab.com/assets/audio/beareab-solace-12-orwell.mp3#t=35" aria-label="Play Orwell from 0:35">0:35</a> the attacks are falling into a tight repeating pattern. The low end steps forward at <a class="timecode" data-track="orwell" data-position="47" href="https://beareab.com/assets/audio/beareab-solace-12-orwell.mp3#t=47" aria-label="Play Orwell from 0:47">0:47</a>, and the pattern keeps going as if nothing could switch it off.</p>
             <div class="guide-actions">
               <a class="cue" href="https://beareab.com/assets/audio/beareab-solace-12-orwell.mp3#t=34">Listen from 0:34</a>
               <details>
                 <summary>Listening notes</summary>
-                <p>The lyric watches a person voluntarily return to the very screen that records them. The relentless figure turns that idea into something physical. The rasp and speed brush against emoviolence, but the song’s force comes from how directly the hardcore pulse drives the accusation home.</p>
-                <p class="qualities">repetitive · abrasive · political</p>
+                <p>The lyric watches a person voluntarily return to the very screen that records them. The <a data-mood="relentless" href="/music/genres/?mood=relentless">relentless</a> figure turns that idea into something physical. The rasp and speed brush against <a data-genre="emoviolence" href="/music/genres/?genre=emoviolence">emoviolence</a>, but the song’s force comes from how directly the hardcore pulse drives the accusation home.</p>
               </details>
             </div>
           </div>
-          <div class="guide-foot">
-            <span><a href="/music/genres/?mood=furious">Furious</a> · <a href="/music/genres/?mood=anxious">Anxious</a></span>
-                        <a class="words-link" href="/music/solace/lyrics/orwell/">Lyrics</a>
-                        <a href="/music/genres/#orwell" class="guide-permalink" aria-label="Link to the listening notes for Orwell">#</a>
+          <button type="button" class="expand-song more" aria-label="Show notes and tags for Orwell" hidden>Notes &amp; tags</button>
+          <div class="guide-terms">
+                        <p class="primary"><span>Primary:</span> <a data-genre="hardcore-punk" href="/music/genres/?genre=hardcore-punk&amp;from=solace">Hardcore punk</a></p>
+                        <p class="secondary"><span>Secondary:</span> <a data-genre="emoviolence" href="/music/genres/?genre=emoviolence&amp;from=solace">Emoviolence</a> · <a data-genre="noise-rock" href="/music/genres/?genre=noise-rock&amp;from=solace">Noise rock</a></p>
+                        <p class="additional"><span>Additional:</span> <a data-genre="crust-punk" href="/music/genres/?genre=crust-punk&amp;from=solace">Crust punk</a> · <a data-genre="blackened-hardcore" href="/music/genres/?genre=blackened-hardcore&amp;from=solace">Blackened hardcore</a> · <a data-genre="post-hardcore" href="/music/genres/?genre=post-hardcore&amp;from=solace">Post-hardcore</a> · <a data-genre="screamo" href="/music/genres/?genre=screamo&amp;from=solace">Screamo</a></p>
+                        <p class="descriptors"><span>Descriptors:</span> <a data-mood="furious" href="/music/genres/?mood=furious&amp;from=solace">furious</a> · <a data-mood="anxious" href="/music/genres/?mood=anxious&amp;from=solace">anxious</a> · <a data-mood="repetitive" href="/music/genres/?mood=repetitive&amp;from=solace">repetitive</a> · <a data-mood="abrasive" href="/music/genres/?mood=abrasive&amp;from=solace">abrasive</a> · <a data-mood="political" href="/music/genres/?mood=political&amp;from=solace">political</a> · <a data-mood="dystopian" href="/music/genres/?mood=dystopian&amp;from=solace">dystopian</a> · <a data-mood="confrontational" href="/music/genres/?mood=confrontational&amp;from=solace">confrontational</a> · <a data-mood="paranoid" href="/music/genres/?mood=paranoid&amp;from=solace">paranoid</a> · <a data-mood="urgent" href="/music/genres/?mood=urgent&amp;from=solace">urgent</a> · <a data-mood="aggressive" href="/music/genres/?mood=aggressive&amp;from=solace">aggressive</a> · <a data-mood="oppressive" href="/music/genres/?mood=oppressive&amp;from=solace">oppressive</a> · <a data-mood="relentless" href="/music/genres/?mood=relentless&amp;from=solace">relentless</a></p>
           </div>
         </article>
         <article class="guide-song" id="cope" data-key="solace:13" aria-labelledby="cope-name">
@@ -815,52 +1084,262 @@
             <a class="guide-mp3" href="https://beareab.com/assets/audio/beareab-solace-13-cope.mp3">Play MP3</a>
           </div>
           <header>
-            <p class="micro"><a href="/music/solace/">Solace</a> · 1:46</p>
+            <p class="micro"><a class="guide-album" href="/music/solace/">Solace</a> · 1:46</p>
             <h2 id="cope-name"><a href="/music/solace/#solace-track-13">Cope</a></h2>
-            <div class="guide-terms">
-              <p class="primary"><span class="visually-hidden">Primary genres </span><a href="/music/genres/hardcore-punk/">Hardcore punk</a> · <a href="/music/genres/noise-rock/">Noise rock</a></p>
-              <p><span>Also</span> <a href="/music/genres/industrial-rock/">Industrial rock</a></p>
-            </div>
+            <div class="guide-foot">
+              <a class="guide-like" href="/music/genres/?like=cope&amp;from=solace">More like this</a>
+                            <a class="words-link" href="/music/solace/lyrics/cope/">Lyrics</a>
+                            <a href="/music/genres/#cope" class="guide-permalink" aria-label="Link to the listening notes for Cope">#</a>
+                            <a class="edit-mix" href="#filters">Filters ↑</a>
+                          </div>
           </header>
           <div class="guide-reading">
-            <p>The first few seconds are all treble and friction. Around 0:06 the bottom hits hard. The phrase at 0:26 comes around again at 0:47, with almost the same physical jolt.</p>
+            <p>The first few seconds are all treble and friction. Around <a class="timecode" data-track="cope" data-position="6" href="https://beareab.com/assets/audio/beareab-solace-13-cope.mp3#t=6" aria-label="Play Cope from 0:06">0:06</a> the bottom hits hard. The phrase at <a class="timecode" data-track="cope" data-position="26" href="https://beareab.com/assets/audio/beareab-solace-13-cope.mp3#t=26" aria-label="Play Cope from 0:26">0:26</a> comes around again at <a class="timecode" data-track="cope" data-position="47" href="https://beareab.com/assets/audio/beareab-solace-13-cope.mp3#t=47" aria-label="Play Cope from 0:47">0:47</a>, with almost the same physical jolt.</p>
             <div class="guide-actions">
               <a class="cue" href="https://beareab.com/assets/audio/beareab-solace-13-cope.mp3#t=3">Listen from 0:03</a>
               <details>
                 <summary>Listening notes</summary>
-                <p>The words keep trying to throw something out of the body. Each time the rhythm resets, there’s more to get rid of. The almost mechanical insistence of the closing stretch gives the song an industrial edge. It’s a pointed way to end Solace, with relief still taking effort.</p>
-                <p class="qualities">punchy · mechanical · confrontational</p>
+                <p>The words keep trying to throw something out of the body. Each time the rhythm resets, there’s more to get rid of. The almost <a data-mood="mechanical" href="/music/genres/?mood=mechanical">mechanical</a> insistence of the closing stretch gives the song an industrial edge. It’s a pointed way to end Solace, with relief still taking effort.</p>
               </details>
             </div>
           </div>
-          <div class="guide-foot">
-            <span><a href="/music/genres/?mood=cathartic">Cathartic</a> · <a href="/music/genres/?mood=furious">Furious</a></span>
-                        <a class="words-link" href="/music/solace/lyrics/cope/">Lyrics</a>
-                        <a href="/music/genres/#cope" class="guide-permalink" aria-label="Link to the listening notes for Cope">#</a>
+          <button type="button" class="expand-song more" aria-label="Show notes and tags for Cope" hidden>Notes &amp; tags</button>
+          <div class="guide-terms">
+                        <p class="primary"><span>Primary:</span> <a data-genre="hardcore-punk" href="/music/genres/?genre=hardcore-punk&amp;from=solace">Hardcore punk</a> · <a data-genre="noise-rock" href="/music/genres/?genre=noise-rock&amp;from=solace">Noise rock</a></p>
+                        <p class="secondary"><span>Secondary:</span> <a data-genre="industrial-rock" href="/music/genres/?genre=industrial-rock&amp;from=solace">Industrial rock</a></p>
+                        <p class="additional"><span>Additional:</span> <a data-genre="industrial-metal" href="/music/genres/?genre=industrial-metal&amp;from=solace">Industrial metal</a> · <a data-genre="alternative-rock" href="/music/genres/?genre=alternative-rock&amp;from=solace">Alternative rock</a> · <a data-genre="grunge" href="/music/genres/?genre=grunge&amp;from=solace">Grunge</a> · <a data-genre="experimental-rock" href="/music/genres/?genre=experimental-rock&amp;from=solace">Experimental rock</a></p>
+                        <p class="descriptors"><span>Descriptors:</span> <a data-mood="cathartic" href="/music/genres/?mood=cathartic&amp;from=solace">cathartic</a> · <a data-mood="furious" href="/music/genres/?mood=furious&amp;from=solace">furious</a> · <a data-mood="punchy" href="/music/genres/?mood=punchy&amp;from=solace">punchy</a> · <a data-mood="mechanical" href="/music/genres/?mood=mechanical&amp;from=solace">mechanical</a> · <a data-mood="confrontational" href="/music/genres/?mood=confrontational&amp;from=solace">confrontational</a> · <a data-mood="bass-heavy" href="/music/genres/?mood=bass-heavy&amp;from=solace">bass-heavy</a> · <a data-mood="repetitive" href="/music/genres/?mood=repetitive&amp;from=solace">repetitive</a> · <a data-mood="aggressive" href="/music/genres/?mood=aggressive&amp;from=solace">aggressive</a> · <a data-mood="visceral" href="/music/genres/?mood=visceral&amp;from=solace">visceral</a> · <a data-mood="explosive" href="/music/genres/?mood=explosive&amp;from=solace">explosive</a> · <a data-mood="emotionally-exhausted" href="/music/genres/?mood=emotionally-exhausted&amp;from=solace">emotionally exhausted</a></p>
           </div>
         </article>
       </div>
       <section class="scene-index" id="scenes" aria-labelledby="scenes-title">
         <h2 id="scenes-title">Genres &amp; scenes</h2>
-        <p>Primary genres describe the center of a song. Secondary genres pick out a rhythm, texture or passage. These interpretations draw on the recordings, lyrics and Gabriel’s notes. A resemblance alone doesn’t imply a direct influence.</p>
+        <p>Primary genres shape the whole song. Secondary genres are sounds you’ll hear woven through it. Additional tags point to brief passages or looser connections. Choose a genre for its songs, or open the history to see how the scene took shape.</p>
         <nav aria-label="Scene histories">
-                    <a href="/music/genres/black-metal/"><strong>Black metal ↗</strong><small>Norway · Early 1990s</small></a>
-                    <a href="/music/genres/emo/"><strong>Emo ↗</strong><small>Washington, D.C. · Mid-1980s</small></a>
-                    <a href="/music/genres/emoviolence/"><strong>Emoviolence ↗</strong><small>The Carolinas &amp; Florida · 1990s</small></a>
-                    <a href="/music/genres/folk-punk/"><strong>Folk punk ↗</strong><small>London · 1980s</small></a>
-                    <a href="/music/genres/grindcore/"><strong>Grindcore ↗</strong><small>Birmingham · 1980s</small></a>
-                    <a href="/music/genres/hardcore-punk/"><strong>Hardcore punk ↗</strong><small>Southern California &amp; D.C. · Late 1970s–80s</small></a>
-                    <a href="/music/genres/indie-rock/"><strong>Indie rock ↗</strong><small>California · Early 1990s</small></a>
-                    <a href="/music/genres/industrial-rock/"><strong>Industrial rock ↗</strong><small>Chicago &amp; the U.S. · 1980s</small></a>
-                    <a href="/music/genres/math-rock/"><strong>Math rock ↗</strong><small>Pittsburgh · 1990s</small></a>
-                    <a href="/music/genres/mathcore/"><strong>Mathcore ↗</strong><small>Tacoma &amp; the U.S. hardcore circuit · 1990s</small></a>
-                    <a href="/music/genres/midwest-emo/"><strong>Midwest emo ↗</strong><small>Champaign-Urbana &amp; Milwaukee · 1990s</small></a>
-                    <a href="/music/genres/noise-rock/"><strong>Noise rock ↗</strong><small>New York &amp; Chicago · 1980s</small></a>
-                    <a href="/music/genres/post-hardcore/"><strong>Post-hardcore ↗</strong><small>Washington, D.C. · 1980s</small></a>
-                    <a href="/music/genres/post-rock/"><strong>Post-rock ↗</strong><small>Britain &amp; Chicago · 1990s</small></a>
-                    <a href="/music/genres/screamo/"><strong>Screamo / skramz ↗</strong><small>San Diego · Early 1990s</small></a>
-                    <a href="/music/genres/sludge-metal/"><strong>Sludge metal ↗</strong><small>Washington &amp; New Orleans · 1980s–90s</small></a>
-                    <a href="/music/genres/trip-hop/"><strong>Trip hop ↗</strong><small>Bristol · 1990s</small></a>
+                    <div><strong><a data-genre="acoustic-rock" href="/music/genres/?genre=acoustic-rock">Acoustic rock</a></strong>
+            <a class="history" href="/music/genres/acoustic-rock/" aria-label="Acoustic rock scene history">History ↗</a>
+            <small>U.S. television · 1980s–90s</small>
+          </div>
+                    <div><strong><a data-genre="alternative-rock" href="/music/genres/?genre=alternative-rock">Alternative rock</a></strong>
+            <a class="history" href="/music/genres/alternative-rock/" aria-label="Alternative rock scene history">History ↗</a>
+            <small>United States · 1980s–90s</small>
+          </div>
+                    <div><strong><a data-genre="ambient-rock" href="/music/genres/?genre=ambient-rock">Ambient rock</a></strong>
+            <a class="history" href="/music/genres/ambient-rock/" aria-label="Ambient rock scene history">History ↗</a>
+            <small>Texas · 1990s–2000s</small>
+          </div>
+                    <div><strong><a data-genre="art-punk" href="/music/genres/?genre=art-punk">Art punk</a></strong>
+            <a class="history" href="/music/genres/art-punk/" aria-label="Art punk scene history">History ↗</a>
+            <small>Britain · Late 1970s</small>
+          </div>
+                    <div><strong><a data-genre="art-rock" href="/music/genres/?genre=art-rock">Art rock</a></strong>
+            <a class="history" href="/music/genres/art-rock/" aria-label="Art rock scene history">History ↗</a>
+            <small>Britain · Early 1970s</small>
+          </div>
+                    <div><strong><a data-genre="black-metal" href="/music/genres/?genre=black-metal">Black metal</a></strong>
+            <a class="history" href="/music/genres/black-metal/" aria-label="Black metal scene history">History ↗</a>
+            <small>Norway · Early 1990s</small>
+          </div>
+                    <div><strong><a data-genre="blackened-hardcore" href="/music/genres/?genre=blackened-hardcore">Blackened hardcore</a></strong>
+            <a class="history" href="/music/genres/blackened-hardcore/" aria-label="Blackened hardcore scene history">History ↗</a>
+            <small>Belgium · 2010s</small>
+          </div>
+                    <div><strong><a data-genre="blackened-screamo" href="/music/genres/?genre=blackened-screamo">Blackened screamo</a></strong>
+            <a class="history" href="/music/genres/blackened-screamo/" aria-label="Blackened screamo scene history">History ↗</a>
+            <small>Fredericksburg, Virginia · 2020s</small>
+          </div>
+                    <div><strong><a data-genre="crust-punk" href="/music/genres/?genre=crust-punk">Crust punk</a></strong>
+            <a class="history" href="/music/genres/crust-punk/" aria-label="Crust punk scene history">History ↗</a>
+            <small>Britain · 1980s</small>
+          </div>
+                    <div><strong><a data-genre="death-metal" href="/music/genres/?genre=death-metal">Death metal</a></strong>
+            <a class="history" href="/music/genres/death-metal/" aria-label="Death metal scene history">History ↗</a>
+            <small>San Francisco &amp; Florida · 1980s–90s</small>
+          </div>
+                    <div><strong><a data-genre="doom-metal" href="/music/genres/?genre=doom-metal">Doom metal</a></strong>
+            <a class="history" href="/music/genres/doom-metal/" aria-label="Doom metal scene history">History ↗</a>
+            <small>Stockholm, Sweden · 1980s</small>
+          </div>
+                    <div><strong><a data-genre="downtempo" href="/music/genres/?genre=downtempo">Downtempo</a></strong>
+            <a class="history" href="/music/genres/downtempo/" aria-label="Downtempo scene history">History ↗</a>
+            <small>Vienna · 1990s</small>
+          </div>
+                    <div><strong><a data-genre="drone" href="/music/genres/?genre=drone">Drone</a></strong>
+            <a class="history" href="/music/genres/drone/" aria-label="Drone scene history">History ↗</a>
+            <small>Downtown New York · 1960s</small>
+          </div>
+                    <div><strong><a data-genre="electronic" href="/music/genres/?genre=electronic">Electronic</a></strong>
+            <a class="history" href="/music/genres/electronic/" aria-label="Electronic scene history">History ↗</a>
+            <small>Düsseldorf, West Germany · 1970s</small>
+          </div>
+                    <div><strong><a data-genre="emo" href="/music/genres/?genre=emo">Emo</a></strong>
+            <a class="history" href="/music/genres/emo/" aria-label="Emo scene history">History ↗</a>
+            <small>Washington, D.C. &amp; the Midwest · 1980s–90s</small>
+          </div>
+                    <div><strong><a data-genre="emocore" href="/music/genres/?genre=emocore">Emocore</a></strong>
+            <a class="history" href="/music/genres/emocore/" aria-label="Emocore scene history">History ↗</a>
+            <small>Washington, D.C. · 1985</small>
+          </div>
+                    <div><strong><a data-genre="emoviolence" href="/music/genres/?genre=emoviolence">Emoviolence</a></strong>
+            <a class="history" href="/music/genres/emoviolence/" aria-label="Emoviolence scene history">History ↗</a>
+            <small>The Carolinas &amp; Florida · 1990s</small>
+          </div>
+                    <div><strong><a data-genre="experimental-metal" href="/music/genres/?genre=experimental-metal">Experimental metal</a></strong>
+            <a class="history" href="/music/genres/experimental-metal/" aria-label="Experimental metal scene history">History ↗</a>
+            <small>Eureka, California · 1980s–90s</small>
+          </div>
+                    <div><strong><a data-genre="experimental-rock" href="/music/genres/?genre=experimental-rock">Experimental rock</a></strong>
+            <a class="history" href="/music/genres/experimental-rock/" aria-label="Experimental rock scene history">History ↗</a>
+            <small>New York City · 1960s</small>
+          </div>
+                    <div><strong><a data-genre="folk-punk" href="/music/genres/?genre=folk-punk">Folk punk</a></strong>
+            <a class="history" href="/music/genres/folk-punk/" aria-label="Folk punk scene history">History ↗</a>
+            <small>London · 1980s</small>
+          </div>
+                    <div><strong><a data-genre="folk-rock" href="/music/genres/?genre=folk-rock">Folk rock</a></strong>
+            <a class="history" href="/music/genres/folk-rock/" aria-label="Folk rock scene history">History ↗</a>
+            <small>Los Angeles &amp; Newport · 1960s</small>
+          </div>
+                    <div><strong><a data-genre="garage-rock" href="/music/genres/?genre=garage-rock">Garage rock</a></strong>
+            <a class="history" href="/music/genres/garage-rock/" aria-label="Garage rock scene history">History ↗</a>
+            <small>United States · Mid-1960s</small>
+          </div>
+                    <div><strong><a data-genre="grindcore" href="/music/genres/?genre=grindcore">Grindcore</a></strong>
+            <a class="history" href="/music/genres/grindcore/" aria-label="Grindcore scene history">History ↗</a>
+            <small>Birmingham · 1980s</small>
+          </div>
+                    <div><strong><a data-genre="grunge" href="/music/genres/?genre=grunge">Grunge</a></strong>
+            <a class="history" href="/music/genres/grunge/" aria-label="Grunge scene history">History ↗</a>
+            <small>Seattle · Late 1980s–early 1990s</small>
+          </div>
+                    <div><strong><a data-genre="hardcore-punk" href="/music/genres/?genre=hardcore-punk">Hardcore punk</a></strong>
+            <a class="history" href="/music/genres/hardcore-punk/" aria-label="Hardcore punk scene history">History ↗</a>
+            <small>Southern California &amp; D.C. · Late 1970s–80s</small>
+          </div>
+                    <div><strong><a data-genre="indie-pop" href="/music/genres/?genre=indie-pop">Indie pop</a></strong>
+            <a class="history" href="/music/genres/indie-pop/" aria-label="Indie pop scene history">History ↗</a>
+            <small>Britain · 1980s</small>
+          </div>
+                    <div><strong><a data-genre="indie-rock" href="/music/genres/?genre=indie-rock">Indie rock</a></strong>
+            <a class="history" href="/music/genres/indie-rock/" aria-label="Indie rock scene history">History ↗</a>
+            <small>California · Early 1990s</small>
+          </div>
+                    <div><strong><a data-genre="industrial-metal" href="/music/genres/?genre=industrial-metal">Industrial metal</a></strong>
+            <a class="history" href="/music/genres/industrial-metal/" aria-label="Industrial metal scene history">History ↗</a>
+            <small>United States · Late 1980s–90s</small>
+          </div>
+                    <div><strong><a data-genre="industrial-rock" href="/music/genres/?genre=industrial-rock">Industrial rock</a></strong>
+            <a class="history" href="/music/genres/industrial-rock/" aria-label="Industrial rock scene history">History ↗</a>
+            <small>Chicago &amp; the U.S. · 1980s</small>
+          </div>
+                    <div><strong><a data-genre="instrumental-hip-hop" href="/music/genres/?genre=instrumental-hip-hop">Instrumental hip hop</a></strong>
+            <a class="history" href="/music/genres/instrumental-hip-hop/" aria-label="Instrumental hip hop scene history">History ↗</a>
+            <small>San Francisco Bay Area · 1990s</small>
+          </div>
+                    <div><strong><a data-genre="krautrock" href="/music/genres/?genre=krautrock">Krautrock</a></strong>
+            <a class="history" href="/music/genres/krautrock/" aria-label="Krautrock scene history">History ↗</a>
+            <small>West Germany · Late 1960s and 1970s</small>
+          </div>
+                    <div><strong><a data-genre="lo-fi-indie" href="/music/genres/?genre=lo-fi-indie">Lo-fi indie</a></strong>
+            <a class="history" href="/music/genres/lo-fi-indie/" aria-label="Lo-fi indie scene history">History ↗</a>
+            <small>Dayton, Ohio · 1990s</small>
+          </div>
+                    <div><strong><a data-genre="math-rock" href="/music/genres/?genre=math-rock">Math rock</a></strong>
+            <a class="history" href="/music/genres/math-rock/" aria-label="Math rock scene history">History ↗</a>
+            <small>Pittsburgh · 1990s</small>
+          </div>
+                    <div><strong><a data-genre="mathcore" href="/music/genres/?genre=mathcore">Mathcore</a></strong>
+            <a class="history" href="/music/genres/mathcore/" aria-label="Mathcore scene history">History ↗</a>
+            <small>Tacoma &amp; the U.S. hardcore circuit · 1990s</small>
+          </div>
+                    <div><strong><a data-genre="melodic-hardcore" href="/music/genres/?genre=melodic-hardcore">Melodic hardcore</a></strong>
+            <a class="history" href="/music/genres/melodic-hardcore/" aria-label="Melodic hardcore scene history">History ↗</a>
+            <small>Los Angeles &amp; New Jersey · 1980s–90s</small>
+          </div>
+                    <div><strong><a data-genre="metalcore" href="/music/genres/?genre=metalcore">Metalcore</a></strong>
+            <a class="history" href="/music/genres/metalcore/" aria-label="Metalcore scene history">History ↗</a>
+            <small>Cleveland · Early 1990s</small>
+          </div>
+                    <div><strong><a data-genre="midwest-emo" href="/music/genres/?genre=midwest-emo">Midwest emo</a></strong>
+            <a class="history" href="/music/genres/midwest-emo/" aria-label="Midwest emo scene history">History ↗</a>
+            <small>Champaign-Urbana &amp; Milwaukee · 1990s</small>
+          </div>
+                    <div><strong><a data-genre="noise-rock" href="/music/genres/?genre=noise-rock">Noise rock</a></strong>
+            <a class="history" href="/music/genres/noise-rock/" aria-label="Noise rock scene history">History ↗</a>
+            <small>New York &amp; Chicago · 1980s</small>
+          </div>
+                    <div><strong><a data-genre="noisecore" href="/music/genres/?genre=noisecore">Noisecore</a></strong>
+            <a class="history" href="/music/genres/noisecore/" aria-label="Noisecore scene history">History ↗</a>
+            <small>Australia &amp; England · Mid-to-late 1980s</small>
+          </div>
+                    <div><strong><a data-genre="post-hardcore" href="/music/genres/?genre=post-hardcore">Post-hardcore</a></strong>
+            <a class="history" href="/music/genres/post-hardcore/" aria-label="Post-hardcore scene history">History ↗</a>
+            <small>Washington, D.C. · 1980s</small>
+          </div>
+                    <div><strong><a data-genre="post-metal" href="/music/genres/?genre=post-metal">Post-metal</a></strong>
+            <a class="history" href="/music/genres/post-metal/" aria-label="Post-metal scene history">History ↗</a>
+            <small>Oakland · 1990s</small>
+          </div>
+                    <div><strong><a data-genre="post-punk" href="/music/genres/?genre=post-punk">Post-punk</a></strong>
+            <a class="history" href="/music/genres/post-punk/" aria-label="Post-punk scene history">History ↗</a>
+            <small>Britain · Late 1970s</small>
+          </div>
+                    <div><strong><a data-genre="post-rock" href="/music/genres/?genre=post-rock">Post-rock</a></strong>
+            <a class="history" href="/music/genres/post-rock/" aria-label="Post-rock scene history">History ↗</a>
+            <small>Britain, Louisville, Chicago &amp; Montréal · 1990s</small>
+          </div>
+                    <div><strong><a data-genre="powerviolence" href="/music/genres/?genre=powerviolence">Powerviolence</a></strong>
+            <a class="history" href="/music/genres/powerviolence/" aria-label="Powerviolence scene history">History ↗</a>
+            <small>California · Late 1980s–90s</small>
+          </div>
+                    <div><strong><a data-genre="progressive-rock" href="/music/genres/?genre=progressive-rock">Progressive rock</a></strong>
+            <a class="history" href="/music/genres/progressive-rock/" aria-label="Progressive rock scene history">History ↗</a>
+            <small>Britain · Late 1960s–70s</small>
+          </div>
+                    <div><strong><a data-genre="psychedelic-rock" href="/music/genres/?genre=psychedelic-rock">Psychedelic rock</a></strong>
+            <a class="history" href="/music/genres/psychedelic-rock/" aria-label="Psychedelic rock scene history">History ↗</a>
+            <small>U.S. West Coast &amp; London · 1960s</small>
+          </div>
+                    <div><strong><a data-genre="sass" href="/music/genres/?genre=sass">Sass</a></strong>
+            <a class="history" href="/music/genres/sass/" aria-label="Sass scene history">History ↗</a>
+            <small>U.S. hardcore scenes · Late 1990s–2000s</small>
+          </div>
+                    <div><strong><a data-genre="screamo" href="/music/genres/?genre=screamo">Screamo / skramz</a></strong>
+            <a class="history" href="/music/genres/screamo/" aria-label="Screamo scene history">History ↗</a>
+            <small>San Diego · Early 1990s</small>
+          </div>
+                    <div><strong><a data-genre="slacker-rock" href="/music/genres/?genre=slacker-rock">Slacker rock</a></strong>
+            <a class="history" href="/music/genres/slacker-rock/" aria-label="Slacker rock scene history">History ↗</a>
+            <small>California · Early 1990s</small>
+          </div>
+                    <div><strong><a data-genre="slowcore" href="/music/genres/?genre=slowcore">Slowcore</a></strong>
+            <a class="history" href="/music/genres/slowcore/" aria-label="Slowcore scene history">History ↗</a>
+            <small>Boston &amp; Duluth · Late 1980s–90s</small>
+          </div>
+                    <div><strong><a data-genre="sludge-metal" href="/music/genres/?genre=sludge-metal">Sludge metal</a></strong>
+            <a class="history" href="/music/genres/sludge-metal/" aria-label="Sludge metal scene history">History ↗</a>
+            <small>Washington &amp; New Orleans · 1980s–90s</small>
+          </div>
+                    <div><strong><a data-genre="space-rock" href="/music/genres/?genre=space-rock">Space rock</a></strong>
+            <a class="history" href="/music/genres/space-rock/" aria-label="Space rock scene history">History ↗</a>
+            <small>Britain · Late 1960s–70s</small>
+          </div>
+                    <div><strong><a data-genre="stoner-rock" href="/music/genres/?genre=stoner-rock">Stoner rock</a></strong>
+            <a class="history" href="/music/genres/stoner-rock/" aria-label="Stoner rock scene history">History ↗</a>
+            <small>Palm Desert, California · Early 1990s</small>
+          </div>
+                    <div><strong><a data-genre="surf-rock" href="/music/genres/?genre=surf-rock">Surf rock</a></strong>
+            <a class="history" href="/music/genres/surf-rock/" aria-label="Surf rock scene history">History ↗</a>
+            <small>Southern California · Early 1960s</small>
+          </div>
+                    <div><strong><a data-genre="thrash-metal" href="/music/genres/?genre=thrash-metal">Thrash metal</a></strong>
+            <a class="history" href="/music/genres/thrash-metal/" aria-label="Thrash metal scene history">History ↗</a>
+            <small>San Francisco Bay Area · Early 1980s</small>
+          </div>
+                    <div><strong><a data-genre="trip-hop" href="/music/genres/?genre=trip-hop">Trip hop</a></strong>
+            <a class="history" href="/music/genres/trip-hop/" aria-label="Trip hop scene history">History ↗</a>
+            <small>Bristol · 1990s</small>
+          </div>
                   </nav>
         <a href="/music/genres/" class="more">All songs by genre &amp; mood ↗</a>
       </section>
@@ -885,6 +1364,6 @@
     </div>
   </footer>
   <script src="/analytics.js?v=20261226-4" defer></script>
-  <script src="/music.js?v=20261226-5" type="module"></script>
+  <script src="/music.js?v=20261226-6" type="module"></script>
 </body>
 </html>

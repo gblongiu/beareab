@@ -1,43 +1,303 @@
 {
+  "Acoustic rock": {
+    "where": "U.S. television · 1980s–90s",
+    "history": "The sharp attack of a pick against acoustic strings gives a guitarist a second job as a percussionist. That rhythm has helped drive rock songs for decades. From the late 1980s through the ’90s, televised acoustic sets gave American audiences a close look at how musicians reworked electric riffs for a smaller room, often bringing out the folk and blues roots of the songs.",
+    "connection": "In “Desolate,” hear how the brightness falls back near 0:58 and leaves the grain of the strumming exposed. The way each stroke pushes against the voice gives the song its rock momentum even with so much space around it.",
+    "related": [
+      "Folk rock",
+      "Folk punk",
+      "Emo"
+    ],
+    "sources": [
+      {
+        "label": "The Ringer’s oral history of MTV Unplugged",
+        "url": "https://www.theringer.com/2017/09/07/music/mtv-unplugged-nirvana-don-henley-paul-mccartney"
+      }
+    ]
+  },
+  "Alternative rock": {
+    "where": "United States · 1980s–90s",
+    "history": "In the 1980s, a punk group and a guitar pop act from opposite ends of the United States could travel the same club circuit and turn up on the same college radio show. Independent labels helped connect those local audiences. By the early 1990s, as Seattle’s heavy guitar sound reached commercial radio, the name “alternative” covered much of that sprawling underground.",
+    "connection": "Listen for a clear pattern under the rougher sounds. “Cottage” has its stubborn thud, “Curve” and “Mistake” bring back familiar figures, and “Hubris” keeps its pulse through the fade. On “Cope,” the jolt at 0:26 returns near 0:47 like a hook.",
+    "related": [
+      "Indie rock",
+      "Noise rock",
+      "Post-hardcore"
+    ],
+    "sources": [
+      {
+        "label": "Britannica on alternative rock",
+        "url": "https://www.britannica.com/art/alternative-rock"
+      }
+    ]
+  },
+  "Ambient rock": {
+    "where": "Texas · 1990s–2000s",
+    "history": "In Texas in the 1990s, home recording gave musicians a way to slow rock down until a changing guitar tone could carry a whole passage. Early four-track experiments grew into long pieces for treated guitars and orchestral instruments in the 2000s. Listen for the moment when the sound of a string being struck disappears into its resonance.",
+    "connection": "Try letting the beat recede into the background on “Prudent.” The sustained sound around it changes very slowly. The ambient quality is easiest to catch when the low part shifts at 1:51, 2:02 and 2:13.",
+    "related": [
+      "Post-rock",
+      "Psychedelic rock",
+      "Electronic"
+    ],
+    "sources": [
+      {
+        "label": "The Guardian on ambient guitar",
+        "url": "https://www.theguardian.com/music/2023/aug/30/brian-mcbride-the-stars-of-the-lid-musician-who-lit-up-the-ambient-firmament"
+      }
+    ]
+  },
+  "Art punk": {
+    "where": "Britain · Late 1970s",
+    "history": "In late-1970s Britain, the economy of a punk song appealed to musicians coming out of art schools. Some pared the form down to a single idea. A guitar riff repeats over a tight beat just long enough for you to start expecting a chorus. Then the song ends. That interest in how little a song needed carried into post-punk.",
+    "connection": "In “Mistake,” the rough edge of the guitar keeps catching on the drum pattern. When the same interruption happens again, you can hear how carefully the parts fit. “Figment” has a more distant kinship with art punk, mostly in the economy of a piece built around one change of color.",
+    "related": [
+      "Post-punk",
+      "Art rock",
+      "Noise rock"
+    ],
+    "sources": [
+      {
+        "label": "The A.V. Club retrospective",
+        "url": "https://www.avclub.com/60-minutes-of-music-that-sum-up-art-punk-pioneers-wire-1798280687"
+      },
+      {
+        "label": "The Independent on the art school connection",
+        "url": "https://www.the-independent.com/arts-entertainment/music/features/wire-the-artpunk-band-s-journey-and-legacy-6108899.html"
+      },
+      {
+        "label": "Rate Your Music genre guide",
+        "url": "https://rateyourmusic.com/genre/art-punk/"
+      }
+    ]
+  },
+  "Art rock": {
+    "where": "Britain · Early 1970s",
+    "history": "In early 1970s Britain, art rock shared glam’s taste for theater and drew on classical music for longer compositions. A rock group could change the size of its sound in a few bars. On a keyboard called the Mellotron, each key played a strip of recorded tape, so one player could bring in a whole string section.",
+    "connection": "Listen to how the voice gives way to five instrumentals. “Curve” sets up the transition with a long return to a familiar phrase. Then “Figment” changes the color of a low figure, “Obstruct” plays with gaps and “Prudent” shifts the weight of the bass. “Mistake” and “Hubris” bring the roughness back in stages.",
+    "related": [
+      "Art punk",
+      "Post-rock",
+      "Math rock"
+    ],
+    "sources": [
+      {
+        "label": "Britannica artist biography",
+        "url": "https://www.britannica.com/topic/Roxy-Music"
+      },
+      {
+        "label": "Britannica genre history",
+        "url": "https://www.britannica.com/art/art-rock"
+      },
+      {
+        "label": "Rate Your Music genre guide",
+        "url": "https://rateyourmusic.com/genre/art-rock/"
+      }
+    ]
+  },
   "Black metal": {
     "where": "Norway · Early 1990s",
-    "history": "In early-1990s Norway, Darkthrone moved from death metal into the second wave of black metal. On A Blaze in the Northern Sky (1992), they reworked earlier material with simpler riffs and a rawer recording. Mayhem’s guitarist Euronymous ran Helvete, a record shop where the scene gathered.",
-    "connection": "In “Channel” the high, abrasive layer is so continuous it seems to hang in place. That’s where the resemblance is strongest. The short verbal bursts and recurring waves of bass keep pulling the song back toward screamo.",
+    "history": "In the early 1990s, musicians in Norway’s second wave of black metal gathered at Helvete, a record shop in Oslo. Some came from death metal and stripped their old riffs down for rougher recordings. Rapid picking high on the guitar could make a succession of notes sound almost continuous.",
+    "connection": "In “Channel,” listen to the high, abrasive sound that hangs over the passage. The bass comes back in waves underneath it, and the voice cuts through in short bursts of screamo.",
     "related": [
       "Screamo",
       "Grindcore"
     ],
     "sources": [
       {
-        "label": "Pitchfork on Darkthrone",
+        "label": "Pitchfork retrospective",
         "url": "https://pitchfork.com/reviews/albums/darkthrone-a-blaze-in-the-northern-sky/"
       }
     ]
   },
-  "Emo": {
-    "where": "Washington, D.C. · Mid-1980s",
-    "history": "Rites of Spring took the intensity of Washington hardcore into songs about memory, regret and private reckonings. In a scene where toughness had become a rule, that exposure could be confrontational in its own right. Some listeners called it emocore. The name eventually shortened to emo.",
-    "connection": "“Projection” starts with a judgment and turns it back on the person speaking. “Love” starts with a small, ordinary wish and lets the possibility of losing it reshape the song. That movement inward connects two very different arrangements.",
+  "Blackened hardcore": {
+    "where": "Belgium · 2010s",
+    "history": "In the 2010s, one strand of Belgian hardcore drew on black metal’s rushing drums, high rasp and dense guitar sound. A song could move from a clean guitar passage through a blast of fast drumming and land on a heavy, tightly spaced hardcore riff. The voice often supplied the thread that held those changes together.",
+    "connection": "On “Orwell,” the high rasp rides a tight hardcore pattern. Around 0:47, a lower figure comes forward while the attacks keep landing at the same intervals. The black metal resemblance is in that abrasive upper layer, with hardcore still driving the song.",
+    "related": [
+      "Hardcore punk",
+      "Black metal",
+      "Blackened screamo"
+    ],
+    "sources": [
+      {
+        "label": "Pitchfork album review",
+        "url": "https://pitchfork.com/reviews/albums/22373-rheia/"
+      }
+    ]
+  },
+  "Blackened screamo": {
+    "where": "Fredericksburg, Virginia · 2020s",
+    "history": "Virginia’s screamo scene had a long history of fitting sharp turns and exposed voices into short songs. In the 2020s, musicians in Fredericksburg stretched that language across the much larger spaces of black metal. Rushing drums and layers of sustained guitar made the scream sound small, as though it had to travel a great distance to reach you.",
+    "connection": "“Channel” keeps a bright, rasping layer in place while the vocal phrases come out in short, urgent bursts. Follow the bass surges around 0:08, 0:24 and 0:40. Each one makes the high sound seem to hang there even longer.",
     "related": [
       "Screamo",
+      "Black metal",
+      "Blackened hardcore"
+    ],
+    "sources": [
+      {
+        "label": "Pitchfork album review",
+        "url": "https://pitchfork.com/reviews/albums/infant-island-obsidian-wreath/"
+      },
+      {
+        "label": "Pitchfork on the Virginia scene",
+        "url": "https://pitchfork.com/reviews/albums/infant-island-beneath/"
+      }
+    ]
+  },
+  "Crust punk": {
+    "where": "Britain · 1980s",
+    "history": "In 1980s Britain, the politics and do-it-yourself culture of anarcho-punk met the grinding riffs of extreme metal. Crust grew in several directions at once. By the middle of the decade, the West Midlands had produced a fast, snarling strain, while other bands stretched the riffs into a slow, ominous grind.",
+    "connection": "“Orwell” has a little of that combination of speed, weight and political anger. When the low end comes forward, the attack keeps its pace. The lyric turns a question about surveillance back on the person who keeps returning to the screen.",
+    "related": [
+      "Hardcore punk",
+      "Grindcore",
+      "Sludge metal"
+    ],
+    "sources": [
+      {
+        "label": "Louder on heavy punk",
+        "url": "https://www.loudersound.com/features/the-12-heaviest-punk-albums-of-all-time"
+      },
+      {
+        "label": "DIY Conspiracy on early crust and stenchcore",
+        "url": "https://diyconspiracy.net/terms/stenchcore/"
+      }
+    ]
+  },
+  "Death metal": {
+    "where": "San Francisco & Florida · 1980s–90s",
+    "history": "In 1984, musicians in both the Bay Area and Florida were already putting the words “death” and “metal” on demo tapes. By the early 1990s, Tampa had become a destination for bands from across the country. At Morrisound, engineers learned how to keep individual drum strikes and fast guitar lines distinct under heavy distortion.",
+    "connection": "On “Problems,” the impact around 0:08 comes from fitting a heavy low attack under a frantic surface. In “Channel,” listen near 1:46 as the treble recedes and the weight of the low part becomes easier to hear.",
+    "related": [
+      "Grindcore",
+      "Thrash metal",
+      "Black metal"
+    ],
+    "sources": [
+      {
+        "label": "Loudwire’s history of death metal",
+        "url": "https://loudwire.com/heavy-metal-101-history-of-death-metal/"
+      }
+    ]
+  },
+  "Doom metal": {
+    "where": "Stockholm, Sweden · 1980s",
+    "history": "Heavy metal’s slow, ominous side found a home in Stockholm in the 1980s. Musicians tuned their guitars down and stretched the spaces between chords, giving each one time to ring out. By the middle of the decade, the word “doom” was catching on as a name for this music. The Swedish scene gave it a particularly grand, mournful scale.",
+    "connection": "Play the first twelve seconds of “Cottage” before the sound spreads out. The low, centered weight makes each beat feel as though it takes an effort to move. That sense of dread makes doom a useful comparison for the opening.",
+    "related": [
+      "Sludge metal",
+      "Stoner rock",
+      "Black metal"
+    ],
+    "sources": [
+      {
+        "label": "Chicago Reader on Swedish doom",
+        "url": "https://chicagoreader.com/music/swedish-doom-metal-pioneers-candlemass/"
+      }
+    ]
+  },
+  "Downtempo": {
+    "where": "Vienna · 1990s",
+    "history": "In 1990s Vienna, producers blended live instruments, jazz phrasing and the spacious echoes of dub with a steady electronic beat. Remixing helped the sound travel. By the end of the decade, a producer could take a drum and bass track or a synth-pop single and give either one the same unhurried sway.",
+    "connection": "On “Prudent,” try staying with the short, dry drum hits as the bass moves closer in the last minute. The whole piece seems to lean forward. Then the balance shifts again, with hardly a change in the beat.",
+    "related": [
+      "Trip hop",
+      "Post-rock"
+    ],
+    "sources": [
+      {
+        "label": "DJ Mag on the Vienna remix scene",
+        "url": "https://djmag.com/content/gamechanger-kruder-dorfmeister-kd-sessions-k7-1998-0"
+      },
+      {
+        "label": "AllMusic style guide",
+        "url": "https://www.allmusic.com/subgenre/downtempo-ma0000004999"
+      }
+    ]
+  },
+  "Drone": {
+    "where": "Downtown New York · 1960s",
+    "history": "One strand of modern drone music took shape in the artist lofts of downtown Manhattan in the 1960s. Musicians held tones for long stretches and improvised over them. As a saxophone line moved against a steady pitch, the changing distance between the two notes could become the main event.",
+    "connection": "Near the end of “Shadow,” the brighter parts drop away almost at once. What remains is a low, centered sound that holds its ground. Listen to how much pressure is still there once the commotion has gone.",
+    "related": [
+      "Space rock",
+      "Post-metal",
+      "Post-rock"
+    ],
+    "sources": [
+      {
+        "label": "IRCAM composer biography",
+        "url": "https://brahms.ircam.fr/en/la-monte-young"
+      }
+    ]
+  },
+  "Electronic": {
+    "where": "Düsseldorf, West Germany · 1970s",
+    "history": "In 1970s Düsseldorf, the experiments of West Germany’s rock underground met a growing fascination with the steady pulse of electronic instruments. Over a repeating beat, a synthesizer could change the shape of a sound from a short click to a long, singing tone. That combination of precise rhythm and shifting texture traveled into European synth-pop, New York hip hop and Detroit techno.",
+    "connection": "On “Temptation,” follow the electronic textures through the sudden thinning of the sound around 0:30. The opening left by the low figure makes the return of guitar and drums around 1:01 feel enormous.",
+    "related": [
+      "Industrial rock",
+      "Instrumental hip hop",
+      "Trip hop"
+    ],
+    "sources": [
+      {
+        "label": "Britannica on the Düsseldorf scene",
+        "url": "https://www.britannica.com/topic/Kraftwerk"
+      }
+    ]
+  },
+  "Emo": {
+    "where": "Washington, D.C. & the Midwest · 1980s–90s",
+    "history": "In mid-1980s Washington, D.C., hardcore singers turned the force of a shout toward their own doubts and regrets. A decade later, in the Midwest, that vulnerability found a place in the guitars. Two clean lines would wind around each other, leaving a small opening for a voice that could sound almost conversational. When the distortion came in, you could still pick out the tune underneath.",
+    "connection": "The judgment that opens “Projection” turns back on the speaker. “Love” starts with an ordinary wish and lets the fear of losing it reshape the song. Both voices risk saying something uncomfortable about themselves.",
+    "related": [
+      "Emocore",
       "Midwest emo",
+      "Screamo",
       "Post-hardcore"
     ],
     "sources": [
       {
-        "label": "Dischord on Rites of Spring",
+        "label": "Dischord scene archive",
         "url": "https://dischord.com/band/rites-of-spring"
       },
       {
-        "label": "Britannica on emo",
+        "label": "Britannica genre history",
         "url": "https://www.britannica.com/art/emo"
+      }
+    ]
+  },
+  "Emocore": {
+    "where": "Washington, D.C. · 1985",
+    "history": "In 1985, young people in Washington, D.C., organized Revolution Summer in response to violence, racism and machismo in the hardcore scene. You can hear the change in the way the voice sits against the guitars. A singer strains to finish a personal confession while a chord rings out behind them. Some listeners used the name “emocore” as a put-down. Many of the musicians disliked it.",
+    "connection": "Follow the point where a private thought turns into a shout. “Dialect” holds the pulse steady as the voice breaks through. In “Projection,” the accusation comes back to the singer. “Love” lets a wish for closeness spill over, then leaves a long stretch of music to sit with it.",
+    "related": [
+      "Emo",
+      "Hardcore punk",
+      "Post-hardcore"
+    ],
+    "sources": [
+      {
+        "label": "Dischord on Revolution Summer",
+        "url": "https://dischord.com/band/embrace"
+      },
+      {
+        "label": "Britannica on the name",
+        "url": "https://www.britannica.com/art/emo"
+      },
+      {
+        "label": "Rate Your Music genre guide",
+        "url": "https://rateyourmusic.com/genre/emocore/"
       }
     ]
   },
   "Emoviolence": {
     "where": "The Carolinas & Florida · 1990s",
-    "history": "South Carolina’s In/Humanity used the term as a joke. It stuck around a circle of bands that included Palatka in Gainesville, Florida. The combination of screamo and powerviolence made abrupt contrast a central pleasure. A few seconds of melody could feel vast inside a rush of blast beats.",
-    "connection": "On “Problems,” the opening has barely had time to establish itself when the bass changes the scale of the whole thing. “Channel” takes a different route, threading short commands through a nearly continuous roar.",
+    "history": "The name started as a joke in South Carolina’s 1990s punk scene. It caught on among musicians and listeners as far south as Gainesville, Florida. Screamo’s raw vocals met the speed of powerviolence, with blast beats breaking off just long enough for a few notes of melody to get through.",
+    "connection": "“Problems” gives you eight seconds to get used to the thin opening sound before the bass rushes in. In “Channel,” short, sharply separated commands cut across a nearly continuous roar.",
     "related": [
       "Screamo",
       "Grindcore",
@@ -51,28 +311,109 @@
       {
         "label": "Origins of the term",
         "url": "https://en.wikipedia.org/wiki/Screamo#Emoviolence"
+      },
+      {
+        "label": "Rate Your Music genre guide",
+        "url": "https://rateyourmusic.com/genre/emoviolence/"
+      }
+    ]
+  },
+  "Experimental metal": {
+    "where": "Eureka, California · 1980s–90s",
+    "history": "One branch of experimental metal grew out of the 1980s thrash underground in Northern California. By the early 1990s, musicians from Eureka were splicing funk rhythms and jazz passages into metal songs. A sudden change of style became a way to organize the music. A riff could stop midstride and return in completely different company.",
+    "connection": "The experiment in “Channel” is how patiently it repeats a pattern inside a song that feels so frantic. Against the metal texture, the words travel from computer commands to an invocation. The contrast is strongest when the upper layer starts to thin out near 1:46.",
+    "related": [
+      "Experimental rock",
+      "Black metal",
+      "Mathcore"
+    ],
+    "sources": [
+      {
+        "label": "Houston Press retrospective",
+        "url": "https://www.houstonpress.com/music/faith-no-more-is-backcould-mr-bungle-be-next-7623675/"
+      },
+      {
+        "label": "Blabbermouth on the Eureka demos",
+        "url": "https://blabbermouth.net/news/mr-bungle-to-reunite-for-first-shows-in-nearly-20-years"
+      }
+    ]
+  },
+  "Experimental rock": {
+    "where": "New York City · 1960s",
+    "history": "In 1960s New York, rock musicians and avant-garde artists put on shows with film projections, dancing and amplified guitars. One experiment was to hold a single pitch beneath a song. Listen for that steady drone while the guitar feedback above it swells and breaks up. The tension can build for minutes on one chord.",
+    "connection": "Try following one change in each song. “Spectacle” empties the right channel around 0:16. “Projection” ends on a sound that barely moves. “Temptation” and “Mistake” pull their accents apart. In “Curve,” “Obstruct” and “Cope,” notice how much the sound around a repeating figure can change.",
+    "related": [
+      "Noise rock",
+      "Progressive rock",
+      "Post-rock",
+      "Krautrock"
+    ],
+    "sources": [
+      {
+        "label": "Britannica artist biography",
+        "url": "https://www.britannica.com/topic/the-Velvet-Underground"
+      },
+      {
+        "label": "Rate Your Music genre guide",
+        "url": "https://rateyourmusic.com/genre/experimental-rock/"
       }
     ]
   },
   "Folk punk": {
     "where": "London · 1980s",
-    "history": "One branch of folk punk grew in London’s Irish community. The Pogues brought punk energy to Irish folk tunes and their own songwriting, drawing on the Dubliners. Their first pub show was in October 1982. Red Roses for Me followed in 1984.",
-    "connection": "“Desolate” comes closest to this tradition through its exposed strumming and the directness of a complaint about work. The sound is spare enough that when the opening comes back, each scrape of the strings feels familiar.",
+    "history": "One branch of folk punk took shape in London’s Irish community in the early 1980s. At pubs like the Pindar of Wakefield on Gray’s Inn Road, audiences heard traditional Irish songs played with punk’s rowdy attack. New songs about life in the city joined the older tunes in the same sets.",
+    "connection": "“Desolate” puts a complaint about work over exposed strumming. Listen for the opening figure to come back near the end. By then even the scrape of the strings is familiar.",
     "related": [
       "Emo",
       "Hardcore punk"
     ],
     "sources": [
       {
-        "label": "The Guardian on Shane MacGowan and the Pogues",
+        "label": "The Guardian on London’s Irish music scene",
         "url": "https://www.theguardian.com/music/2023/nov/30/shane-macgowan-obituary"
+      }
+    ]
+  },
+  "Folk rock": {
+    "where": "Los Angeles & Newport · 1960s",
+    "history": "In the mid-1960s, songs from the American folk revival began turning up in the electric guitar pop of Los Angeles. A steady backbeat could carry a story through verse after verse, with ringing guitar lines answering the singer between breaths. At Newport in 1965, the argument over amplification went right to the heart of the revival. Who got to decide how a folk song should sound?",
+    "connection": "The folk rock resemblance in “Desolate” comes through in the plainspoken complaint about work and the return of the opening strum. Compare 0:06 with 1:47. A familiar accompaniment gives the words room to change the mood.",
+    "related": [
+      "Acoustic rock",
+      "Folk punk",
+      "Indie rock"
+    ],
+    "sources": [
+      {
+        "label": "Britannica on folk rock",
+        "url": "https://www.britannica.com/art/folk-rock"
+      }
+    ]
+  },
+  "Garage rock": {
+    "where": "United States · Mid-1960s",
+    "history": "British Invasion records sent young American musicians looking for a few chords they could play loud. By the mid-1960s, hundreds of local groups were making a rougher kind of rock and roll. Tacoma, Washington, gave the scene some of its wildest singing. That willingness to start a band with the skills at hand anticipated punk.",
+    "connection": "The garage rock resemblance in “Hubris” is in the first blunt push of the instruments. With no singer to follow, you can hear how much of the tune’s character comes from the way each note lands. That stubborn pulse lasts well into the fade.",
+    "related": [
+      "Indie rock",
+      "Art punk",
+      "Surf rock"
+    ],
+    "sources": [
+      {
+        "label": "AllMusic style guide",
+        "url": "https://www.allmusic.com/style/garage-rock-ma0000004458"
+      },
+      {
+        "label": "Time Out on the garage scene",
+        "url": "https://www.timeout.com/music/best-garage-bands-of-all-time"
       }
     ]
   },
   "Grindcore": {
     "where": "Birmingham · 1980s",
-    "history": "Birmingham’s Napalm Death grew out of political punk. On Scum (1987), two almost entirely different lineups combined hardcore riffs, death metal and rapid blast beats. BBC DJ John Peel’s airplay brought new listeners to their shows.",
-    "connection": "The first minute of “Problems” packs the attacks so tightly that it’s hard to pick out a single one. When that mass turns into a much darker sound around 1:18, the noise rock side of the song comes into focus.",
+    "history": "Grindcore grew out of Birmingham’s political punk scene in the 1980s. By 1987, musicians were pushing hardcore riffs to extreme speeds and bringing in death metal growls and blast beats. Repeated airplay on BBC Radio 1 drew new listeners to shows.",
+    "connection": "In the first minute of “Problems,” the attacks come so close together that it gets hard to pick out a single hit. Around 1:18 the sound darkens and the noise rock side comes forward.",
     "related": [
       "Emoviolence",
       "Hardcore punk",
@@ -80,15 +421,31 @@
     ],
     "sources": [
       {
-        "label": "Decibel on Napalm Death’s Scum",
+        "label": "Decibel oral history",
         "url": "https://www.decibelmagazine.com/2008/05/01/napalm-death-scum/"
+      }
+    ]
+  },
+  "Grunge": {
+    "where": "Seattle · Late 1980s–early 1990s",
+    "history": "In late-1980s Seattle, local bands brought the heavy guitar sounds of 1970s metal into the post-punk underground. An independent label helped listeners hear a scene taking shape across those records. By the early ’90s, Seattle’s mix of distorted guitars and anguished singing was reaching millions of listeners through major labels.",
+    "connection": "“Cottage” carries its weight in a slow, steady thud under the dialogue between the sisters. “Cope” gets there much faster. A few seconds of abrasive treble give way to a heavy low end, and the two sounds keep grinding against each other.",
+    "related": [
+      "Sludge metal",
+      "Noise rock",
+      "Indie rock"
+    ],
+    "sources": [
+      {
+        "label": "Britannica on grunge",
+        "url": "https://www.britannica.com/art/grunge-music"
       }
     ]
   },
   "Hardcore punk": {
     "where": "Southern California & D.C. · Late 1970s–80s",
-    "history": "By the end of the 1970s, bands in several American cities were compressing punk into faster, more confrontational songs. Black Flag grew out of the Los Angeles suburbs. In Washington, D.C., Minor Threat lasted from 1980 to 1983. The bands left behind a way of getting records made and shows booked by the people playing them.",
-    "connection": "Try the two ends of Solace. “Limit” opens the record by knocking the beat sideways. Near the end, “Orwell” finds a pulse and bears down on it. Both get their point across in under a minute and a half.",
+    "history": "In the suburbs of Los Angeles in the late 1970s, punk musicians stripped songs down until a whole verse could fly by in a few breaths. The guitar often followed the rhythm of a shout, hitting each syllable with a short, hard chord. By the early 1980s, homemade records, all-ages shows and a network of touring bands linked Southern California to scenes as far away as Washington, D.C.",
+    "connection": "“Limit” keeps knocking the beat sideways. “Orwell” finds a pulse and bears down on it. Both get their point across in under a minute and a half.",
     "related": [
       "Post-hardcore",
       "Grindcore",
@@ -96,19 +453,35 @@
     ],
     "sources": [
       {
-        "label": "Britannica on hardcore punk",
+        "label": "Britannica genre history",
         "url": "https://www.britannica.com/art/hardcore-punk"
       },
       {
-        "label": "Dischord on Minor Threat",
+        "label": "Dischord scene archive",
         "url": "https://dischord.com/band/minor-threat"
+      }
+    ]
+  },
+  "Indie pop": {
+    "where": "Britain · 1980s",
+    "history": "In 1980s Britain, independent labels, music papers and cassette compilations helped listeners find small guitar groups from all over the country. Some played with punk’s rough edges and others with a light, jangling touch. A taste for melody ran through the scene. Often the guitar had a tune of its own that you could sing as easily as the chorus.",
+    "connection": "There’s a small pop hook hiding in the guitar part of “Obstruct.” Try following its shape past 0:14, when the backing grows heavier. The tune remains easy to pick out through all the little gaps in the playing.",
+    "related": [
+      "Indie rock",
+      "Midwest emo",
+      "Alternative rock"
+    ],
+    "sources": [
+      {
+        "label": "Pitchfork on the 1986 cassette",
+        "url": "https://pitchfork.com/news/54343-iconic-c86-indie-pop-compilation-gets-three-disc-72-track-deluxe-reissue/"
       }
     ]
   },
   "Indie rock": {
     "where": "California · Early 1990s",
-    "history": "In the early 1990s, a home studio could give an indie band a sound that stuck with listeners. Pavement made Slanted and Enchanted (1992) in drummer Gary Young’s home studio. On “Trigger Cut,” the rough edges of the recording make the sweetness of the melody come as a surprise.",
-    "connection": "“Obstruct” fits a bright guitar idea into barely a minute. “Figment” softens the edges and leaves the same kind of space for a tune to emerge. There’s a home-recording connection here, too. Gabriel held on to some of the material on Solace for fifteen years while he thought he needed a band.",
+    "history": "In early 1990s California, the sound of a home demo found an audience on independent labels. Small budgets and a handful of recording tracks meant musicians had to choose what to bring forward in the mix. Sometimes the sweetest tune sat just under a ragged guitar part, clear enough to hum after the first listen.",
+    "connection": "“Obstruct” fits a bright guitar idea into barely a minute. “Figment” leaves room for a tune to emerge through a softer sound. Some material on the record sat for fifteen years while the songwriter thought it would take a band to play it.",
     "related": [
       "Midwest emo",
       "Post-rock",
@@ -116,15 +489,35 @@
     ],
     "sources": [
       {
-        "label": "The Quietus on Pavement’s debut",
+        "label": "The Quietus retrospective",
         "url": "https://thequietus.com/opinion-and-essays/anniversary/pavement-slanted-and-enchanted/"
+      }
+    ]
+  },
+  "Industrial metal": {
+    "where": "United States · Late 1980s–90s",
+    "history": "By the late 1980s, American industrial musicians were making distorted metal riffs work like loops. They layered the same short phrase with samples, electronics and processed voices until the guitar became part of the percussion. A more melodic strain of that sound reached mainstream rock audiences in the early ’90s.",
+    "connection": "“Limit” makes the steady pulse sound mechanical until the hits begin to slip. “Cope” keeps resetting the same heavy phrase. On “Temptation,” listen for the moment the guitar and drums lock into a stutter against the electronics.",
+    "related": [
+      "Industrial rock",
+      "Metalcore",
+      "Noise rock"
+    ],
+    "sources": [
+      {
+        "label": "AllMusic on industrial metal",
+        "url": "https://www.allmusic.com/style/industrial-metal-ma0000012276"
+      },
+      {
+        "label": "Credits for “Temptation”",
+        "url": "https://beareab.bandcamp.com/album/solace"
       }
     ]
   },
   "Industrial rock": {
     "where": "Chicago & the U.S. · 1980s",
-    "history": "In late-1980s industrial rock, programmed rhythms met the force of a live band. Ministry used synthesizers to mimic blast beats on “Stigmata” (1988). Nine Inch Nails paired hard guitar sounds with a pop hook on “Head Like a Hole” (1989).",
-    "connection": "Gabriel and eyesplice both programmed beats for their split. On “Temptation,” the tension between human impact and machine-like repetition comes from a different lineup. Paul Isham handles electronics and vocals, Matt Nichols plays drums and Gabriel plays guitar.",
+    "history": "In late 1980s Chicago, the industrial dance scene around Wax Trax! Records shared ground with the punk underground. A drum machine could hold a rigid beat under a scraping guitar. By 1988, musicians were programming synthesizers to imitate the rapid blast beats of extreme metal.",
+    "connection": "Both sides of the split release use programmed beats. “Temptation” puts electronics alongside live drums and guitar. Around 1:17 the accents pull across a remarkably regular pulse. The same sequence returns half a minute later.",
     "related": [
       "Noise rock",
       "Hardcore punk",
@@ -141,10 +534,62 @@
       }
     ]
   },
+  "Instrumental hip hop": {
+    "where": "San Francisco Bay Area · 1990s",
+    "history": "In the 1990s, a musical exchange between California’s Bay Area and British independent labels helped instrumental hip hop find a wider audience. The music drew on the DJ’s ear for a few remarkable seconds buried in an old record. Producers could loop a drum break, bring a second melody in halfway through it and make the same beat feel different on its next pass.",
+    "connection": "Follow the drum pattern in “Prudent” as the bass moves to the front around 2:02. Listen again at 2:13. The bass has changed the balance of the whole piece, and the drums have barely budged. That steady beat gives you a way to measure the distance each sound has traveled.",
+    "related": [
+      "Trip hop",
+      "Electronic",
+      "Ambient rock"
+    ],
+    "sources": [
+      {
+        "label": "Paste retrospective",
+        "url": "https://www.pastemagazine.com/music/dj-shadow/dj-shadow-endtroducing-deluxe-edition"
+      }
+    ]
+  },
+  "Krautrock": {
+    "where": "West Germany · Late 1960s and 1970s",
+    "history": "In West Germany, a generation of musicians began building rock music out of tape loops, group improvisation and early synthesizers. The label krautrock gathered wildly different experiments under one name. One approach was the motorik beat, a four-square rhythm with so few interruptions that a change in the sound above it could feel like a change in speed.",
+    "connection": "Try following the pulse in “Hubris” from just before 1:46 until the end. The stereo image widens and the instruments fall away, but that pulse keeps going. It’s a brief kinship with the motorik side of the scene.",
+    "related": [
+      "Space rock",
+      "Experimental rock",
+      "Post-rock"
+    ],
+    "sources": [
+      {
+        "label": "Rate Your Music genre guide",
+        "url": "https://rateyourmusic.com/genre/krautrock/"
+      }
+    ]
+  },
+  "Lo-fi indie": {
+    "where": "Dayton, Ohio · 1990s",
+    "history": "In the early 1990s, home recordings began to reach a wider indie audience. In Dayton, Ohio, musicians used four-track machines to capture short guitar songs with the sounds of the room still audible. Those traces of where and how people recorded became part of what listeners loved about the music.",
+    "connection": "When the opening strum returns in “Desolate,” the scrape of the strings is almost as recognizable as the tune. “Figment” offers a softer version of that intimacy. The comparison is about texture, right down to the slightly blurred edges of the upper notes.",
+    "related": [
+      "Slacker rock",
+      "Indie rock",
+      "Folk punk"
+    ],
+    "sources": [
+      {
+        "label": "Punknews review",
+        "url": "https://www.punknews.org/review/9478/guided-by-voices-bee-thousand"
+      },
+      {
+        "label": "Pitchfork retrospective",
+        "url": "https://pitchfork.com/reviews/albums/3600-bee-thousand-the-directors-cut/"
+      }
+    ]
+  },
   "Math rock": {
     "where": "Pittsburgh · 1990s",
-    "history": "In Pittsburgh, Don Caballero built instrumental pieces around patterns that could make the first beat hard to place. Guitarist Ian Williams later used loops to stack phrases against each other. One joy of this music is the moment a tangle of sounds resolves into a pattern you can follow.",
-    "connection": "“Mistake” lets the guitar and drums pull apart and meet again. “Curve” makes you wait much longer for the return of a familiar figure. Follow the repeats in either song before trying to count the beats.",
+    "history": "In the late 1980s, the dissonance of noise rock met the rhythmic experiments of post-hardcore. In 1990s Pittsburgh, small groups made shifting accents the center of whole instrumental pieces. A drummer could move the apparent downbeat each time a guitar phrase returned. Later, bright interlocking guitar lines brought the same rhythmic games into Midwest emo.",
+    "connection": "Listen for the short guitar and drum pattern in “Mistake” to come back about every four seconds. “Curve” makes you wait much longer. Compare the figure at 3:02 with its return at 4:41.",
     "related": [
       "Midwest emo",
       "Mathcore",
@@ -152,16 +597,21 @@
     ],
     "sources": [
       {
-        "label": "Jeff Gomez on Don Caballero",
+        "label": "Stereogum on the Pittsburgh scene",
         "url": "https://stereogum.com/2257843/math-rock-jeff-gomez-excerpt/columns/sounding-board"
+      },
+      {
+        "label": "Rate Your Music genre guide",
+        "url": "https://rateyourmusic.com/genre/math-rock/"
       }
     ]
   },
   "Mathcore": {
     "where": "Tacoma & the U.S. hardcore circuit · 1990s",
-    "history": "Hardcore bands were borrowing the technical demands of metal, math rock and jazz fusion. In Tacoma, Botch formed in 1993 and made the angular We Are the Romans in 1999. A riff could cut across the beat, repeat just long enough to make sense, then pull away from it.",
-    "connection": "“Spectacle” changes the apparent size of the room as quickly as it changes the emphasis of a riff. “Limit” gets a related feeling of disorientation by keeping the level steady and disturbing the spacing of the hits.",
+    "history": "In the 1990s, musicians on the American hardcore circuit brought the lurching rhythms of math rock and the dissonance of noise rock into metalcore. In places like Tacoma, Washington, players rehearsed the abrupt stops until a whole band could seem to lose its footing in perfect unison. Listen for the breakdown. After a run of uneven phrases, a simple, heavy beat feels almost startlingly easy to follow.",
+    "connection": "Try keeping a steady beat through “Temptation” at 1:17. The accents pull across it in groups of three, then lock back in. At 1:29 and again at 2:01, the drums and guitar seem to stumble together. “Limit” gets a similar jolt at 0:28 by changing the distance between hits without getting any louder.",
     "related": [
+      "Metalcore",
       "Math rock",
       "Hardcore punk",
       "Noise rock"
@@ -170,13 +620,57 @@
       {
         "label": "Bandcamp Daily’s mathcore guide",
         "url": "https://daily.bandcamp.com/lists/mathcore-guide"
+      },
+      {
+        "label": "Rate Your Music genre guide",
+        "url": "https://rateyourmusic.com/genre/mathcore/"
+      }
+    ]
+  },
+  "Melodic hardcore": {
+    "where": "Los Angeles & New Jersey · 1980s–90s",
+    "history": "In 1980s Los Angeles, punk musicians gave tightly arranged vocal harmonies a place in fast hardcore songs. A decade later, the basement shows of New Brunswick, New Jersey, brought another strain of melodic hardcore into close contact with emo and pop punk. Personal lyrics and singable hooks gave those songs a life beyond the local scene.",
+    "connection": "Try holding on to the guitar melody in “Projection” when the heavier pulse arrives. “Curve” makes you wait for a familiar figure to come back. On “Desolate,” a little strummed tune survives the harshest passage of the song.",
+    "related": [
+      "Hardcore punk",
+      "Emocore",
+      "Post-hardcore"
+    ],
+    "sources": [
+      {
+        "label": "Epitaph artist archive",
+        "url": "https://www.epitaph.com/collections/bad-religion"
+      },
+      {
+        "label": "VICE on New Jersey hardcore",
+        "url": "https://www.vice.com/en/article/with-jerseys-best-dancers-lifetime-accidentally-injected-pop-punk-and-hardcore-into-emo/"
+      }
+    ]
+  },
+  "Metalcore": {
+    "where": "Cleveland · Early 1990s",
+    "history": "Hardcore and metal had already been borrowing from each other when an early strain of metalcore emerged in Cleveland. By 1991, local musicians were setting furious hardcore vocals against chugging riffs and high guitar solos. The contrast between a whole band hitting together and one instrument breaking loose gave the music much of its drama.",
+    "connection": "Listen to the impact of the low end when it comes back across both speakers in “Spectacle.” For a moment, the whole riff seems to land at once. “Limit” sets up a similar expectation, then starts shifting the attacks away from the beat.",
+    "related": [
+      "Hardcore punk",
+      "Mathcore",
+      "Industrial metal"
+    ],
+    "sources": [
+      {
+        "label": "Kerrang! on early US metalcore",
+        "url": "https://www.kerrang.com/the-21-best-us-metalcore-albums-of-all-time"
+      },
+      {
+        "label": "Spectacle on Bandcamp",
+        "url": "https://beareab.bandcamp.com/album/spectacle"
       }
     ]
   },
   "Midwest emo": {
     "where": "Champaign-Urbana & Milwaukee · 1990s",
-    "history": "In the 1990s, scenes in Illinois, Wisconsin and Missouri helped bring emo into contact with indie rock and the rhythmic curiosity of math rock. Braid and American Football came out of Champaign-Urbana. The space between the guitar parts on American Football’s 1999 debut became a sound that traveled well beyond the region.",
-    "connection": "Gabriel grew up in the Midwest. The connection on “Obstruct” is in the playing. The spaces around the plucked notes give a minute-long instrumental the conversational quality of two people finishing each other’s sentences.",
+    "history": "In the 1990s, scenes in Milwaukee, Kansas City and Champaign-Urbana brought emo into contact with indie rock and math rock. Guitarists left space for a second line to answer the first. By the end of the decade, listeners far beyond the Midwest were picking up on that delicate, interlocking sound.",
+    "connection": "“Obstruct” has a connection to the Midwest through the songwriter’s own upbringing. You can also hear it in the spaces around the plucked notes, where the guitar parts seem to finish each other’s sentences.",
     "related": [
       "Emo",
       "Math rock",
@@ -195,8 +689,8 @@
   },
   "Noise rock": {
     "where": "New York & Chicago · 1980s",
-    "history": "In the 1980s, New York’s Sonic Youth took the feedback of the no wave scene into increasingly structured songs. In 1986, their EVOL and Big Black’s Atomizer offered two takes on noise rock alongside the US hardcore circuit.",
-    "connection": "Gabriel recommends KEN mode’s Nerve EP on Bandcamp. Try “Cottage” and “Problems” back to back. The first builds a threat on a steady thud. The second opens with eight seconds of almost pure treble. Both use the texture of a sound to tell part of the story.",
+    "history": "In 1980s New York, musicians from the no wave scene worked guitar feedback into the shape of a song. A high squeal could come back as reliably as a chorus. In Chicago, where punk crossed paths with industrial music, a drum machine kept time so precisely you could hear the guitar scrape differently on each pass.",
+    "connection": "Try “Cottage” and “Problems” back to back. A steady thud makes “Cottage” feel threatening. “Problems” opens with eight seconds of almost pure treble. In each song, the texture tells you something before the words do.",
     "related": [
       "Industrial rock",
       "Sludge metal",
@@ -204,23 +698,47 @@
     ],
     "sources": [
       {
-        "label": "The Quietus on noise rock in 1986",
+        "label": "The Quietus on 1986",
         "url": "https://thequietus.com/opinion-and-essays/anniversary/noise-rock-1986-big-black-sonic-youth-butthole-surfers/"
       },
       {
-        "label": "Britannica on Sonic Youth",
+        "label": "Britannica artist biography",
         "url": "https://www.britannica.com/topic/Sonic-Youth"
       },
       {
-        "label": "Gabriel’s Bandcamp picks",
-        "url": "https://beareab.bandcamp.com/track/love"
+        "label": "Rate Your Music genre guide",
+        "url": "https://rateyourmusic.com/genre/noise-rock/"
+      }
+    ]
+  },
+  "Noisecore": {
+    "where": "Australia & England · Mid-to-late 1980s",
+    "history": "In the mid-1980s, Australian musicians pushed hardcore toward a point where a whole piece could last only seconds. Some records packed dozens of these eruptions together. In England, a neighboring scene around grindcore took up a similar challenge. Musicians sometimes invented the songs as they recorded them, letting the collision of drums and voices stand in for a riff.",
+    "connection": "Start “Problems” from zero. For eight seconds almost the entire sound is a high, rattling attack. That opening is where noisecore comes closest. Once the bass enters, a much more definite rhythmic pattern takes shape.",
+    "related": [
+      "Grindcore",
+      "Emoviolence",
+      "Hardcore punk"
+    ],
+    "sources": [
+      {
+        "label": "Piero Scaruffi on the Australian scene",
+        "url": "https://www.scaruffi.com/vol6/7mon.html"
+      },
+      {
+        "label": "Metal Injection retrospective",
+        "url": "https://metalinjection.net/reviews/retrospective/sore-throat"
+      },
+      {
+        "label": "Rate Your Music genre guide",
+        "url": "https://rateyourmusic.com/genre/noisecore/"
       }
     ]
   },
   "Post-hardcore": {
     "where": "Washington, D.C. · 1980s",
-    "history": "When musicians from Minor Threat and Rites of Spring came together in Fugazi, they gave the bass, drums and gaps between guitar parts as much say as the shouting. Fugazi played their first show in 1987. Their commitment to all-ages shows carried the politics of the D.C. scene into the rooms where the music happened.",
-    "connection": "Gabriel has described post-hardcore as a continuing presence in screamo. “Projection” gives the low end room to argue with the guitar. “Shadow” follows that argument until the song is practically all low end. On Bandcamp, Gabriel singles out Unwound for changing from record to record.",
+    "history": "By the mid-1980s, musicians in several US hardcore scenes were stretching the time between a buildup and its release. In Washington, D.C., bass and drums began to carry whole sections while guitars left pointed gaps. Elsewhere, the abrasion of noise rock and the open structures of experimental rock offered other ways of keeping the intensity of hardcore punk as the songs grew longer.",
+    "connection": "“Projection” gives the low end room to argue with the guitar. “Shadow” takes that exchange into screamo, then lets the bass almost take over around 3:28. You can follow the post-hardcore rhythm through the change in vocal intensity.",
     "related": [
       "Emo",
       "Screamo",
@@ -228,31 +746,68 @@
     ],
     "sources": [
       {
-        "label": "Dischord on Fugazi",
+        "label": "Dischord scene archive",
         "url": "https://dischord.com/band/fugazi"
       },
       {
-        "label": "Bandwagon’s post-hardcore history",
+        "label": "Bandwagon genre history",
         "url": "https://www.bandwagon.asia/articles/rising-above-the-noise-the-history-and-evolution-of-post-hardcore"
       },
       {
-        "label": "Gabriel on screamo",
-        "url": "https://www.tiktok.com/@beareaband/video/7543262003456904503"
+        "label": "Rate Your Music genre guide",
+        "url": "https://rateyourmusic.com/genre/post-hardcore/"
+      }
+    ]
+  },
+  "Post-metal": {
+    "where": "Oakland · 1990s",
+    "history": "In the early 1990s, musicians from Oakland’s punk scene found that slowing a heavy riff down and repeating it at concert volume could put the players themselves in a trance. The name post-metal caught on as more records took that slower, bass-heavy approach and the distance between heavy metal and post-rock narrowed.",
+    "connection": "“Shadow” lets a huge low sound outlast the rest of the arrangement. “Love” makes a shorter trip from a violent peak to a fragile pulse. In both songs, the time it takes for the weight to lift matters as much as the peak itself.",
+    "related": [
+      "Sludge metal",
+      "Post-rock",
+      "Drone"
+    ],
+    "sources": [
+      {
+        "label": "The Guardian interview",
+        "url": "https://www.theguardian.com/music/2010/dec/02/neurosis-live-at-roadburn"
       },
       {
-        "label": "Gabriel’s Bandcamp picks",
+        "label": "FACT genre guide",
+        "url": "https://www.factmag.com/2015/06/24/40-best-post-metal/"
+      },
+      {
+        "label": "“Love” on Bandcamp",
         "url": "https://beareab.bandcamp.com/track/love"
       }
     ]
   },
-  "Post-rock": {
-    "where": "Britain & Chicago · 1990s",
-    "history": "Two records show how broad 1990s post-rock could be. Britain’s Bark Psychosis drew on dub and jazz on Hex (1994). In Chicago, Tortoise used repeated rounds of studio editing to shape the 21-minute “Djed” on Millions Now Living Will Never Die (1996).",
-    "connection": "The turn into the five instrumentals on Solace begins inside “Curve.” A returning figure can hold a long piece together. In “Figment,” a shift in the brightness of a single layer can do the same work in less than ninety seconds.",
+  "Post-punk": {
+    "where": "Britain · Late 1970s",
+    "history": "After 1977, British musicians carried punk’s do-it-yourself spirit into experiments with disco rhythms, dub and electronics. Some built dark, spacious arrangements around synthesizers. Others kept their guitars out front and twisted familiar pop structures into unexpected shapes. Both approaches helped shape the alternative rock of the 1980s.",
+    "connection": "The shifting surface over a steady pulse is the link here. In “Dialect,” that pulse holds through a sudden jump in volume. In “Hubris,” it’s still running when the rest of the sound starts to fall away.",
     "related": [
-      "Math rock",
-      "Indie rock",
-      "Trip hop"
+      "Art punk",
+      "Art rock",
+      "Noise rock"
+    ],
+    "sources": [
+      {
+        "label": "AllMusic on post-punk",
+        "url": "https://www.allmusic.com/style/post-punk-ma0000004450"
+      }
+    ]
+  },
+  "Post-rock": {
+    "where": "Britain, Louisville, Chicago & Montréal · 1990s",
+    "history": "In 1990s Britain, musicians borrowed a trick from dub. A guitarist could strike a chord just once and let its echoes carry the rhythm. In Louisville, Kentucky, the tension grew out of post-hardcore. A bass line might tick away under a few spoken words until the whole band came crashing back in. Chicago musicians took those repeating figures into the studio, cutting loops out of live playing. By the late ’90s, Montréal’s scene was stretching the moment of return into a long crescendo, one instrument at a time.",
+    "connection": "How much can a song change while the notes stay the same? In “Curve,” listen at 1:52. The bright layer vanishes for four seconds. When it comes back, the whole room seems to open up. “Figment” stretches that moment across almost the entire song. Follow the low figure as the upper notes come into focus at 0:18 and drift away again at 1:14.",
+    "related": [
+      "Post-hardcore",
+      "Krautrock",
+      "Slowcore",
+      "Math rock"
     ],
     "sources": [
       {
@@ -260,15 +815,87 @@
         "url": "https://www.pastemagazine.com/music/post-rock/the-50-best-post-rock-albums"
       },
       {
-        "label": "Thrill Jockey on the making of “Djed”",
-        "url": "https://www.thrilljockey.com/products/millions-now-living-will-never-die"
+        "label": "Rate Your Music genre guide",
+        "url": "https://rateyourmusic.com/genre/post-rock/"
+      }
+    ]
+  },
+  "Powerviolence": {
+    "where": "California · Late 1980s–90s",
+    "history": "In late-1980s California, hardcore bands began switching from a headlong rush to an almost immovable crawl, sometimes inside a thirty-second song. The name powerviolence dates to 1989. In the Bay Area in the ’90s, small independent releases carried the sound into experiments with electronics, noise and bass-heavy arrangements.",
+    "connection": "The closest moment in “Problems” comes just past the first minute. The individual attacks have been hard to separate. Then the low end takes over and the song feels much heavier, even though the volume barely moves.",
+    "related": [
+      "Hardcore punk",
+      "Emoviolence",
+      "Grindcore"
+    ],
+    "sources": [
+      {
+        "label": "XLR8R on West Coast powerviolence",
+        "url": "https://xlr8r.com/features/what-is-it-powerviolence/"
+      }
+    ]
+  },
+  "Progressive rock": {
+    "where": "Britain · Late 1960s–70s",
+    "history": "In Britain at the turn of the 1970s, rock musicians began writing pieces long enough to fill a side of an LP. A bass line might carry a tune while the guitar played a second one and keyboards changed the setting around them. Themes could disappear for minutes and come back with a different instrument in the lead.",
+    "connection": "The progressive rock connection in “Curve” is a question of memory. A figure heard around 3:02 returns near 4:41, with enough music between the two passages that recognizing it changes how the intervening stretch feels.",
+    "related": [
+      "Math rock",
+      "Experimental rock",
+      "Psychedelic rock"
+    ],
+    "sources": [
+      {
+        "label": "Britannica artist biography",
+        "url": "https://www.britannica.com/topic/Yes-British-rock-group"
+      }
+    ]
+  },
+  "Psychedelic rock": {
+    "where": "U.S. West Coast & London · 1960s",
+    "history": "By 1966, the counterculture on the U.S. West Coast had a sound of its own. Rock musicians used feedback, electronics and high volume to change the listener’s sense of space and time. In London, the UFO club became a gathering place for a British psychedelic scene with its own appetite for extended experiments.",
+    "connection": "In “Figment,” a low figure holds its place while a brighter layer comes forward around 0:18 and recedes near 1:14. Follow that change in depth. The same stretch of music can seem to come closer and then drift away.",
+    "related": [
+      "Experimental rock",
+      "Ambient rock",
+      "Progressive rock"
+    ],
+    "sources": [
+      {
+        "label": "Britannica on psychedelic rock",
+        "url": "https://www.britannica.com/art/psychedelic-rock"
+      }
+    ]
+  },
+  "Sass": {
+    "where": "U.S. hardcore scenes · Late 1990s–2000s",
+    "history": "By the late 1990s, some musicians in American hardcore were getting tired of the pressure to look tough. They answered with theatrical gestures, taunting voices and rhythms borrowed from dance-punk and disco. In the early 2000s, a singer could turn a scream into a sneer just as a roomful of people started dancing.",
+    "connection": "Listen to how the little interjections in the shrine passage of “Spectacle” interrupt a solemn ritual. The angular backing gives them a mischievous edge. That brief shift in attitude is the strongest hint of sass here.",
+    "related": [
+      "Post-hardcore",
+      "Screamo",
+      "Mathcore"
+    ],
+    "sources": [
+      {
+        "label": "KZSC Santa Cruz scene history",
+        "url": "https://kzsc.org/blog/2025/03/17/sasscore-the-emergence-of-counter-counterculture-description-history-and-recommendations/"
+      },
+      {
+        "label": "Stereogum interview",
+        "url": "https://stereogum.com/2282235/blood-brothers-reunion-tour-crimes-reissue-ross-robinson-jimmy-kimmel/interviews"
+      },
+      {
+        "label": "Rate Your Music genre guide",
+        "url": "https://rateyourmusic.com/genre/sass/"
       }
     ]
   },
   "Screamo": {
     "where": "San Diego · Early 1990s",
-    "history": "In San Diego, Heroin and the records coming out on Gravity pushed emotional hardcore into short, ragged eruptions. By the end of the decade, bands like Orchid in Massachusetts were pushing the extremes further. As the name screamo spread, some listeners took up “skramz” for that underground tradition.",
-    "connection": "Gabriel names Off Minor’s The Heat Death of the Universe among his Bandcamp picks. Listen for how much the position of an outburst matters. “Dialect” holds it back until the turn around 0:40. “Love” gives the aftermath more time than the explosion.",
+    "history": "In early 1990s San Diego, the musicians around Gravity Records brought the speed of hardcore punk and the abrasion of noise rock into emo. A guitar melody might last only a few beats before the drums broke into a sprint, leaving a voice screaming across the change. By the 2000s, underground scenes in Italy and France were letting those melodies unfold over much longer stretches. Some listeners call this tradition “skramz.”",
+    "connection": "Listen for where the outburst falls. In “Dialect,” try tapping along from 0:35. The voice bursts through at 0:40, and the pulse underneath barely flinches. “Love” gives more time to the aftermath. Start at 0:46 and listen for the low pulse that comes into focus around 0:59.",
     "related": [
       "Emo",
       "Emoviolence",
@@ -280,15 +907,67 @@
         "url": "https://www.treblezine.com/10-best-screamo-albums/"
       },
       {
-        "label": "Gabriel’s Bandcamp picks",
+        "label": "Rate Your Music genre guide",
+        "url": "https://rateyourmusic.com/genre/screamo/"
+      }
+    ]
+  },
+  "Slacker rock": {
+    "where": "California · Early 1990s",
+    "history": "One strand of slacker rock came out of California’s indie scene in the early 1990s. Loose guitars and grainy home recordings suited a particularly dry kind of humor. Listen for a singer to slip the sharpest line of a verse past you without raising their voice. By 1994, that offhand delivery had reached mainstream American radio.",
+    "connection": "“Hubris” has the feel of a band playing a little loose over a very even pulse. In “Figment,” it’s the easy way a tune comes into focus. The comparison is more tentative in “Love,” where the guitar sounds almost offhand in the second half after the strain in the singing.",
+    "related": [
+      "Lo-fi indie",
+      "Indie rock",
+      "Slowcore"
+    ],
+    "sources": [
+      {
+        "label": "Rough Trade on slacker rock",
+        "url": "https://blog.roughtrade.com/a-rough-guide-to-slacker-rock/"
+      },
+      {
+        "label": "NPR on the early ’90s scene",
+        "url": "https://www.northcountrypublicradio.org/news/npr/1197959104/beck-s-loser-at-30-and-the-golden-age-of-slacker-rock"
+      },
+      {
+        "label": "“Love” on Bandcamp",
         "url": "https://beareab.bandcamp.com/track/love"
+      },
+      {
+        "label": "Rate Your Music genre guide",
+        "url": "https://rateyourmusic.com/genre/slacker-rock/"
+      }
+    ]
+  },
+  "Slowcore": {
+    "where": "Boston & Duluth · Late 1980s–90s",
+    "history": "In late-1980s Boston, one branch of indie rock slowed down and gave hushed melodies room to unfold. In the 1990s, musicians in Duluth, Minnesota, took that sparseness further. With little more than guitar, bass, a small drum kit and two voices, they made the wait between notes a source of tension.",
+    "connection": "There’s a possible echo of slowcore in the second half of “Love.” After the voice gives out, the low pulse becomes easier to hear. Each return of the guitar leaves enough space to wonder how long this quiet can last. The comparison belongs to that passage alone.",
+    "related": [
+      "Indie rock",
+      "Slacker rock",
+      "Post-rock"
+    ],
+    "sources": [
+      {
+        "label": "Bandcamp Daily timeline",
+        "url": "https://daily.bandcamp.com/lists/slowcore-a-brief-timeline"
+      },
+      {
+        "label": "Treble genre guide",
+        "url": "https://www.treblezine.com/10-best-slowcore-albums/"
+      },
+      {
+        "label": "Rate Your Music genre guide",
+        "url": "https://rateyourmusic.com/genre/slowcore/"
       }
     ]
   },
   "Sludge metal": {
     "where": "Washington & New Orleans · 1980s–90s",
-    "history": "Sludge brought the weight of doom metal together with abrasive punk. Washington’s Melvins helped shape it on Gluey Porch Treatments (1987). In New Orleans, Eyehategod and Soilent Green developed a distinctive local strain.",
-    "connection": "Gabriel has singled out Cursed for the way they fold sludge into faster punk and metal. On “Cottage,” follow the weight of the low end under the scream. It makes the song feel like it’s dragging its heels even as the pulse stays remarkably steady.",
+    "history": "In Washington state in the late 1980s, musicians brought the slow, heavy riffs of doom metal into abrasive punk. New Orleans developed its own sludge scene in the 1990s. There, a bluesy riff could drag along for several bars before the whole group tore into a much faster passage.",
+    "connection": "Follow the weight of the low end under the scream in “Cottage.” The song seems to drag its heels even as the pulse stays remarkably steady. That tension lets the weight of sludge carry into a faster punk setting.",
     "related": [
       "Noise rock",
       "Hardcore punk"
@@ -297,17 +976,86 @@
       {
         "label": "Bandcamp Daily on sludge",
         "url": "https://daily.bandcamp.com/lists/sludge-metal-list"
+      }
+    ]
+  },
+  "Space rock": {
+    "where": "Britain · Late 1960s–70s",
+    "history": "In 1969, musicians in west London’s Ladbroke Grove were improvising over homemade tape loops. A short bass riff and a pounding beat could keep a psychedelic jam going for minutes. Later space rock often pared the drums down to a few taps. Listen for a guitar note to linger in the reverb long enough to blur into the next one.",
+    "connection": "Try “Figment” in headphones. Follow the high notes from the left at 0:08 to the right at 0:15 and back again around 0:19. The low figure hardly moves. The contrast makes the space between your ears feel much wider than it did a few seconds earlier.",
+    "related": [
+      "Drone",
+      "Post-rock",
+      "Art rock",
+      "Krautrock"
+    ],
+    "sources": [
+      {
+        "label": "AllMusic style guide",
+        "url": "https://www.allmusic.com/style/space-rock-ma0000012255"
       },
       {
-        "label": "Gabriel on Cursed",
-        "url": "https://www.tiktok.com/@beareaband/video/7550550790428036366"
+        "label": "Prog on the early London scene",
+        "url": "https://www.loudersound.com/music/albums/hawkwind-hawkwind-debut-album"
+      },
+      {
+        "label": "Rate Your Music genre guide",
+        "url": "https://rateyourmusic.com/genre/space-rock/"
+      }
+    ]
+  },
+  "Stoner rock": {
+    "where": "Palm Desert, California · Early 1990s",
+    "history": "Around Palm Desert, young bands had few clubs to play. In the late 1980s and early 1990s, they hauled equipment into the desert and set up their own shows. The sound that traveled out of those gatherings paired thick, low guitar riffs with the forward motion of punk. A repeating groove could carry a whole song.",
+    "connection": "Listen for the rolling weight of “Cottage.” As the guitar sound widens around 0:12, the half-second pulse underneath holds steady. The pleasure of settling into that groove is the stoner rock connection.",
+    "related": [
+      "Doom metal",
+      "Sludge metal",
+      "Psychedelic rock"
+    ],
+    "sources": [
+      {
+        "label": "Louder on the Palm Desert scene",
+        "url": "https://www.loudersound.com/features/1992-how-kyuss-sparked-a-stoner-rock-revolution"
+      }
+    ]
+  },
+  "Surf rock": {
+    "where": "Southern California · Early 1960s",
+    "history": "As surfing grew in Southern California in the early 1960s, local musicians gave the scene an instrumental soundtrack. Sharply picked electric guitar notes rang through amplifier reverb, each one leaving a wash of sound behind it. Instrumentals that first found an audience on the West Coast soon became national hits.",
+    "connection": "The surf comparison in “Obstruct” comes down to the attack of the plucked notes. Each one stands out clearly, with a little air behind it. Listen for that spring in the line when the rest of the sound grows heavier.",
+    "related": [
+      "Garage rock",
+      "Indie rock",
+      "Math rock"
+    ],
+    "sources": [
+      {
+        "label": "Britannica on surf music",
+        "url": "https://www.britannica.com/art/surf-music"
+      }
+    ]
+  },
+  "Thrash metal": {
+    "where": "San Francisco Bay Area · Early 1980s",
+    "history": "In the early 1980s, San Francisco clubs gave metal and punk fans a place to hear just how fast a band could play together. As guitar parts grew more intricate, the ability to stop and restart in unison mattered as much as speed. College radio and local fanzines helped people find the next show and gave the Bay Area scene a voice.",
+    "connection": "On “Limit,” listen to the sharply defined attacks that keep landing about four tenths of a second apart. The precision suggests thrash. At 0:28 the accents start to pull away from that pulse, bringing the mathcore side back into focus.",
+    "related": [
+      "Hardcore punk",
+      "Death metal",
+      "Mathcore"
+    ],
+    "sources": [
+      {
+        "label": "Louder on Bay Area thrash",
+        "url": "https://www.loudersound.com/features/bonded-by-blood-the-birth-of-the-bay-area-thrash-scene"
       }
     ]
   },
   "Trip hop": {
     "where": "Bristol · 1990s",
-    "history": "Bristol’s post-punk community helped shape a distinctive branch of downtempo music. Trip-hop paired slow hip-hop beats with samples and cinematic atmosphere. Portishead’s Dummy (1994) and Tricky’s Maxinquaye (1995) brought wider attention to that Bristol sound.",
-    "connection": "“Prudent” is the place to listen for that beat-led approach. Pay attention to the short, dry hits and the space they leave for the bass. The kinship is in the groove. You can hear it without making assumptions about how the drums were recorded.",
+    "history": "Bristol’s post-punk scene brought DJs, singers and rappers together in the early 1990s. They set slow hip-hop beats against deep dub bass and samples drawn from funk, jazz and film scores. The name trip hop caught on in 1994 and 1995, even as many musicians in the scene resisted it.",
+    "connection": "In “Prudent,” the short, dry hits leave space for the bass to step forward around 2:02. The balance changes again near 2:13. Follow the drums through both turns and you can hear how little the beat needs to change.",
     "related": [
       "Post-rock",
       "Industrial rock"

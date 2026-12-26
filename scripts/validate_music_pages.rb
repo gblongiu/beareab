@@ -66,7 +66,7 @@ catalog.each do |id, release|
     key = "#{id}:#{song["number"]}"
     tag = %(data-key="#{key}")
     errors << "Missing or duplicated guide entry for #{key}" unless guide.scan(tag).length == 1
-    song.fetch("guide").values_at("primary", "secondary").flatten.each do |name|
+    song.fetch("guide").values_at("primary", "secondary", "additional").flatten.each do |name|
       page = expected_pages.fetch("/music/genres/#{slugify(name)}/")
       errors << "Missing #{name} connection for #{key}" unless File.read(page).include?(tag)
     end

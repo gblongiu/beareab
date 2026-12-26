@@ -39,34 +39,30 @@
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/music.html">Music</a> / <a href="/music/genres/">Listening guide</a></nav>
       <header class="scene-heading">
         <p class="eyebrow"><%= h(scene['where']) %></p>
-        <h1><%= h(name) %></h1>
+        <h1><%= tag_link(name) %></h1>
         <div class="scene-copy">
           <div>
             <h2>Scene history</h2>
-            <p><%= h(scene['history']) %></p>
+            <p><%= listening_text(scene['history'], vocabulary) %></p>
           </div>
           <div>
             <h2>In beareab’s music</h2>
-            <p><%= h(scene['connection']) %></p>
+            <p><%= listening_text(scene['connection'], vocabulary, songs: by_title) %></p>
           </div>
         </div>
-        <details class="read-further"><summary>Sources &amp; further reading</summary>
+        <details class="read-further"><summary>Scene history sources</summary>
           <% scene["sources"].each do |source| -%>
           <a href="<%= h(source['url']) %>" rel="noreferrer"><%= h(source["label"]) %> ↗</a>
           <% end -%>
         </details>
         <p class="nearby">Related sounds &nbsp; <%= genre_links(scene["related"]) %></p>
       </header>
-      <div class="guide-toolbar">
-        <p class="eyebrow"><%= songs.length %> <%= songs.length == 1 ? "song" : "songs" %> · Primary &amp; secondary</p>
-        <a class="more" href="/music/genres/?genre=<%= slugify(name) %>">Filter by mood ↗</a>
-      </div>
 <% else -%>
       <header class="guide-intro">
         <div>
           <p class="eyebrow">beareab &nbsp; / &nbsp; <%= songs.size %> songs &nbsp; / &nbsp; <%= format_time(songs.sum { |s| s[:track]["duration"] }) %></p>
           <h1>Listening guide</h1>
-          <p>Start with a mood, mix two genres or follow a sound back to its scene. Each song has a moment to listen for.</p>
+          <p>Pick a mix or build your own. Tap any genre or descriptor to narrow the songs. Tap a time to hear that moment.</p>
           <a href="#scenes" class="more">Explore all <%= SCENES.size %> scenes ↓</a>
         </div>
         <div class="guide-sleeves" aria-hidden="true">
@@ -75,24 +71,60 @@
           <% end -%>
         </div>
       </header>
-      <div class="guide-filters" role="group" aria-label="Find songs" hidden>
-        <% [['genre','Genre','All genres', SCENES.keys],['with','Cross with','Any genre', SCENES.keys],['mood','Mood','All moods',moods],['voice','Vocals','All songs',['Vocal','Instrumental']]].each do |key, label, any, choices| -%>
-        <label><span class="micro"><%= label %></span>
-          <select name="<%= key %>"><option value=""><%= any %></option>
-            <% choices.each do |choice| -%>
-            <option value="<%= slugify(choice) %>"><%= h(choice == "Screamo" ? "Screamo (skramz)" : choice) %></option>
-            <% end -%>
-          </select>
-        </label>
+      <nav class="guide-sets" aria-label="Curated playlists" hidden>
+        <span class="micro">Start with a mix</span>
+        <% SETS.each do |key, (title, copy, ids)| -%>
+        <a href="?mix=<%= key %>" data-mix="<%= key %>" data-copy="<%= h(copy) %>" data-songs="<%= ids.join(" ") %>"><%= h(title) %></a>
         <% end -%>
+        <a href="?voice=instrumental">Instrumentals</a>
+      </nav>
+      <div class="guide-filters" id="filters" tabindex="-1" role="group" aria-label="Find songs" hidden>
+        <div class="guide-selects">
+          <% [['genre','Genre','Add genre', SCENES.keys],['mood','Mood or sound','Add descriptor',moods],['album','Release','All releases',projects.map { |id,a| [id,a["title"]] }],['exclude','Leave out','Exclude a genre',SCENES.keys]].each do |key, label, any, choices| -%>
+          <label><span class="micro"><%= label %></span>
+            <select name="<%= key %>"><option value=""><%= any %></option>
+              <% choices.each do |choice|
+                val,caption = choice.is_a?(Array) ? choice : [slugify(choice),choice] -%>
+              <option value="<%= val %>"><%= h(caption == "Screamo" ? "Screamo (skramz)" : caption) %></option>
+              <% end -%>
+            </select>
+          </label>
+          <% end -%>
+        </div>
+        <details class="guide-options">
+          <summary>Match options</summary>
+          <div class="guide-selects">
+            <label><span class="micro">Genre role</span>
+              <select name="tier"><option value="">All roles</option><option value="primary">Primary only</option><option value="secondary">Secondary only</option><option value="additional">Additional only</option></select>
+            </label>
+            <label><span class="micro">Combine tags</span>
+              <select name="match"><option value="">Match all</option><option value="any">Any in each group</option></select>
+            </label>
+            <label><span class="micro">Vocals</span>
+              <select name="voice"><option value="">Either</option><option value="vocal">With vocals</option><option value="instrumental">Instrumental</option></select>
+            </label>
+            <p>“Any” accepts any selected genre and any selected descriptor. Exclusions cover all roles.</p>
+          </div>
+        </details>
+        <div class="guide-chips"></div>
+        <p class="mix-copy" hidden></p>
       </div>
-      <div class="guide-toolbar">
-        <p class="eyebrow" role="status"><%= songs.length %> songs</p>
-        <button class="guide-reset more" type="button" hidden>Reset</button>
-        <button class="guide-share more" type="button" hidden>Copy selection link</button>
-      </div>
+      <noscript><p>Open a <a href="#scenes">scene history</a> for its track list. Turn on JavaScript to combine tags and play a mix.</p></noscript>
 <% end -%>
-      <div class="guide-list">
+      <div class="guide-toolbar">
+        <button class="guide-play button" type="button" hidden>Play selection</button>
+        <p class="eyebrow" role="status"><%= songs.length %> songs</p>
+        <button class="guide-view more" type="button" aria-controls="songs" hidden>Track list</button>
+<% if scene -%>
+        <a class="more" href="/music/genres/?genre=<%= slugify(name) %>">Refine this selection ↗</a>
+<% else -%>
+        <button class="guide-reset more" type="button" hidden>All songs</button>
+        <a class="guide-back more" hidden></a>
+        <button class="guide-share more" type="button" hidden>Copy mix link</button>
+<% end -%>
+      </div>
+      <div class="guide-context"></div>
+      <div class="guide-list" id="songs">
 <% songs.each do |s|
      t = s[:track]
      g = t.fetch("guide")
@@ -104,40 +136,48 @@
             <a class="guide-mp3" href="<%= h(t["source"]) %>">Play MP3</a>
           </div>
           <header>
-            <p class="micro"><a href="<%= release_path(s[:id]) %>"><%= h(s[:album]["title"]) %></a> · <%= format_time(t["duration"]) %><%= " · Instrumental" unless s[:words] %></p>
+            <p class="micro"><a class="guide-album" href="<%= release_path(s[:id]) %>"><%= h(s[:album]["title"]) %></a> · <%= format_time(t["duration"]) %></p>
             <h2 id="<%= anchor %>-name"><a href="<%= s[:path] %>"><%= h(t["title"]) %></a></h2>
-            <div class="guide-terms">
-              <p class="primary"><span class="visually-hidden">Primary genres </span><%= genre_links(g["primary"]) %></p>
-              <p><span>Also</span> <%= genre_links(g["secondary"]) %></p>
+            <div class="guide-foot">
+              <a class="guide-like" href="/music/genres/?like=<%= anchor %>&amp;from=<%= s[:id] %>">More like this</a>
+              <% if s[:words] -%>
+              <a class="words-link" href="<%= lyric_page_path(s[:id],t) %>">Lyrics</a>
+              <% end -%>
+              <a href="/music/genres/#<%= anchor %>" class="guide-permalink" aria-label="Link to the listening notes for <%= h(t['title']) %>">#</a>
+              <% unless scene -%>
+              <a class="edit-mix" href="#filters">Filters ↑</a>
+              <% end -%>
             </div>
           </header>
           <div class="guide-reading">
-            <p><%= h(g["note"]) %></p>
+            <p><%= listening_text(g["note"], vocabulary, song: t) %></p>
             <div class="guide-actions">
               <a class="cue" href="<%= h(t["source"]) %>#t=<%= g["cue"] %>">Listen from <%= cue %></a>
               <details>
                 <summary>Listening notes</summary>
-                <p><%= h(g["detail"]) %></p>
-                <p class="qualities"><%= h(g["descriptors"].join(" · ")) %></p>
+                <p><%= listening_text(g["detail"], vocabulary, song: t) %></p>
               </details>
             </div>
           </div>
-          <div class="guide-foot">
-            <span><%= g["moods"].map { |m| %(<a href="/music/genres/?mood=#{slugify(m)}">#{h(m)}</a>) }.join(" · ") %></span>
-            <% if s[:words] -%>
-            <a class="words-link" href="<%= lyric_page_path(s[:id],t) %>">Lyrics</a>
+          <button type="button" class="expand-song more" aria-label="Show notes and tags for <%= h(t['title']) %>" hidden>Notes &amp; tags</button>
+          <div class="guide-terms">
+            <% %w[primary secondary additional].each do |role| -%>
+            <p class="<%= role %>"><span><%= role.capitalize %>:</span> <%= genre_links(g[role], from: s[:id]) %></p>
             <% end -%>
-            <a href="/music/genres/#<%= anchor %>" class="guide-permalink" aria-label="Link to the listening notes for <%= h(t['title']) %>">#</a>
+            <p class="descriptors"><span>Descriptors:</span> <%= descriptors(g).map { |d| tag_link(d, "mood", from: s[:id]) }.join(" · ") %></p>
           </div>
         </article>
 <% end -%>
       </div>
       <section class="scene-index" id="scenes" aria-labelledby="scenes-title">
         <h2 id="scenes-title">Genres &amp; scenes</h2>
-        <p>Primary genres describe the center of a song. Secondary genres pick out a rhythm, texture or passage. These interpretations draw on the recordings, lyrics and Gabriel’s notes. A resemblance alone doesn’t imply a direct influence.</p>
+        <p>Primary genres shape the whole song. Secondary genres are sounds you’ll hear woven through it. Additional tags point to brief passages or looser connections. Choose a genre for its songs, or open the history to see how the scene took shape.</p>
         <nav aria-label="Scene histories">
           <% SCENES.each do |genre, info| -%>
-          <a href="<%= scene_path(genre) %>"><strong><%= h(genre == "Screamo" ? "Screamo / skramz" : genre) %> ↗</strong><small><%= h(info["where"]) %></small></a>
+          <div><strong><%= tag_link(genre == "Screamo" ? "Screamo / skramz" : genre, value: genre) %></strong>
+            <a class="history" href="<%= scene_path(genre) %>" aria-label="<%= h(genre) %> scene history">History ↗</a>
+            <small><%= h(info["where"]) %></small>
+          </div>
           <% end -%>
         </nav>
         <a href="/music/genres/" class="more">All songs by genre &amp; mood ↗</a>
