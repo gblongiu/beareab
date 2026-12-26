@@ -37,6 +37,8 @@ def image_families(root: Path = ROOT) -> list[ImageFamily]:
     ]
     editorial = [
         ImageFamily("assets/headshot.jpg", "headshot", (480, 960)),
+        ImageFamily("assets/beareab-performance.jpg", "performance", (960,)),
+        ImageFamily("assets/beareab-spectacle-portrait.jpg", "spectacle-portrait", (480, 960)),
         ImageFamily(
             "assets/ucygrx-nadir.jpg",
             "ucygrx-nadir-project",

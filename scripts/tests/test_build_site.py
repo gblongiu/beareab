@@ -1,6 +1,7 @@
 import sys
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
 
@@ -44,6 +45,42 @@ class BuildSiteTests(unittest.TestCase):
         self.assertTrue((output / "music" / "index.html").is_file())
         self.assertFalse((output / "scripts").exists())
         self.assertFalse((output / "README.md").exists())
+
+    def test_press_photos_are_fresh_and_unique_only_in_the_staged_kit(self):
+        kit = Path("assets/press/beareab-press.zip")
+        source = self.root / kit
+        source.parent.mkdir(parents=True)
+        vocals = "Images/Gabriel Long - Spectacle - Vocals.jpg"
+        guitar = "Images/Gabriel Long - Spectacle - Guitar.jpg"
+        with zipfile.ZipFile(source, "w", zipfile.ZIP_DEFLATED) as archive:
+            archive.writestr("beareab.txt", b"original bio")
+            archive.writestr("Images/Gabriel Long.jpg", b"portrait")
+            archive.writestr(vocals, b"old still")
+        original = source.read_bytes()
+        (self.root / "assets/beareab-spectacle-vocals.jpg").write_bytes(b"vocals")
+        (self.root / "assets/beareab-spectacle-guitar.jpg").write_bytes(b"guitar")
+        (self.root / "press.html").write_text(
+            '<a href="/assets/press/beareab-press.zip">Kit</a>'
+            '<a href="/assets/beareab-spectacle-vocals.jpg">Vocals</a>'
+            '<a href="/assets/beareab-spectacle-guitar.jpg">Guitar</a>',
+            encoding="utf-8",
+        )
+
+        output = self.root / "_site"
+        for _ in range(2):
+            count, size = stage_site(self.root, output)
+            self.assertEqual(source.read_bytes(), original)
+            with zipfile.ZipFile(output / kit) as archive:
+                self.assertCountEqual(
+                    archive.namelist(), ["beareab.txt", "Images/Gabriel Long.jpg", vocals, guitar]
+                )
+                self.assertEqual(archive.read("beareab.txt"), b"original bio")
+                self.assertEqual(archive.read("Images/Gabriel Long.jpg"), b"portrait")
+                self.assertEqual(archive.read(vocals), b"vocals")
+                self.assertEqual(archive.read(guitar), b"guitar")
+            staged = [path for path in output.rglob("*") if path.is_file()]
+            self.assertEqual(count, len(staged))
+            self.assertEqual(size, sum(path.stat().st_size for path in staged))
 
     def test_staging_refuses_to_replace_repository_root(self):
         with self.assertRaises(ValueError):

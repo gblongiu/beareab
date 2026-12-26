@@ -166,6 +166,33 @@
       ]
     },
     {
+      "basename": "performance",
+      "outputs": {
+        "assets/optimized/performance-960.avif": "259f4e6d0215cde4d5f6dc46eed27dea8781c403312f5b5407cda20bd040a6d4",
+        "assets/optimized/performance-960.webp": "2c40ec01dff17e3cd922640d80c7148e29ccfd447dd8a7cb1c4a5aa687be4731"
+      },
+      "source": "assets/beareab-performance.jpg",
+      "source_sha256": "c68de32479d2fb438f72e76f28e017815426f9b338bc7e3ef1ac2c36dffad821",
+      "widths": [
+        960
+      ]
+    },
+    {
+      "basename": "spectacle-portrait",
+      "outputs": {
+        "assets/optimized/spectacle-portrait-480.avif": "f1f2e9d2dba427d35046c908dd77db36ec3501d18805573b801d24fab1afa091",
+        "assets/optimized/spectacle-portrait-480.webp": "8fe42d0aec5b7091f41cafb925d7427f36187bcbbe3d2e743425b3b08aada794",
+        "assets/optimized/spectacle-portrait-960.avif": "54ae9804f2c54840e94d45f2dc29f7a6e8d66e2697e78d75aed374571240387f",
+        "assets/optimized/spectacle-portrait-960.webp": "eedb47d51b0c05196676ee24e09dba48b9286fb73d8d12e18278a9fce6c31a08"
+      },
+      "source": "assets/beareab-spectacle-portrait.jpg",
+      "source_sha256": "b49dfb0c40dc1d52a6d00e8d6485850a1aac61df341a997b2293511d0c4424a1",
+      "widths": [
+        480,
+        960
+      ]
+    },
+    {
       "basename": "ucygrx-nadir-project",
       "outputs": {
         "assets/optimized/ucygrx-nadir-project-480.avif": "b6eca91bbb4eefc2147269718d44609e1ea2a110e0eb3d5c247770e11cc65b76",

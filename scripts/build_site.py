@@ -12,6 +12,7 @@ import argparse
 import re
 import shutil
 import sys
+import zipfile
 from pathlib import Path
 
 
@@ -52,6 +53,10 @@ PUBLIC_ROOT_FILES = {
 PUBLIC_LICENSE_FILES = {
     "assets/fonts/OFL-Inter.txt",
     "assets/fonts/OFL-Newsreader.txt",
+}
+PRESS_PHOTOS = {
+    "Images/Gabriel Long - Spectacle - Vocals.jpg": "assets/beareab-spectacle-vocals.jpg",
+    "Images/Gabriel Long - Spectacle - Guitar.jpg": "assets/beareab-spectacle-guitar.jpg",
 }
 ASSET_REFERENCE = re.compile(r"/assets/[A-Za-z0-9._/-]+")
 REFERENCE_SOURCE_SUFFIXES = {".css", ".html", ".js", ".json", ".xml"}
@@ -106,6 +111,24 @@ def public_source_paths(root: Path) -> list[Path]:
     return sorted(selected)
 
 
+def stage_press_photos(output: Path) -> None:
+    """Refresh the photos in the staged press kit, leaving its source untouched."""
+    kit = output / "assets/press/beareab-press.zip"
+    if not kit.is_file():
+        return
+
+    # ZIP append mode would leave stale copies if the base kit already has a photo.
+    updated = kit.with_suffix(".tmp")
+    with zipfile.ZipFile(kit) as original, zipfile.ZipFile(updated, "x") as archive:
+        archive.comment = original.comment
+        for entry in original.infolist():
+            if entry.filename not in PRESS_PHOTOS:
+                archive.writestr(entry, original.read(entry))
+        for name, relative in PRESS_PHOTOS.items():
+            archive.write(output / relative, name)
+    updated.replace(kit)
+
+
 def stage_site(root: Path, output: Path) -> tuple[int, int]:
     root = root.resolve()
     if output.expanduser().absolute().is_symlink():
@@ -126,8 +149,6 @@ def stage_site(root: Path, output: Path) -> tuple[int, int]:
         shutil.rmtree(output)
     output.mkdir(parents=True)
 
-    published = 0
-    total_bytes = 0
     for relative in public_sources:
         source = root / relative
         if source.is_symlink():
@@ -135,8 +156,8 @@ def stage_site(root: Path, output: Path) -> tuple[int, int]:
         destination = output / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, destination)
-        published += 1
-        total_bytes += source.stat().st_size
+
+    stage_press_photos(output)
 
     missing = sorted(
         relative for relative in REQUIRED_PUBLIC_FILES if not (output / relative).is_file()
@@ -145,7 +166,7 @@ def stage_site(root: Path, output: Path) -> tuple[int, int]:
         raise ValueError(
             "staged site is missing required public files: " + ", ".join(missing)
         )
-    return published, total_bytes
+    return len(public_sources), sum((output / path).stat().st_size for path in public_sources)
 
 
 def parse_args() -> argparse.Namespace:
@@ -173,7 +194,7 @@ def main() -> int:
         return 2
     try:
         count, total_bytes = stage_site(args.root, args.output)
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, zipfile.BadZipFile) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
     print(
