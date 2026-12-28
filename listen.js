@@ -188,15 +188,16 @@ export function createPlayer(waves, artistTracks) {
   // An explicit skip can leave a single, but autoplay still ends with its queue.
   function skipOrder(song, order) {
     if (order.length !== 1) return order
-    if (song === active && queue.length > 1) return queue
+    if (active && queue.length > 1 && queue.includes(song)) return queue
     return artistTracks.get(song.album.artist)
   }
 
   function step(amount, song = active, order = queue) {
     if (!song) return
     const sequence = skipOrder(song, order)
-    // A single's page can stay open as the listener skips through the catalog.
-    const from = order.length === 1 && sequence === queue ? active : song
+    // Autoplay can advance while a release, song or lyrics page stays open.
+    // Within the live queue, skip from the playing track on every click.
+    const from = active && sequence === queue ? active : song
     const position = sequence.indexOf(from)
     const index = position < 0 ? (amount > 0 ? 0 : sequence.length-1) : position + amount
     const next = sequence[(index+sequence.length)%sequence.length]

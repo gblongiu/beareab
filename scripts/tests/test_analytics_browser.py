@@ -197,6 +197,39 @@ class AnalyticsBrowserTests(unittest.TestCase):
         self.assertEqual([name for name, _ in self.playback_starts(p)],
                          ["Considerate", "Spectacle", "Projection", "Spectacle"])
 
+    def test_previous_on_release_after_repeated_autoplay(self):
+        p = self.open("/music.html")
+        p.locator(".console .round-play").click()
+        p.evaluate("hear([0,100]); end()")
+        # Open the single while its successor plays. The first Previous
+        # rebuilds the release controls with the full catalog queue.
+        p.locator("#considerate-download a.cover").click()
+        previous = p.locator("[data-release-hero] .skip").first
+        for cycle in range(3):
+            if cycle:
+                p.evaluate("hear([0,100]); end()")
+            self.assertEqual(p.title(), "Spectacle — beareab")
+            previous.click()
+            self.assertEqual(p.title(), "Considerate — beareab")
+            self.assertEqual(p.evaluate("document.querySelector('audio').currentTime"), 0)
+        self.assertEqual(self.playback_starts(p), [["Considerate", "manual"]] +
+                         [["Spectacle", "autoplay"], ["Considerate", "manual"]] * 3)
+
+    def test_previous_on_song_and_lyrics_preserves_home_queue(self):
+        p = self.open("/")
+        p.locator("[data-home-player] .round-play").click()
+        p.locator(".home-title").click()
+        for player in ("[data-track-player]", "[data-lyric-player]"):
+            if player == "[data-lyric-player]":
+                p.locator("main .words-link").click()
+            previous = p.locator(player + " .skip").first
+            previous.wait_for()
+            for _ in range(2):
+                p.evaluate("hear([0,100]); end()")
+                self.assertEqual(p.title(), "Love — beareab")
+                previous.click()
+                self.assertEqual(p.title(), "Considerate — beareab")
+
     def test_tab_title_tracks_playback_and_restores_current_page(self):
         p = self.open("/")
         p.locator("[data-home-player] [data-toggle='considerate:1']").click()
