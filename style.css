@@ -618,7 +618,8 @@ main:has(.privacy-copy) .page-head {--banner:url(/assets/optimized/ucygrx-mordan
   .dialog-head {padding:1rem 1.2rem;gap:.8rem;z-index:1}
   .dialog-head h2 {font-size:1.75rem}
   .dialog-content {padding:1.35rem 1.2rem}
-  .dialog-content.song-lyrics p.verse {font-size:1.35rem}
+  .drawer:has(.song-lyrics) {max-width:min(96vw,690px)}
+  .drawer:has(.song-lyrics) .dialog-head,.dialog-content.song-lyrics {padding-inline:clamp(.75rem,3.5vw,1.2rem)}
   .crumbs {font-size:.67rem;gap:.6rem;flex-wrap:wrap;padding-block:1rem}
   .crumbs a {display:flex;align-items:center;min-height:36px}
   .song-sheet {gap:2rem;padding-block:1.3rem 2rem}
@@ -631,7 +632,17 @@ main:has(.privacy-copy) .page-head {--banner:url(/assets/optimized/ucygrx-mordan
   .song-art .more {display:none}
   .song-lyrics h1 {font-size:clamp(3rem,14vw,5rem);margin-bottom:1.5rem}
   .song-lyrics .eyebrow {margin-bottom:.85rem}
-  .song-lyrics p:not(.eyebrow,.lyrics-credit) {font-size:clamp(1.26rem,5.5vw,1.7rem)}
+  /* Preserve the written lines. At large text zoom the lyrics can scroll
+     horizontally inside the reading area without widening the page. */
+  .song-lyrics {container-type:inline-size;overflow-x:auto}
+  .song-lyrics p:not(.eyebrow,.lyrics-credit),.dialog-content.song-lyrics p.verse {
+    font-size:clamp(1rem,4.65vw,1.35rem);
+    font-size:clamp(.6875rem,var(--lyric-fit,5.35cqi),1.35rem);
+    font-optical-sizing:none;
+    line-height:max(1.55em,1.375rem);
+    white-space:pre;
+    overflow-wrap:normal
+  }
   .page-head .shell {padding-block:2.8rem}
   .page-head::before {background-size:cover,cover;background-position:right center}
   .portrait,.essay-index {position:static}

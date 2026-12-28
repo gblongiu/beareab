@@ -84,6 +84,21 @@ function openPanel(label, content) {
   return dialog
 }
 
+// Measure the widest written line once in the site's typeface. Container units
+// then keep the same size across all verses, even when the phone rotates.
+async function fitLyrics(root, words) {
+  if (!words || !document.fonts || !CSS.supports("width", "1cqi")) return
+  await document.fonts.ready
+  if (!root.isConnected) return
+  const sample = el("p","verse",words)
+  sample.style.cssText = "position:absolute;visibility:hidden;white-space:pre;width:max-content;font-optical-sizing:none;margin:0"
+  root.append(sample)
+  const lineEms = sample.getBoundingClientRect().width / parseFloat(getComputedStyle(sample).fontSize)
+  sample.remove()
+  // Leave a little room for subpixel rounding across the entire line.
+  if (lineEms) root.style.setProperty("--lyric-fit", (96 / lineEms) + "cqi")
+}
+
 function lyricPanel(song) {
   const text = el("div","dialog-content song-lyrics")
   text.append(el("p","eyebrow",song.album.artist + " / " + song.album.title))
@@ -92,6 +107,7 @@ function lyricPanel(song) {
   text.append(link("Open lyric page ↗",song.sheet,"more"))
   const dialog = openPanel(song.title,text)
   one(".dialog-head",dialog).prepend(player.playButton(song,song.album.tracks))
+  fitLyrics(text,song.words)
   player.sync()
   report("lyrics_view",song)
 }
@@ -390,6 +406,7 @@ function sheet(main) {
   const mount=one("[data-lyric-player]")
   mount.id=song.anchor
   mount.replaceChildren(player.controls(song,[song]),copyButton(song))
+  fitLyrics(one(".song-lyrics",main),song.words)
   downloadLabels(main,song)
   report("lyrics_view",song)
 }

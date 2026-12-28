@@ -160,6 +160,32 @@ class AnalyticsBrowserTests(unittest.TestCase):
                 self.assertGreaterEqual(home.locator(".wave").bounding_box()["width"], min_wave)
                 self.assertLessEqual(p.evaluate("document.documentElement.scrollWidth"), width)
 
+    def test_mobile_lyrics_preserve_written_lines_and_stanzas(self):
+        lyrics = json.loads((ROOT / "music-lyrics.json").read_text())
+        p = self.open("/music.html")
+        for key, words in lyrics.items():
+            release, number = key.split(":")
+            p.evaluate("hash => { location.hash = hash }", f"{release}-track-{number}")
+            p.wait_for_selector(f'.console [data-toggle="{key}"]')
+            p.locator(".record-info .record-links button", has_text="Lyrics").click()
+            for mode in ("popup", "page"):
+                if mode == "page":
+                    p.locator("dialog .song-lyrics .more").click()
+                    p.wait_for_selector("article.song-lyrics")
+                p.wait_for_function("document.querySelector('.song-lyrics')?.style.getPropertyValue('--lyric-fit')")
+                for width in (320, 390):
+                    with self.subTest(song=key, view=mode, width=width):
+                        p.set_viewport_size({"width": width, "height": 844})
+                        verses = p.locator(".song-lyrics p:not(.eyebrow,.lyrics-credit)")
+                        self.assertEqual(verses.all_inner_texts(), words.split("\n\n"))
+                        sizes = verses.evaluate_all("""nodes => nodes.map(p => [
+                          Math.round(p.getBoundingClientRect().height / parseFloat(getComputedStyle(p).lineHeight)),
+                          p.scrollWidth - p.clientWidth
+                        ])""")
+                        self.assertEqual(sizes, [[len(v.splitlines()), 0] for v in words.split("\n\n")])
+            p.go_back()
+            p.wait_for_selector(".console .round-play")
+
     def test_single_card_keeps_skip_controls_on_music_and_home(self):
         p = self.open("/music.html")
         p.set_viewport_size({"width": 1280, "height": 900})
