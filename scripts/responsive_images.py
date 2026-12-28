@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_DIRECTORY = ROOT / "assets" / "optimized"
 MANIFEST_PATH = OUTPUT_DIRECTORY / "manifest.json"
-RECIPE = "imagemagick-v2:webp-q78:avif-q45:heic-speed6:tab-png64:strip"
+RECIPE = "imagemagick-v1:webp-q78:avif-q45:heic-speed6:strip"
 
 
 @dataclass(frozen=True)
@@ -24,12 +24,6 @@ class ImageFamily:
     source: str
     basename: str
     widths: tuple[int, ...]
-
-    @property
-    def tab_icon(self) -> Path | None:
-        if self.source.startswith("assets/downloads/"):
-            return Path("assets/tab-icons") / f"{self.basename}.png"
-        return None
 
 
 def image_families(root: Path = ROOT) -> list[ImageFamily]:
@@ -74,14 +68,11 @@ def sha256_file(path: Path) -> str:
 
 def output_paths(root: Path, family: ImageFamily) -> list[Path]:
     output = root / "assets" / "optimized"
-    paths = [
+    return [
         output / f"{family.basename}-{width}.{extension}"
         for width in family.widths
         for extension in ("avif", "webp")
     ]
-    if family.tab_icon:
-        paths.append(root / family.tab_icon)
-    return paths
 
 
 def build_manifest(
@@ -161,23 +152,11 @@ def verify_manifest(
         for pattern in ("*.avif", "*.webp")
         for path in (root / "assets" / "optimized").glob(pattern)
     }
-    actual_media.update(path.relative_to(root) for path in (root / "assets/tab-icons").glob("*.png"))
     for relative in sorted(expected_media - actual_media):
         failures.append(f"responsive-image derivative is missing: {relative.as_posix()}")
     for relative in sorted(actual_media - expected_media):
         failures.append(f"unexpected responsive-image derivative: {relative.as_posix()}")
     return failures
-
-
-def encode_tab_icon(magick: str, root: Path, family: ImageFamily) -> None:
-    if not family.tab_icon:
-        return
-    icon = root / family.tab_icon
-    icon.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(
-        [magick, str(root / family.source), "-resize", "64x64", "-strip", f"PNG24:{icon}"],
-        check=True,
-    )
 
 
 def encode_family(magick: str, root: Path, family: ImageFamily) -> None:
@@ -187,7 +166,6 @@ def encode_family(magick: str, root: Path, family: ImageFamily) -> None:
 
     output_directory = root / "assets" / "optimized"
     output_directory.mkdir(parents=True, exist_ok=True)
-    encode_tab_icon(magick, root, family)
     for width in family.widths:
         subprocess.run(
             [

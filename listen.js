@@ -246,44 +246,18 @@ export function createPlayer(waves, artistTracks) {
   let spinningSince = null
   let elapsed = 0
 
-  // Browsers can prefer an exact-size site icon over a newly appended one.
-  // Swap all the tab icons together, leaving touch icons and the manifest alone.
-  const siteIcons = [...document.head.querySelectorAll('link[rel~="icon"]')]
-  let coverIcon = null
+  // Remember the current page so its title returns when playback finishes.
   let pageTitle = document.title
   function setPageTitle(title) {
     pageTitle = title
-    // Safari can keep the favicon it selected at page load.
     const display = currentRecord ? active.title + " — " + active.album.artist : pageTitle
     if (document.title !== display) document.title = display
   }
 
-  function refreshTab() {
-    // While a new source buffers, Firefox may prefer a briefly restored
-    // 16px site icon over the next cover. Swap directly between covers.
+  function refreshTitle() {
+    // Keep the previous song title while the next one buffers.
     if (!currentRecord && active && !audio.paused && !audio.error && !audio.ended) return
     setPageTitle(pageTitle)
-    const artwork = currentRecord && active.meta.tabIcon
-    if (!artwork) {
-      if (!coverIcon) return
-      coverIcon.remove()
-      coverIcon = null
-      document.head.append(...siteIcons)
-      return
-    }
-    if (coverIcon?.getAttribute("href") === artwork) return
-    // A same-origin PNG also works with canvas fingerprinting protection.
-    const next = el("link")
-    next.rel = "icon"
-    next.type = "image/png"
-    next.sizes = "64x64"
-    next.href = artwork
-    if (coverIcon) coverIcon.replaceWith(next)
-    else {
-      siteIcons.forEach(node => node.remove())
-      document.head.append(next)
-    }
-    coverIcon = next
   }
 
   function refreshRecord() {
@@ -325,7 +299,7 @@ export function createPlayer(waves, artistTracks) {
       btn.closest(".track-row, .record, .download-card")?.classList.toggle("is-active", selected)
     })
     document.body.classList.toggle("playing", !audio.paused && !audio.error)
-    refreshTab()
+    refreshTitle()
     refreshRecord()
     progress()
   }

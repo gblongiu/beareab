@@ -2,7 +2,6 @@
 
 import hashlib
 import json
-import struct
 import unittest
 import wave
 import zipfile
@@ -34,15 +33,6 @@ class Sampler(HTMLParser):
 
 
 class ListeningTests(unittest.TestCase):
-    def test_release_tab_icons(self):
-        releases = json.loads((ROOT / "music-release-metadata.json").read_text())
-        for release, info in releases.items():
-            with self.subTest(release=release):
-                self.assertEqual(info["tabIcon"], f"/assets/tab-icons/{Path(info['artwork']).stem}.png")
-                header = (ROOT / info["tabIcon"].lstrip("/")).read_bytes()[:24]
-                self.assertEqual(header[:8], b"\x89PNG\r\n\x1a\n")
-                self.assertEqual(struct.unpack(">II", header[16:24]), (64, 64))
-
     def test_streams_are_first_party_mp3s(self):
         catalog = json.loads((ROOT / "music-catalog.json").read_text())
         for album in catalog.values():
