@@ -1,4 +1,38 @@
 {
+  "considerate": {
+    "date": "2026-12-28",
+    "dateModified": "2026-12-28",
+    "releaseType": "SingleRelease",
+    "description": "A song about talking yourself up online and tearing yourself apart the minute you log off.",
+    "seoDescription": "Listen to “Considerate,” a noise rock single by beareab about self-doubt after signing off. Read the lyrics or download the song free in FLAC or MP3.",
+    "artwork": "/assets/downloads/beareab-considerate.jpg",
+    "artworkAlt": "Orange sun beneath deep blue storm clouds, reflected in the water below a wooded shore",
+    "downloads": [
+      {
+        "name": "FLAC",
+        "size": "9.4 MB",
+        "url": "https://beareab.com/assets/downloads/beareab-considerate-2026-flac.zip",
+        "label": "Download Considerate as a lossless FLAC ZIP, 9.4 megabytes",
+        "encodingFormat": "audio/flac"
+      },
+      {
+        "name": "MP3 320",
+        "size": "3.1 MB",
+        "url": "https://beareab.com/assets/downloads/beareab-considerate-2026-mp3-320.zip",
+        "label": "Download Considerate as a 320 kbps MP3 ZIP, 3.1 megabytes",
+        "encodingFormat": "audio/mpeg"
+      },
+      {
+        "name": "MP3 128",
+        "size": "1.5 MB",
+        "url": "https://beareab.com/assets/downloads/beareab-considerate-2026-mp3.zip",
+        "label": "Download Considerate as a 128 kbps MP3 ZIP, 1.5 megabytes",
+        "encodingFormat": "audio/mpeg"
+      }
+    ],
+    "checksums": "https://beareab.com/assets/downloads/SHA256SUMS-considerate.txt",
+    "bandcamp": "https://beareab.bandcamp.com/album/considerate"
+  },
   "spectacle": {
     "date": "2025-09-04",
     "dateModified": "2026-12-26",

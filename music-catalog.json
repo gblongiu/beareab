@@ -1,4 +1,50 @@
 {
+  "considerate": {
+    "artist": "beareab",
+    "title": "Considerate",
+    "genres": [
+      "Noise rock",
+      "Post-hardcore",
+      "Screamo"
+    ],
+    "tracks": [
+      {
+        "number": 1,
+        "title": "Considerate",
+        "duration": 70,
+        "source": "https://beareab.com/assets/audio/beareab-considerate-01-considerate.mp3",
+        "lyrics": null,
+        "guide": {
+          "primary": [
+            "Noise rock"
+          ],
+          "secondary": [
+            "Post-hardcore",
+            "Screamo"
+          ],
+          "additional": [
+            "Hardcore punk",
+            "Emocore"
+          ],
+          "moods": [
+            "Furious",
+            "Frantic"
+          ],
+          "descriptors": [
+            "abrasive",
+            "confrontational",
+            "distorted",
+            "driving",
+            "dissonant",
+            "cynical",
+            "alienated",
+            "emotionally exhausted"
+          ],
+          "cue": 32
+        }
+      }
+    ]
+  },
   "spectacle": {
     "artist": "beareab",
     "title": "Spectacle",

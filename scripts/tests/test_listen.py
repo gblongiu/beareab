@@ -1,5 +1,6 @@
 """Keep the home page and radio selections in sync with the published catalog."""
 
+import hashlib
 import json
 import unittest
 import wave
@@ -106,3 +107,24 @@ class ListeningTests(unittest.TestCase):
             self.assertRegex(info["bandcamp"], r"^https://(beareab|ucygrx)\.bandcamp\.com/album/")
             for item in info["downloads"]:
                 self.assertIn(f'href="{item["url"]}"', html)
+
+    def test_local_downloads_match_release_checksums(self):
+        origin = "https://beareab.com/"
+        metadata = json.loads((ROOT / "music-release-metadata.json").read_text())
+        for release, info in metadata.items():
+            files = [ROOT / item["url"].removeprefix(origin) for item in info["downloads"]
+                     if item["url"].startswith(origin)]
+            if not files:
+                continue
+            with self.subTest(release=release):
+                url = info["checksums"]
+                self.assertTrue(url.startswith(origin))
+                html = (ROOT / "music" / release / "index.html").read_text()
+                self.assertIn(f'href="{url}"', html)
+                checksums = (ROOT / url.removeprefix(origin)).read_text().splitlines()
+                for path in files:
+                    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+                    self.assertIn(f"{digest}  {path.name}", checksums)
+                    with zipfile.ZipFile(path) as archive:
+                        self.assertIsNone(archive.testzip())
+                        self.assertTrue(any(name.endswith("/cover.jpg") for name in archive.namelist()))

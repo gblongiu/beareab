@@ -836,11 +836,12 @@ def render_release_page(release_id, release, release_meta, lyric_catalog, catalo
   else
     ""
   end
+  checksums = release_meta.fetch("checksums", "https://github.com/gblongiu/beareab/releases/download/direct-downloads-2026-07-25/SHA256SUMS-all.txt")
   save = <<~HTML.rstrip
           <aside class="album-save" id="download">
             <h2>Free download</h2>
             <div class="format-options" role="group" aria-label="#{h(title)} download formats">#{format_options(release, release_meta)}</div>
-            <p class="checksum-link"><a href="https://github.com/gblongiu/beareab/releases/download/direct-downloads-2026-07-25/SHA256SUMS-all.txt">Verify downloads</a></p>
+            <p class="checksum-link"><a href="#{h(checksums)}">Verify downloads</a></p>
           </aside>
   HTML
   notes = release_notes(release_meta)
@@ -1039,7 +1040,7 @@ hero = <<~HTML.rstrip
           <div class="byline">
             <span class="eyebrow">#{first_artist}</span><span>#{first_type}</span><span>#{first_date.strftime("%-d %b %Y")}</span>
           </div>
-          <h2><a href="#{first_page}">#{first_title}</a></h2>
+          <h2#{first_album.fetch("title").size > 9 ? ' class="long-title"' : ''}><a href="#{first_page}">#{first_title}</a></h2>
         </div>
         <p class="record-text">#{h(first_meta.fetch("description"))}#{release_tags(first_album)}</p>
         <div class="console basic-player">

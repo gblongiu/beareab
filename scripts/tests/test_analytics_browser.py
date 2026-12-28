@@ -299,7 +299,7 @@ class AnalyticsBrowserTests(unittest.TestCase):
         self.assert_song_details(p)
         self.assertEqual(p.locator(".guide-list article.guide-song").evaluate_all(
             "cards => cards.map(card => card.id)"
-        ), ["spectacle", "shadow", "channel", "love", "problems", "dialect",
+        ), ["considerate", "spectacle", "shadow", "channel", "love", "problems", "dialect",
             "cottage", "desolate", "orwell"])
         p.locator(".guide-play").click()
         p.locator("#channel a[href^='/music/psion/']").first.click()
@@ -309,7 +309,7 @@ class AnalyticsBrowserTests(unittest.TestCase):
         # Opening an album cannot replace the playlist that started playback.
         p.evaluate("hear([0,100]); end()")
         self.assertEqual(self.playback_starts(p), [
-            ["Spectacle", "manual"], ["Shadow", "autoplay"]
+            ["Considerate", "manual"], ["Spectacle", "autoplay"]
         ])
         p.go_back()
         p.wait_for_selector(".guide-list #shadow")
@@ -346,14 +346,14 @@ class AnalyticsBrowserTests(unittest.TestCase):
         p.locator("#solace-track-3 .secondary a[href='/music/genres/hardcore-punk/']").click()
         p.wait_for_url("**/music/genres/hardcore-punk/")
         p.locator(".guide-play").click()
-        p.evaluate("hear([0,100]); end(); hear([0,100]); end()")
+        p.evaluate("for (let i = 0; i < 3; i++) { hear([0,100]); end() }")
         self.assertEqual(self.playback_starts(p), [
-            ["Limit", "manual"], ["Dialect", "autoplay"], ["Cottage", "autoplay"]
+            ["Considerate", "manual"], ["Limit", "autoplay"], ["Dialect", "autoplay"], ["Cottage", "autoplay"]
         ])
         p.evaluate("hear([0,100]); end()")
         self.assertEqual(self.playback_starts(p)[-1], ["Curve", "autoplay"])
         self.assertEqual(p.locator(".scene-songs a").all_text_contents(),
-                         ["Limit", "Dialect", "Cottage", "Curve", "Desolate", "Orwell", "Cope"])
+                         ["Considerate", "Limit", "Dialect", "Cottage", "Curve", "Desolate", "Orwell", "Cope"])
 
     def test_descriptor_link_opens_playable_playlist(self):
         p = self.open("/music/solace/")
@@ -511,7 +511,10 @@ class AnalyticsBrowserTests(unittest.TestCase):
         p.locator("#find").fill("screamo")
         p.locator("#matches .round-play").first.click()
         p.locator(".console .skip").last.click()
-        self.assertEqual(self.playback_starts(p), [["Spectacle", "manual"], ["Shadow", "manual"]])
+        p.locator(".console .skip").last.click()
+        self.assertEqual(self.playback_starts(p), [
+            ["Considerate", "manual"], ["Spectacle", "manual"], ["Shadow", "manual"]
+        ])
         p.locator(".next-release").click()
         self.assertFalse(p.locator(".disc").is_visible())
         p.locator(".previous-release").click()
@@ -526,7 +529,7 @@ class AnalyticsBrowserTests(unittest.TestCase):
         p.go_back()
         p.wait_for_selector("[data-catalog-player] .disc")
         self.assertEqual(p.locator("#find").input_value(), "screamo")
-        self.assertEqual(p.locator("#matches article").count(), 9)
+        self.assertEqual(p.locator("#matches article").count(), 10)
         self.assertFalse(p.evaluate("document.querySelector('audio').paused"))
         self.assertEqual(hero.locator(".slide-record").count(), 0)
 

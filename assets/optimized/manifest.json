@@ -1,6 +1,21 @@
 {
   "families": [
     {
+      "basename": "beareab-considerate",
+      "outputs": {
+        "assets/optimized/beareab-considerate-480.avif": "be602cad7621571e16bf6d7d6cafc59d67b0b8086a0618c331421874c92ecdea",
+        "assets/optimized/beareab-considerate-480.webp": "f80055d4ae343ea83c62e54e15b086ab35c057491ecddc684f446366cdf3cb34",
+        "assets/optimized/beareab-considerate-700.avif": "8082c576fc4831182a69a988c75ec1dfd5562a12137e29aa41b3c9a9c67c80e0",
+        "assets/optimized/beareab-considerate-700.webp": "a860a36430a2a193e9453e1bc8566af0889ea2a2d794fbe08fce17af6da4d264"
+      },
+      "source": "assets/downloads/beareab-considerate.jpg",
+      "source_sha256": "6884b2116cb24b1986dd7a3544fb23497aaa608f299fbf53dcea7d390c20a6af",
+      "widths": [
+        480,
+        700
+      ]
+    },
+    {
       "basename": "beareab-eyesplice",
       "outputs": {
         "assets/optimized/beareab-eyesplice-480.avif": "3867eee5c40d3e18a6c12641af8d2999024cf2ef3fc9d388d86b8e6e0390face",

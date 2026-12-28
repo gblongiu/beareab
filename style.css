@@ -654,6 +654,7 @@ main:has(.privacy-copy) .page-head {--banner:url(/assets/optimized/ucygrx-mordan
   --vinyl:#f64a21;
   --label:#191915;
 }
+[data-tone="considerate"] {--vinyl:#2679e4}
 [data-tone="psion"] {--vinyl:#2475bc}
 [data-tone="solace"] {--vinyl:#c4914c}
 [data-tone="eyesplice-split"] {--vinyl:#ec4f9f}
@@ -790,7 +791,9 @@ main:not(.ready) .catalog-return {margin-top:2rem}
 
 .follow-artist {display:inline-flex;align-items:center;min-height:44px;margin-top:.4rem;color:var(--light);font:500 .91rem/1.35 var(--ui);text-decoration-color:var(--pop);text-underline-offset:.35em}
 .follow-artist:hover {color:var(--red)}
-.home-library .covers {grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(min-width:961px) {
+  .home-library .covers,.ready #beareab .download-grid {grid-template-columns:repeat(5,minmax(0,1fr))}
+}
 .instrumentals {display:grid;grid-template-columns:4fr 6fr;align-items:center;gap:4vw;border-top:1px solid var(--ink);padding-top:2rem;margin-top:2.75rem}
 .instrumentals header {display:flex;align-items:center;gap:clamp(1rem,2vw,2rem)}
 .instrumentals .cover {width:42%;max-width:13rem;flex:none}
@@ -830,7 +833,7 @@ main:not(.ready) .catalog-return {margin-top:2rem}
   .instrumentals .pick-guide {grid-column:2;font-size:.78rem}
 }
 @media(min-width:761px) and (max-width:960px) {
-  .home-library .covers {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home-library .covers,.ready #beareab .download-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:760px) {
   .home-library h2 {font-size:clamp(1.58rem,7.7vw,2.6rem)}
