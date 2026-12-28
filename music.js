@@ -1,4 +1,4 @@
-import {action, clock, createPlayer, el, icon, link, report} from "./listen.js?v=20261226-14"
+import {action, clock, createPlayer, el, icon, link, report} from "./listen.js?v=20261228-2"
 
 const one = (selector, parent=document) => parent.querySelector(selector)
 const all = (selector, parent=document) => [...parent.querySelectorAll(selector)]

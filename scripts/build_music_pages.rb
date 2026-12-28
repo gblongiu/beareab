@@ -613,9 +613,9 @@ def render_lyric_page(release_id, release, release_meta, track, lyric_catalog, c
       <meta name="twitter:description" content="#{h(seo_description)}">
       <meta name="twitter:image" content="#{SITE_URL}#{h(release_meta.fetch("artwork"))}">
       <meta name="twitter:image:alt" content="#{h(release_meta.fetch("artworkAlt"))}">
-      <link rel="icon" href="/favicon.ico">
-      <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-      <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+      <link rel="icon" href="/favicon.ico?v=brb2">
+      <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=brb2">
+      <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=brb2">
       <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
       <link rel="manifest" href="/site.webmanifest">
       <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -880,9 +880,9 @@ def render_release_page(release_id, release, release_meta, lyric_catalog, catalo
       <meta name="twitter:description" content="#{h(release_meta.fetch("seoDescription"))}">
       <meta name="twitter:image" content="#{SITE_URL}#{h(release_meta.fetch("artwork"))}">
       <meta name="twitter:image:alt" content="#{h(release_meta.fetch("artworkAlt"))}">
-      <link rel="icon" href="/favicon.ico">
-      <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-      <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+      <link rel="icon" href="/favicon.ico?v=brb2">
+      <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=brb2">
+      <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=brb2">
       <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
       <link rel="manifest" href="/site.webmanifest">
       <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>

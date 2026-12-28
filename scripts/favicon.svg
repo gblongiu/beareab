@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <title>beareab</title>
+  <path fill="#fff9ed" stroke="#151513" stroke-width="11"
+        d="M77 6C34 4 5 34 6 77c0 42 32 77 77 77 42 1 73-27 71-69C152 43 119 8 77 6Z"/>
+  <g fill="none" stroke="#151513" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M34 46l-1 48c0 18 23 18 23-1 0-15-11-24-22-13"/>
+    <path d="M74 71l1 33M75 86c2-13 7-18 14-17"/>
+    <path d="M105 45l-1 50c0 18 25 20 25 0 0-14-12-25-24-14"/>
+  </g>
+</svg>

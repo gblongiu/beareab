@@ -78,7 +78,7 @@ class AnalyticsBrowserTests(unittest.TestCase):
             source = ROOT / url.path.lstrip("/")
             if source.is_dir():
                 source /= "index.html"
-            if url.hostname == "beareab.test" and source.suffix in {".js", ".html", ".css", ".json", ".woff2"}:
+            if url.hostname == "beareab.test" and source.suffix in {".js", ".html", ".css", ".json", ".woff2", ".jpg"}:
                 route.fulfill(path=source)
             else:
                 # Never load Google tags, send live events or fetch any audio.
@@ -95,6 +95,47 @@ class AnalyticsBrowserTests(unittest.TestCase):
         page.goto("https://beareab.test" + path)
         page.wait_for_selector(".now-bar", state="attached")
         return page
+
+    def test_tab_icon_follows_playback_across_pages(self):
+        p = self.open("/")
+        icons = p.locator('head link[rel~="icon"]')
+        def sources():
+            return icons.evaluate_all("links => links.map(link => link.getAttribute('href'))")
+
+        defaults = sources()
+        self.assertEqual([urlsplit(url).path for url in defaults],
+                         ["/favicon.ico", "/favicon-32x32.png", "/favicon-16x16.png"])
+        play = p.locator("[data-home-player] [data-toggle='considerate:1']")
+        play.click()
+        p.wait_for_selector('link[rel=icon][href^="data:image/png"]', state="attached")
+        first = sources()
+        self.assertEqual(len(first), 1)
+        play.click()
+        self.assertEqual(sources(), first)
+        play.click()
+        p.evaluate("tap('.nav-list a[href=\"/about.html\"]')")
+        p.wait_for_selector("main .about-layout, main.about-layout")
+        self.assertEqual(sources(), first)
+
+        p.evaluate("end()")
+        p.wait_for_function("""previous => {
+          const icon = document.querySelector('link[rel=icon]')
+          return icon.href.startsWith('data:image/png') && icon.href !== previous
+        }""", arg=first[0])
+        self.assertEqual(p.locator(".now-bar .bar-info strong").inner_text(), "Love")
+        self.assertEqual(len(sources()), 1)
+        p.locator(".close-bar").click()
+        self.assertEqual(sources(), defaults)
+        self.assertEqual(p.locator('link[rel=apple-touch-icon]').get_attribute("href"), "/apple-touch-icon.png")
+
+    def test_single_tab_icon_resets_on_end_or_error(self):
+        p = self.open("/music/considerate/considerate/")
+        icon = p.locator("head link[rel=icon]")
+        for event in ("end()", "fail()"):
+            p.locator("main .transport [data-toggle='considerate:1']").click()
+            p.wait_for_selector('link[rel=icon][href^="data:image/png"]', state="attached")
+            p.evaluate(event)
+            self.assertEqual(urlsplit(icon.get_attribute("href")).path, "/favicon.ico")
 
     def test_coverage_boundaries_stop_seek_replay_and_exit(self):
         p = self.open()

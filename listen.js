@@ -233,6 +233,41 @@ export function createPlayer(waves) {
   let lastSleeve = null
   let spinningSince = null
   let elapsed = 0
+
+  // Browsers can prefer an exact-size site icon over a newly appended one.
+  // Swap all the tab icons together, leaving touch icons and the manifest alone.
+  const siteIcons = [...document.head.querySelectorAll('link[rel~="icon"]')]
+  const coverIcon = el("link")
+  coverIcon.rel = "icon"
+  coverIcon.type = "image/png"
+  coverIcon.sizes = "64x64"
+  let tabArtwork = null
+  function refreshTabIcon() {
+    const artwork = currentRecord ? active.meta.artwork : null
+    if (artwork === tabArtwork) return
+    tabArtwork = artwork
+    if (coverIcon.isConnected) {
+      coverIcon.remove()
+      document.head.append(...siteIcons)
+    }
+    if (!artwork) return
+
+    const cover = new Image()
+    cover.onload = () => {
+      if (artwork !== tabArtwork) return // The listener may have skipped ahead.
+      const canvas = el("canvas")
+      canvas.width = canvas.height = 64
+      const context = canvas.getContext("2d")
+      if (!context) return
+      context.imageSmoothingQuality = "high"
+      context.drawImage(cover, 0, 0, 64, 64)
+      coverIcon.href = canvas.toDataURL()
+      siteIcons.forEach(node => node.remove())
+      document.head.append(coverIcon)
+    }
+    cover.src = artwork
+  }
+
   function refreshRecord() {
     const now = performance.now()
     if (spinningSince !== null) elapsed += now - spinningSince
@@ -272,6 +307,7 @@ export function createPlayer(waves) {
       btn.closest(".track-row, .record, .download-card")?.classList.toggle("is-active", selected)
     })
     document.body.classList.toggle("playing", !audio.paused && !audio.error)
+    refreshTabIcon()
     refreshRecord()
     progress()
   }
