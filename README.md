@@ -149,7 +149,7 @@ The release ID is a stable lowercase kebab-case identifier. It becomes part of p
 1. Add the release and tracks to `music-catalog.json`.
 2. Add the same release key, in the same order, to `music-release-metadata.json`.
 3. Add publishable lyrics to `music-lyrics.json` with keys such as `psion:2`. Omit lyrics that are not cleared for publication.
-4. Place canonical square artwork in `assets/downloads/` and provide concise, visual `artworkAlt`.
+4. Place canonical square artwork in `assets/downloads/` and provide concise, visual `artworkAlt`. Set `tabIcon` in the release metadata to `/assets/tab-icons/<artwork filename without extension>.png`. Step 7 generates this 64×64 cover for the browser tab.
 5. Confirm every audio and download URL is HTTPS and publicly available.
 6. Regenerate song cards, pages and discovery data. The card renderer needs Python Playwright and Chromium. It reads the local fonts, covers, catalog and `waveforms.json`, so rerun it after updating any of those files.
 

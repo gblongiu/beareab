@@ -78,7 +78,7 @@ class AnalyticsBrowserTests(unittest.TestCase):
             source = ROOT / url.path.lstrip("/")
             if source.is_dir():
                 source /= "index.html"
-            if url.hostname == "beareab.test" and source.suffix in {".js", ".html", ".css", ".json", ".woff2", ".jpg"}:
+            if url.hostname == "beareab.test" and source.suffix in {".js", ".html", ".css", ".json", ".woff2", ".jpg", ".png"}:
                 route.fulfill(path=source)
             else:
                 # Never load Google tags, send live events or fetch any audio.
@@ -98,6 +98,7 @@ class AnalyticsBrowserTests(unittest.TestCase):
 
     def test_tab_icon_follows_playback_across_pages(self):
         p = self.open("/")
+        p.evaluate("() => { HTMLCanvasElement.prototype.toDataURL = () => { throw Error('Canvas blocked') } }")
         icons = p.locator('head link[rel~="icon"]')
         def sources():
             return icons.evaluate_all("links => links.map(link => link.getAttribute('href'))")
@@ -107,9 +108,8 @@ class AnalyticsBrowserTests(unittest.TestCase):
                          ["/favicon.ico", "/favicon-32x32.png", "/favicon-16x16.png"])
         play = p.locator("[data-home-player] [data-toggle='considerate:1']")
         play.click()
-        p.wait_for_selector('link[rel=icon][href^="data:image/png"]', state="attached")
         first = sources()
-        self.assertEqual(len(first), 1)
+        self.assertEqual(first, ["/assets/tab-icons/beareab-considerate.png"])
         play.click()
         self.assertEqual(sources(), first)
         play.click()
@@ -117,13 +117,18 @@ class AnalyticsBrowserTests(unittest.TestCase):
         p.wait_for_selector("main .about-layout, main.about-layout")
         self.assertEqual(sources(), first)
 
-        p.evaluate("end()")
-        p.wait_for_function("""previous => {
-          const icon = document.querySelector('link[rel=icon]')
-          return icon.href.startsWith('data:image/png') && icon.href !== previous
-        }""", arg=first[0])
+        # Firefox can retain even a briefly restored 16px favicon when skipping.
+        added = p.evaluate("""() => {
+          const changes = new MutationObserver(() => {})
+          changes.observe(document.head, {childList:true})
+          end()
+          const links = changes.takeRecords().flatMap(record => [...record.addedNodes])
+          changes.disconnect()
+          return links.filter(node => node.rel === "icon").map(node => node.getAttribute("href"))
+        }""")
         self.assertEqual(p.locator(".now-bar .bar-info strong").inner_text(), "Love")
-        self.assertEqual(len(sources()), 1)
+        self.assertEqual(sources(), ["/assets/tab-icons/beareab-eyesplice.png"])
+        self.assertEqual(added, sources())
         p.locator(".close-bar").click()
         self.assertEqual(sources(), defaults)
         self.assertEqual(p.locator('link[rel=apple-touch-icon]').get_attribute("href"), "/apple-touch-icon.png")
@@ -133,9 +138,62 @@ class AnalyticsBrowserTests(unittest.TestCase):
         icon = p.locator("head link[rel=icon]")
         for event in ("end()", "fail()"):
             p.locator("main .transport [data-toggle='considerate:1']").click()
-            p.wait_for_selector('link[rel=icon][href^="data:image/png"]', state="attached")
+            self.assertEqual(icon.get_attribute("href"), "/assets/tab-icons/beareab-considerate.png")
             p.evaluate(event)
             self.assertEqual(urlsplit(icon.get_attribute("href")).path, "/favicon.ico")
+
+    def test_single_card_keeps_skip_controls_on_music_and_home(self):
+        p = self.open("/music.html")
+        p.set_viewport_size({"width": 1280, "height": 900})
+        p.locator("#considerate-download .card-play").click()
+        skips = p.locator(".console .skip")
+        self.assertEqual(skips.count(), 2)
+        self.assertEqual(p.locator(".now-bar .skip").count(), 2)
+        skips.last.click()
+        self.assertEqual(self.playback_starts(p)[-1], ["Spectacle", "manual"])
+        skips.first.click()
+        self.assertEqual(self.playback_starts(p)[-1], ["Considerate", "manual"])
+
+        p.locator("#considerate-download .card-play").click()  # pause
+        p.locator("#considerate-download .card-play").click()  # solo again
+        p.locator(".next-release").click()
+        p.locator(".previous-release").click()
+        self.assertEqual(skips.count(), 2)
+        p.locator(".site-header .brand").click()
+        p.wait_for_selector("[data-home-player] .transport")
+        home_skips = p.locator("[data-home-player] .skip")
+        self.assertEqual(home_skips.count(), 2)
+        p.evaluate("end()")
+        self.assertTrue(p.evaluate("document.querySelector('audio').paused"))
+        self.assertEqual(home_skips.count(), 2)
+        home_skips.last.click()
+        self.assertEqual(self.playback_starts(p)[-1], ["Love", "manual"])
+
+    def test_single_page_skips_continue_from_the_current_song(self):
+        p = self.open("/music/considerate/")
+        p.locator(".console .round-play").click()
+        skips = p.locator(".console .skip")
+        skips.last.click()
+        skips.last.click()
+        skips.first.click()
+        self.assertEqual([name for name, _ in self.playback_starts(p)],
+                         ["Considerate", "Spectacle", "Projection", "Spectacle"])
+
+    def test_tab_title_tracks_playback_and_restores_current_page(self):
+        p = self.open("/")
+        p.locator("[data-home-player] [data-toggle='considerate:1']").click()
+        self.assertEqual(p.title(), "Considerate — beareab")
+        p.locator(".home-title").click()
+        p.wait_for_selector("[data-track-player] .skip")
+        p.locator("[data-track-player] .skip").last.click()
+        self.assertEqual(p.title(), "Love — beareab")
+        p.evaluate("tap('.nav-list a[href=\"/about.html\"]')")
+        p.wait_for_selector("main .about-layout, main.about-layout")
+        self.assertEqual(p.title(), "Love — beareab")
+        p.locator(".now-bar .skip").first.click()
+        self.assertEqual(p.title(), "Considerate — beareab")
+        p.locator(".close-bar").click()
+        self.assertEqual(p.title(), self.open("/about.html").title())
 
     def test_coverage_boundaries_stop_seek_replay_and_exit(self):
         p = self.open()

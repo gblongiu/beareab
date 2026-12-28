@@ -60,7 +60,7 @@ export function report(event, song, extra = {}) {
   })
 }
 
-export function createPlayer(waves) {
+export function createPlayer(waves, artistTracks) {
   const initial = document.querySelector(".basic-player audio")
   const audio = initial || new Audio()
   const alreadyPlaying = Boolean(initial && (!initial.paused || initial.currentTime > 0))
@@ -185,10 +185,22 @@ export function createPlayer(waves) {
     })
   }
 
-  function step(amount, origin = "manual") {
-    const next = queue[queue.indexOf(active) + amount]
-    if (next) toggle(next, queue, true, origin)
-    else if (amount < 0 && active) audio.currentTime = 0
+  // An explicit skip can leave a single, but autoplay still ends with its queue.
+  function skipOrder(song, order) {
+    if (order.length !== 1) return order
+    if (song === active && queue.length > 1) return queue
+    return artistTracks.get(song.album.artist)
+  }
+
+  function step(amount, song = active, order = queue) {
+    if (!song) return
+    const sequence = skipOrder(song, order)
+    // A single's page can stay open as the listener skips through the catalog.
+    const from = order.length === 1 && sequence === queue ? active : song
+    const position = sequence.indexOf(from)
+    const index = position < 0 ? (amount > 0 ? 0 : sequence.length-1) : position + amount
+    const next = sequence[(index+sequence.length)%sequence.length]
+    if (next && next !== active) toggle(next, sequence)
   }
 
   function seek(song, order, fraction) {
@@ -237,35 +249,41 @@ export function createPlayer(waves) {
   // Browsers can prefer an exact-size site icon over a newly appended one.
   // Swap all the tab icons together, leaving touch icons and the manifest alone.
   const siteIcons = [...document.head.querySelectorAll('link[rel~="icon"]')]
-  const coverIcon = el("link")
-  coverIcon.rel = "icon"
-  coverIcon.type = "image/png"
-  coverIcon.sizes = "64x64"
-  let tabArtwork = null
-  function refreshTabIcon() {
-    const artwork = currentRecord ? active.meta.artwork : null
-    if (artwork === tabArtwork) return
-    tabArtwork = artwork
-    if (coverIcon.isConnected) {
-      coverIcon.remove()
-      document.head.append(...siteIcons)
-    }
-    if (!artwork) return
+  let coverIcon = null
+  let pageTitle = document.title
+  function setPageTitle(title) {
+    pageTitle = title
+    // Safari can keep the favicon it selected at page load.
+    const display = currentRecord ? active.title + " — " + active.album.artist : pageTitle
+    if (document.title !== display) document.title = display
+  }
 
-    const cover = new Image()
-    cover.onload = () => {
-      if (artwork !== tabArtwork) return // The listener may have skipped ahead.
-      const canvas = el("canvas")
-      canvas.width = canvas.height = 64
-      const context = canvas.getContext("2d")
-      if (!context) return
-      context.imageSmoothingQuality = "high"
-      context.drawImage(cover, 0, 0, 64, 64)
-      coverIcon.href = canvas.toDataURL()
-      siteIcons.forEach(node => node.remove())
-      document.head.append(coverIcon)
+  function refreshTab() {
+    // While a new source buffers, Firefox may prefer a briefly restored
+    // 16px site icon over the next cover. Swap directly between covers.
+    if (!currentRecord && active && !audio.paused && !audio.error && !audio.ended) return
+    setPageTitle(pageTitle)
+    const artwork = currentRecord && active.meta.tabIcon
+    if (!artwork) {
+      if (!coverIcon) return
+      coverIcon.remove()
+      coverIcon = null
+      document.head.append(...siteIcons)
+      return
     }
-    cover.src = artwork
+    if (coverIcon?.getAttribute("href") === artwork) return
+    // A same-origin PNG also works with canvas fingerprinting protection.
+    const next = el("link")
+    next.rel = "icon"
+    next.type = "image/png"
+    next.sizes = "64x64"
+    next.href = artwork
+    if (coverIcon) coverIcon.replaceWith(next)
+    else {
+      siteIcons.forEach(node => node.remove())
+      document.head.append(next)
+    }
+    coverIcon = next
   }
 
   function refreshRecord() {
@@ -307,7 +325,7 @@ export function createPlayer(waves) {
       btn.closest(".track-row, .record, .download-card")?.classList.toggle("is-active", selected)
     })
     document.body.classList.toggle("playing", !audio.paused && !audio.error)
-    refreshTabIcon()
+    refreshTab()
     refreshRecord()
     progress()
   }
@@ -356,14 +374,11 @@ export function createPlayer(waves) {
   function controls(song, order, compact = false) {
     const group = el("div","transport")
     const steps = el("div","steps")
-    const position = order.indexOf(song)
-    const canSkip = order.length > 1 || (order.length && position < 0)
+    const sequence = skipOrder(song, order)
+    const canSkip = sequence.length > 1 || (sequence.length && !sequence.includes(song))
     function skip(amount) {
-      const index = position < 0 ? (amount > 0 ? 0 : order.length-1) : position + amount
-      return action(amount > 0 ? "Next track" : "Previous track", amount > 0 ? "next" : "previous", "skip", () => {
-        const item = order[(index+order.length)%order.length]
-        toggle(item, order)
-      })
+      return action(amount > 0 ? "Next track" : "Previous track", amount > 0 ? "next" : "previous",
+        "skip", () => step(amount, song, order))
     }
     if (canSkip) steps.append(skip(-1))
     steps.append(playButton(song, order))
@@ -458,8 +473,9 @@ export function createPlayer(waves) {
     if (!listen || !audio.ended || audio.error) return
     finish(true)
     replay = true
-    if (queue.indexOf(active) === queue.length - 1) currentRecord = null
-    step(1, "autoplay")
+    const next = queue[queue.indexOf(active) + 1]
+    if (next) toggle(next, queue, true, "autoplay")
+    else currentRecord = null
     sync()
   })
   window.addEventListener("pagehide", event => {
@@ -486,7 +502,7 @@ export function createPlayer(waves) {
   return {
     get active(){return active}, get queue(){return queue},
     adoptInitial(song, order) { if (alreadyPlaying) adopt(song, order) },
-    toggle, controls, playButton, playFrom, sync, announce,
+    toggle, controls, playButton, playFrom, sync, announce, setPageTitle,
     onChange(fn){ notify.addEventListener("change", fn) }
   }
 }

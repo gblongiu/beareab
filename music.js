@@ -1,4 +1,4 @@
-import {action, clock, createPlayer, el, icon, link, report} from "./listen.js?v=20261228-2"
+import {action, clock, createPlayer, el, icon, link, report} from "./listen.js?v=20261228-3"
 
 const one = (selector, parent=document) => parent.querySelector(selector)
 const all = (selector, parent=document) => [...parent.querySelectorAll(selector)]
@@ -23,7 +23,7 @@ document.addEventListener("click", e => {
 })
 
 async function load(filename) {
-  const r = await fetch("/" + filename + ".json?v=20261228-1")
+  const r = await fetch("/" + filename + ".json?v=20261228-3")
   if (!r.ok) throw new Error("Unavailable " + filename)
   return r.json()
 }
@@ -32,7 +32,6 @@ const [albums, data, lyrics, waves] = await Promise.all([
   load("music-catalog"), load("music-release-metadata"), load("music-lyrics").catch(()=>({})),
   load("waveforms").catch(()=>({}))
 ])
-const player = createPlayer(waves)
 const releases = Object.keys(albums)
 const slug=word=>word.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")
 const tracks = releases.flatMap(id => {
@@ -48,11 +47,14 @@ const tracks = releases.flatMap(id => {
     })
   })
 })
+const artistTracks = new Map([...new Set(tracks.map(t=>t.album.artist))]
+  .map(artist=>[artist,tracks.filter(t=>t.album.artist===artist)]))
+const player = createPlayer(waves, artistTracks)
 if (one("[data-home-player]")) {
   const homeQueue = all("[data-song]").map(a=>tracks.find(t=>t.release===a.dataset.release && t.number===Number(a.dataset.number)))
   player.adoptInitial(homeQueue[0],homeQueue)
 } else if (one("[data-catalog-player]")) {
-  player.adoptInitial(tracks[0],tracks.filter(t=>t.album.artist===tracks[0].album.artist))
+  player.adoptInitial(tracks[0],artistTracks.get(tracks[0].album.artist))
 }
 const record = id => Object.hasOwn(albums,id) ? albums[id] : null
 const single = song => song.album.tracks.length === 1
@@ -223,8 +225,6 @@ function releasePicker(root,song) {
   return counter
 }
 
-const artistTracks = new Map([...new Set(tracks.map(t=>t.album.artist))]
-  .map(artist=>[artist,tracks.filter(t=>t.album.artist===artist)]))
 const featureOrders = new WeakMap()
 function featured(root, song, isCatalog) {
   const id = song.release
@@ -304,8 +304,10 @@ function home() {
   playAll.insertAdjacentHTML("afterbegin",icon("play"))
   playAll.addEventListener("click",()=>player.playFrom(run[0],run,0))
   function show(song) {
-    if (one("[data-scrub]", slot)?.dataset.scrub === song.key) return
     if (!order.includes(song)) return
+    const sequence=song===player.active && player.queue.length>1 ? player.queue : run.includes(song) ? run : order
+    if (one("[data-scrub]",slot)?.dataset.scrub===song.key && featureOrders.get(slot)===sequence) return
+    featureOrders.set(slot,sequence)
     const caption = el("div","home-caption")
     const name = link(song.title,song.url,"home-title")
     const labels=el("div")
@@ -319,7 +321,6 @@ function home() {
     if (song.words) actions.append(action("Lyrics","lyrics","",()=>lyricPanel(song),true))
     else if(voice(song)==="instrumental") actions.append(link("Instrumental",tagPath("mood","instrumental")))
     actions.append(action("Free download","download","",()=>files(song),true),link("Bandcamp ↗",song.meta.bandcamp))
-    const sequence=song===player.active ? player.queue : run.includes(song) ? run : order
     slot.replaceChildren(caption,player.controls(song,sequence),actions)
   }
   for (const pick of picks) {
@@ -725,7 +726,7 @@ async function visit(url, push) {
     one("dialog[open]")?.close()
     one(".basic-player audio",next)?.remove()
     one("main").replaceWith(next)
-    document.title=doc.title
+    player.setPageTitle(doc.title)
     const metadata='meta[name=description],meta[name=robots],meta[property],meta[name^="twitter:"],link[rel=canonical],link[rel=prev],link[rel=next],script[type="application/ld+json"]'
     all(metadata,document.head).forEach(n=>n.remove())
     document.head.append(...all(metadata,doc.head))

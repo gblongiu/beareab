@@ -6,6 +6,7 @@
     "description": "A song about talking yourself up online and tearing yourself apart the minute you log off.",
     "seoDescription": "Listen to “Considerate,” a noise rock single by beareab about self-doubt after signing off. Read the lyrics or download the song free in FLAC or MP3.",
     "artwork": "/assets/downloads/beareab-considerate.jpg",
+    "tabIcon": "/assets/tab-icons/beareab-considerate.png",
     "artworkAlt": "Orange sun beneath deep blue storm clouds, reflected in the water below a wooded shore",
     "downloads": [
       {
@@ -40,6 +41,7 @@
     "description": "A song about a house that looks a lot bigger in my dreams than it does in real life.",
     "seoDescription": "“Spectacle” by beareab explores hauntings, memory, place, and the spectre of reality. Read the lyrics, stream the song, or download FLAC and MP3 free.",
     "artwork": "/assets/downloads/beareab-spectacle.jpg",
+    "tabIcon": "/assets/tab-icons/beareab-spectacle.png",
     "artworkAlt": "Black-and-white photograph of a weathered house beneath a cloudy sky",
     "downloads": [
       {
@@ -73,6 +75,7 @@
     "description": "I wrote these songs between 2020 and 2025. I finished the vocals and drums the week before I put the record out.",
     "seoDescription": "Psion by beareab: three songs moving from spoken word and melody into screaming and collapse. Read the lyrics, stream the EP, or download it free.",
     "artwork": "/assets/downloads/beareab-psion.jpg",
+    "tabIcon": "/assets/tab-icons/beareab-psion.png",
     "artworkAlt": "Thick abstract paint in red, green, blue, black, white, and yellow",
     "downloads": [
       {
@@ -110,6 +113,7 @@
     "description": "“Love” and “Problems” are the two beareab songs on this four-song split.",
     "seoDescription": "The beareab / eyesplice split pairs “Love” and “Problems” with two collaborator tracks. Read beareab’s lyrics, stream its songs, and download them free.",
     "artwork": "/assets/downloads/beareab-eyesplice.jpg",
+    "tabIcon": "/assets/tab-icons/beareab-eyesplice.png",
     "artworkAlt": "Overlapping neon circles and fine looping lines on black",
     "schemaTrackCount": null,
     "schemaDuration": null,
@@ -146,6 +150,7 @@
     "description": "Some of these songs were fifteen years old when I put them out. I kept thinking I needed a band.",
     "seoDescription": "Solace by beareab is a 13-track document of growing up, burning out, beginning again, and finding purpose in anger. Stream, read lyrics, and download free.",
     "artwork": "/assets/downloads/beareab-solace.jpg",
+    "tabIcon": "/assets/tab-icons/beareab-solace.png",
     "artworkAlt": "Tarot cards arranged on a patterned rug",
     "downloads": [
       {
@@ -179,6 +184,7 @@
     "description": "I recorded this in a single take. An hour of electronic music that changes a little at a time.",
     "seoDescription": "nadir by ucygrx is a one-hour electronic work recorded in one take, shaped by repetition, gradual change, and dissociation. Stream or download it free.",
     "artwork": "/assets/downloads/ucygrx-nadir.jpg",
+    "tabIcon": "/assets/tab-icons/ucygrx-nadir.png",
     "artworkAlt": "A bright moon in a purple-blue sky, framed by dark trees",
     "downloads": [
       {
@@ -212,6 +218,7 @@
     "description": "A continuous hour of electronic music recorded as ucygrx.",
     "seoDescription": "mordant by ucygrx is a continuous one-hour electronic recording. Stream the complete work or download it free in lossless FLAC and MP3 formats.",
     "artwork": "/assets/downloads/ucygrx-mordant.jpg",
+    "tabIcon": "/assets/tab-icons/ucygrx-mordant.png",
     "artworkAlt": "Glitch artwork of repeated laptop screens spiraling through blue and violet",
     "downloads": [
       {
@@ -245,6 +252,7 @@
     "description": "Thirteen electronic pieces, from swtcg to scrfx.",
     "seoDescription": "archivulance by ucygrx presents 13 compact electronic forms whose encoded titles trace a restless internal logic. Stream or download the album free.",
     "artwork": "/assets/downloads/ucygrx-archivulance.jpg",
+    "tabIcon": "/assets/tab-icons/ucygrx-archivulance.png",
     "artworkAlt": "Black calligraphic loops and a narrow title strip on white",
     "downloads": [
       {
@@ -278,6 +286,7 @@
     "description": "A ten-minute electronic piece recorded as ucygrx.",
     "seoDescription": "social media graveyard by ucygrx is a continuous ten-minute electronic recording. Stream it or download it free in lossless FLAC and MP3 formats.",
     "artwork": "/assets/downloads/ucygrx-social-media-graveyard.jpg",
+    "tabIcon": "/assets/tab-icons/ucygrx-social-media-graveyard.png",
     "artworkAlt": "Glitched red, green, and blue bands obscuring a dark building",
     "downloads": [
       {
@@ -311,6 +320,7 @@
     "description": "One continuous recording, just under twenty-four minutes long.",
     "seoDescription": "valentine by ucygrx is a continuous twenty-four-minute electronic recording. Stream it or download it free in lossless FLAC and MP3 formats.",
     "artwork": "/assets/downloads/ucygrx-valentine.jpg",
+    "tabIcon": "/assets/tab-icons/ucygrx-valentine.png",
     "artworkAlt": "Soft pixelated checker pattern in pink, violet, and blue",
     "downloads": [
       {
@@ -344,6 +354,7 @@
     "description": "I played each of these loops by hand in real time.",
     "seoDescription": "Stigmatech by ucygrx preserves hand-played loops, pressure, timing, and human imperfection inside the machine. Stream or download the four-track release free.",
     "artwork": "/assets/downloads/ucygrx-stigmatech.jpg",
+    "tabIcon": "/assets/tab-icons/ucygrx-stigmatech.png",
     "artworkAlt": "Layered teal, violet, rose, and pale curves rising across a gray field",
     "downloads": [
       {
