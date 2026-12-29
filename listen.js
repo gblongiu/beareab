@@ -185,23 +185,27 @@ export function createPlayer(waves, artistTracks) {
     })
   }
 
-  // An explicit skip can leave a single, but autoplay still ends with its queue.
+  // A single can browse the catalog without opting into catalog autoplay.
   function skipOrder(song, order) {
-    if (order.length !== 1) return order
-    if (active && queue.length > 1 && queue.includes(song)) return queue
-    return artistTracks.get(song.album.artist)
+    const playlist = active && queue.length > 1 && queue.includes(song) ? queue : order
+    const solo = playlist.length === 1
+    return {sequence: solo ? artistTracks.get(song.album.artist) : playlist, solo}
   }
 
   function step(amount, song = active, order = queue) {
     if (!song) return
-    const sequence = skipOrder(song, order)
-    // Autoplay can advance while a release, song or lyrics page stays open.
-    // Within the live queue, skip from the playing track on every click.
-    const from = active && sequence === queue ? active : song
+    const {sequence, solo} = skipOrder(song, order)
+    // A release can stay open while the playing track gets a different queue.
+    // Find the track itself, even when the controls use the artist catalog.
+    const from = sequence.includes(active) ? active : song
     const position = sequence.indexOf(from)
-    const index = position < 0 ? (amount > 0 ? 0 : sequence.length-1) : position + amount
-    const next = sequence[(index+sequence.length)%sequence.length]
-    if (next && next !== active) toggle(next, sequence)
+    if (amount < 0 && position <= 0) {
+      // No predecessor: restart without turning a solo listen into a playlist.
+      playFrom(from, from === active ? queue : order, 0)
+      return
+    }
+    const next = sequence[(position + amount) % sequence.length]
+    if (next && next !== active) toggle(next, solo ? [next] : sequence)
   }
 
   function seek(song, order, fraction) {
@@ -349,7 +353,7 @@ export function createPlayer(waves, artistTracks) {
   function controls(song, order, compact = false) {
     const group = el("div","transport")
     const steps = el("div","steps")
-    const sequence = skipOrder(song, order)
+    const {sequence} = skipOrder(song, order)
     const canSkip = sequence.length > 1 || (sequence.length && !sequence.includes(song))
     function skip(amount) {
       return action(amount > 0 ? "Next track" : "Previous track", amount > 0 ? "next" : "previous",

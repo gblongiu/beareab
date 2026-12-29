@@ -241,6 +241,61 @@ class AnalyticsBrowserTests(unittest.TestCase):
         self.assertEqual(self.playback_starts(p), [["Considerate", "manual"]] +
                          [["Spectacle", "autoplay"], ["Considerate", "manual"]] * 3)
 
+    def test_single_release_stops_and_manual_skips_return_to_it(self):
+        for width in (390, 1366):
+            with self.subTest(width=width):
+                p = self.open("/music/considerate/")
+                p.set_viewport_size({"width": width, "height": 844})
+                hero = p.locator("[data-release-hero] .console")
+                hero.locator(".round-play").click()
+                for _ in range(3):
+                    p.evaluate("hear([0,100]); end()")
+                    self.assertTrue(p.evaluate("document.querySelector('audio').ended"))
+                    hero.locator(".skip").last.click()
+                    self.assertEqual(p.title(), "Spectacle — beareab")
+                    hero.locator(".skip").first.click()
+                    self.assertEqual(p.title(), "Considerate — beareab")
+                    self.assertEqual(p.evaluate("document.querySelector('audio').currentTime"), 0)
+                self.assertEqual(self.playback_starts(p), [["Considerate", "manual"]] +
+                                 [["Spectacle", "manual"], ["Considerate", "manual"]] * 3)
+
+    def test_release_previous_follows_spectacle_even_after_the_queue_changes(self):
+        for width in (390, 1366):
+            with self.subTest(width=width):
+                p = self.open("/music.html")
+                p.set_viewport_size({"width": width, "height": 844})
+                p.locator(".console .round-play").click()
+                p.locator("[data-catalog-player] .art-slot").click()
+                previous = p.locator("[data-release-hero] .console .skip").first
+                previous.wait_for()
+                p.evaluate("hear([0,100]); end()")
+                # Resuming from Spectacle's own player gives it a one-song queue.
+                p.locator(".now-bar .bar-info").click()
+                play = p.locator("[data-track-player] .round-play")
+                play.click()
+                play.click()
+                p.go_back()
+                previous.wait_for()
+                self.assertEqual(p.title(), "Spectacle — beareab")
+                previous.click()
+                self.assertEqual(p.title(), "Considerate — beareab")
+                p.locator("[data-release-hero] .console .skip").last.click()
+                self.assertEqual(p.title(), "Spectacle — beareab")
+                previous.click()
+                self.assertEqual(p.title(), "Considerate — beareab")
+
+    def test_previous_at_start_replays_without_wrapping_to_last_track(self):
+        p = self.open("/music/considerate/considerate/")
+        p.locator("main .transport .round-play").click()
+        previous = p.locator("main .transport .skip").first
+        for event in ("hear([0,12])", "end()", "end()"):
+            p.evaluate(event)
+            previous.click()
+            self.assertEqual(p.title(), "Considerate — beareab")
+            self.assertEqual(p.evaluate("document.querySelector('audio').currentTime"), 0)
+            self.assertFalse(p.evaluate("document.querySelector('audio').paused"))
+        self.assertEqual(self.playback_starts(p), [["Considerate", "manual"]] * 3)
+
     def test_previous_on_song_and_lyrics_preserves_home_queue(self):
         p = self.open("/")
         p.locator("[data-home-player] .round-play").click()
